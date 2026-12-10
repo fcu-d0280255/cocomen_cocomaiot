@@ -1,0 +1,135 @@
+﻿@using Cocoma.ClawApp.Business.CoreBusiness.VirtualExchangeRecordBusiness.ViewModels
+@model List<VirtualExchangeQRListViewModel>
+
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-10">
+        <h2>QR贈送虛擬票券</h2>
+        <ol class="breadcrumb">
+            <li>
+                <a href="@Url.Action("Index", "Home")">首頁</a>
+            </li>
+            <li>
+                <a href="@Url.Action("Index", "VirtualPrize")">虛擬兌換管理</a>
+            </li>
+            <li class="active">
+                <strong>QR贈送虛擬票券</strong>
+            </li>
+        </ol>
+    </div>
+</div>
+
+
+<div class="wrapper wrapper-content animated fadeInRight">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>QR贈送虛擬票券</h5>
+                </div>
+                <div class="ibox-content">
+                    <div class="row">
+                        <div class="col-sm-1 m-b-xs">
+                            <button class="btn btn-primary" onclick="location.href='@Url.Action("Create", "VirtualExchangeRecord")'" title="新增QR條碼"><i class="fa fa-plus"></i>&nbsp;新增QR條碼</button>
+                        </div>
+                    </div>
+                    <div class="hr-line-dashed"></div>
+                    <table class="table table-striped table-bordered table-hover dataTables-message">
+                        <thead>
+                            <tr>
+                                <th>編號</th>
+                                <th>獎項</th>
+                                <th>獎品名稱</th>
+                                @*<th>兌換人</th>*@
+                                @*<th>狀態</th>
+                                <th>取得途徑</th>*@
+                                <th>條碼創建日期</th>
+                                <th>條碼有效日期</th>
+                                <th>特約商名稱</th>
+                                <th>剩餘票卷</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr class="gradeX">
+                                    <td>@item.PrizeId</td>
+                                    <td>@item.PrizeTitle</td>
+                                    <td>@item.PrizeName</td>
+                                    @*<td>@(item.Account == "0000000000" ? "" : item.Account)</td>*@
+                                    @*<td>@item.Status</td>
+                                    <td>@item.Type</td>*@
+                                    <td>@item.CreateDateTime</td>
+                                    <td>@item.DueDateTime</td>
+                                    <td>@item.ClientName</td>
+                                    <td>@item.Amount</td>
+                                    <td>
+                                        <a class="btn btn-warning btn-circle" href="@Url.Action("GetQRCodeGuid", "VirtualExchangeRecord", new { prizeId = item.PrizeId, guid = item.Guid })"
+                                           data-toggle="tooltip" data-placement="bottom" title="取得批量QRCode">
+                                            <i class="fa fa-edit"></i>
+                                        </a>
+                                    </td>
+                                    @*<td>
+                                            <a class="btn btn-primary btn-circle" href="#modal-form-qrcode"
+                                               data-toggle="modal" title="取得充值條碼"
+                                               data-guid="@item.RecordCode"
+                                               data-action="@Url.Action("GetQRCode", "VirtualExchangeRecord", new { text = item.RecordCode })">
+                                                <i class="fa fa-qrcode"></i>
+                                            </a>
+                                        </td>*@
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div id="modal-form-qrcode" class="modal fade" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-body">
+                <div class="row">
+                    <div>
+                        <div class="ibox-content">
+                            <form class="form-horizontal">
+                                <img id="qrImg" alt="image" class="img-responsive" src="" style="display:block; margin:auto;">
+                            </form>
+                        </div>
+                        <div class="text-center">
+                            <button class="btn btn-w-m btn-primary" type="submit" data-dismiss="modal"><strong>關閉</strong></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    @Styles.Render("~/Content/plugins/dataTables/dataTablesStyles")
+}
+
+@section Scripts {
+    @Scripts.Render("~/plugins/dataTables")
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+
+            $('.dataTables-message').DataTable({
+                "order": [[0, "desc"]],
+            });
+
+
+            $('#modal-form-qrcode').on('show.bs.modal', function (e) {
+                var data = $(e.relatedTarget).data();
+                var url = data.action;
+                document.getElementById('qrImg').src = data.action;
+            })
+        });
+
+    </script>
+}

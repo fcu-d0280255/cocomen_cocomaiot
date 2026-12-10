@@ -1,0 +1,110 @@
+﻿@using Cocoma.ClawApp.Business.CoreBusiness.VirtualPrizeBusiness.ViewModels
+@model VirtualPrizeUpdateAuditViewModel
+
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-10">
+        <h2>審核兌換券</h2>
+        <ol class="breadcrumb">
+            <li>
+                <a href="@Url.Action("Index", "Home")">首頁</a>
+            </li>
+            <li>
+                <a href="@Url.Action("Index", "VirtualPrize")">虛擬兌換券</a>
+            </li>
+            <li class="active">
+                <strong>審核兌換券</strong>
+            </li>
+        </ol>
+    </div>
+    <div class="col-lg-2">
+
+    </div>
+</div>
+
+<div class="wrapper wrapper-content animated fadeInRight">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>審核兌換券</h5>
+                </div>
+                <div class="ibox-content">
+
+                    <form method="POST" role="form" id="create_form" action="@Url.Action("UpdatePrizeAudit")" class="form-horizontal">
+                        @Html.AntiForgeryToken()
+                        @Html.HiddenFor(m => m.GUID)
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label required">獎品規則</label>
+                            <div class="col-sm-10">
+                                @Html.DropDownListFor(m => m.PrizeRuleId, Model.RuleList, new { @class = "form-control", placeholder = "" })
+                                                              @Html.ValidationMessageFor(m => m.PrizeRuleId, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label required">獎項名稱</label>
+                            <div class="col-sm-10">
+                                @Html.TextBoxFor(m => m.Title, new { @class = "form-control", placeholder = ""@*, @readonly = "readonly"*@ })
+                                @Html.ValidationMessageFor(m => m.Title, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label required">審核狀態</label>
+                            <div class="col-sm-10">
+                                @Html.RadioButtonFor(m => m.IsAudit, false) 失敗
+                                @Html.RadioButtonFor(m => m.IsAudit, true) 通過
+                                @*@Html.TextBoxFor(m => m.IsAudit, new { @class = "form-control", placeholder = "")*@
+                                @Html.ValidationMessageFor(m => m.IsAudit, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label required">大小獎</label>
+                            <div class="col-sm-4">
+                                @Html.RadioButtonFor(m => m.IsBig, false) 小獎 
+                                @Html.RadioButtonFor(m => m.IsBig, true) 大獎 （如為轉轉樂獎品，設定成大獎表示<font class="btn-warning">出獎</font>）
+                                @*@Html.TextBoxFor(m => m.IsBig, new { @class = "form-control", id = "dueDateTime" })*@
+                                @Html.ValidationMessageFor(m => m.IsBig, "", new { @class = "text-danger" })
+                            </div>
+                            <div class="col-sm-3">
+                                <div id="datepicker2"></div>
+                            </div>
+                        </div>
+
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+                            <label class="col-sm-12 control-label required">必填欄位</label>
+                            <div class="col-sm-4 col-sm-offset-2">
+                                <button class="btn btn-primary" type="submit" id="submitbtn">確定</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="ibox-footer agile-detail">
+                    <a class="btn btn-warning" href="@Url.Action("Index")">
+                        <i class="fa fa-undo"></i>&nbsp;回列表頁
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/jqueryval")
+    @Scripts.Render("~/plugins/vue")
+    @Html.Partial("_PhotoRegionTemplate")
+
+    <script>
+
+        (function ($) {
+
+        })(jQuery);
+
+    </script>
+}

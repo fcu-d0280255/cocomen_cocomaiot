@@ -1,0 +1,91 @@
+﻿@using Cocoma.ClawApp.Business.CoreBusiness.VirtualExchangeRecordBusiness.ViewModels
+@model SerialNumberShortCutCreateViewModel
+@{
+    ViewBag.Title = "新增序號捷徑";
+}
+
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-10">
+        <h2>新增序號捷徑</h2>
+        <ol class="breadcrumb">
+            <li>
+                <a href="@Url.Action("Index", "Home")">首頁</a>
+            </li>
+            <li class="active">
+                <strong>新增序號捷徑</strong>
+            </li>
+        </ol>
+    </div>
+    <div class="col-lg-2">
+
+    </div>
+</div>
+
+<div class="wrapper wrapper-content animated fadeInRight">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>新增序號捷徑</h5>
+                </div>
+                <div class="ibox-content">
+                    <form method="post" action="@Url.Action("SerialNumberShortCutCreate")" class="form-horizontal">
+                        @Html.AntiForgeryToken()
+
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label required">獎品</label>
+                            <div class="col-sm-10">
+                                @Html.DropDownListFor(m => m.PrizeGuid, Model.PrizeList, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(m => m.PrizeGuid, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                        <div class="hr-line-dashed"></div>
+
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">IOS捷徑</label>
+                            <div class="col-sm-10">
+                                @Html.TextBoxFor(m => m.IosShortCut, new { @class = "form-control", placeholder = "Ios" })
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">Android捷徑</label>
+                            <div class="col-sm-10">
+                                @Html.TextBoxFor(m => m.AndroidShortCut, new { @class = "form-control", placeholder = "Android" })
+                            </div>
+                        </div>
+
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+                            <div class="col-sm-4 col-sm-offset-2">
+                                <button class="btn btn-primary" type="submit">確定</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="ibox-footer agile-detail">
+                    <button class="btn btn-warning" onclick="location.href='@Url.Action("SerialNumberShortCutIndex", "VirtualExchangeRecord")'">
+                        <i class="fa fa-undo"></i>&nbsp;回上一頁
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+
+    @Styles.Render("~/plugins/datetimepickerStyles")
+
+}
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    @Scripts.Render("~/plugins/datetimepicker")
+
+}
+
+
+
+
+

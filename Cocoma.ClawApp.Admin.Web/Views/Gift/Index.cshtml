@@ -1,0 +1,109 @@
+﻿
+@{
+    ViewBag.ControllerName = "Mascot";
+    ViewBag.Title = "隨機贈品管理";
+}
+
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-10">
+        <h2>@ViewBag.Title</h2>
+        <ol class="breadcrumb">
+            <li>
+                <a href="@Url.Action("Index", "Home")">首頁</a>
+            </li>
+            <li>
+                吉祥物管理
+            </li>
+            <li class="active">
+                <strong>@ViewBag.Title</strong>
+            </li>
+        </ol>
+    </div>
+</div>
+
+@*列表頁*@
+<div id="app" class="wrapper wrapper-content animated fadeInRight">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>@ViewBag.Title</h5>
+                </div>
+                <div class="ibox-content">
+                    <div class="row">
+                        <div class="col-sm-12 m-b-xs">
+                            <a href="@Url.Action("Detail", "Gift", new { isVirtual = false })" class="btn btn-primary" title="新增實體獎">
+                                <i class="fa fa-plus"></i>&nbsp;新增實體獎
+                            </a>
+                            <a href="@Url.Action("Detail", "Gift", new { isVirtual = true })" class="btn btn-success" title="新增虛擬獎">
+                                <i class="fa fa-plus"></i>&nbsp;新增虛擬獎
+                            </a>
+                        </div>
+                    </div>
+                    <p class="text-right">
+                        目前機率加總<span class="text-danger" v-text="giftRateAmount + '%'"></span>(合計應為100%)
+                    </p>
+                    <div class="hr-line-dashed"></div>
+                    <geo-page-info v-bind:params="params" v-on:triggerquery="query()"></geo-page-info>
+                    <table class="table table-striped table-bordered table-hover dataTables-message dataTable">
+                        <thead>
+                            <tr>
+                                <th v-bind:class="getSortClass('PhotoId')" v-on:click="sorting('PhotoId')">贈品圖片</th>
+                                <th v-bind:class="getSortClass('Name')" v-on:click="sorting('Name')">贈品名稱</th>
+                                <th v-bind:class="getSortClass('Inventory')" v-on:click="sorting('Inventory')">可兌換數量</th>
+                                <th v-bind:class="getSortClass('GiftRate')" v-on:click="sorting('GiftRate')">中獎機率</th>
+                                <th v-bind:class="getSortClass('ClientName')" v-on:click="sorting('ClientName')">供應商</th>
+                                <th v-bind:class="getSortClass('IsVirtual')" v-on:click="sorting('IsVirtual')">虛擬獎</th>
+                                <th>修改</th>
+                                <th>啟用</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="gradeX" v-for="(q, idx) in querys">
+                                <td width="25%">
+                                    <img class="list-photo" v-bind:src="'@Url.Action("Detail/", "MascotPhoto")' + q.photoId" alt="" />
+                                </td>
+                                <td v-text="q.name"></td>
+                                <td v-text="q.inventory"></td>
+                                <td v-text="q.giftRate"></td>
+                                <td v-text="q.clientName"></td>
+                                <td>
+                                    <span class="enable" v-bind:class="{ 'true': q.isVirtual }">
+                                        <i class="fa fa-check-circle-o"></i>
+                                    </span>
+                                </td>
+                                <td>
+                                    <a class="btn btn-primary btn-circle" v-bind:href="'@Url.Action("Detail/", "Gift")' + q.giftPrizeId + '?isVirtual=' + q.isVirtual">
+                                        <i class="fa fa-pencil"></i>
+                                    </a>
+                                </td>
+                                <td>
+                                    <span class="enable" v-bind:class="{ 'true': q.isPublish }">
+                                        <i class="fa fa-check-circle-o"></i>
+                                    </span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <geo-pagination v-bind:pagination="pagination" v-on:changepage="query"></geo-pagination>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@section Styles {
+    @Styles.Render("~/Content/plugins/dataTables/dataTablesStyles")
+}
+
+@section Scripts {
+    <script src="@Url.Content("~/Scripts/plugins/vue/vue-resource.min.js")"></script>
+    <script src="@Url.Content("~/Scripts/geo/components/mixinMethod.js")"></script>
+    @Scripts.Render("~/plugins/vue")
+    <script src="@Url.Content("~/Scripts/geo/components/pagination.js")"></script>
+    <script src="@Url.Content("~/Scripts/geo/components/pageInfo.js")"></script>
+
+    <script src="@Url.Content("~/Scripts/geo/gift/index.js")"></script>
+}
+

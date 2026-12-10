@@ -1,0 +1,96 @@
+﻿@using Cocoma.ClawApp.Business.CoreBusiness.ManagerBusiness.ViewModels
+@model DetailsViewModel
+
+
+@{
+    ViewBag.Title = "Details";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-10">
+        <h2>詳細資料</h2>
+        <ol class="breadcrumb">
+            <li>
+                <a href="@Url.Action("Dashboard_1", "Dashboards")">首頁</a>
+            </li>
+            <li>
+                <a>管理者帳號</a>
+            </li>
+            <li class="active">
+                <strong>管理者帳號詳細資料</strong>
+            </li>
+        </ol>
+    </div>
+    <div class="col-lg-2">
+
+    </div>
+</div>
+
+<div class="wrapper wrapper-content animated fadeInRight">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>管理者帳號詳細資料</h5>
+                </div>
+                <div class="ibox-content">
+                    <div class="row">
+                        <div class="col-sm-5 m-b-xs">
+                            <a class="btn btn-primary" href="@Url.Action("Update", new { guid = Model.GUID })">
+                                <i class="fa fa-pencil"></i>&nbsp;編輯
+                            </a>
+                        </div>
+                    </div>
+                    <div class="hr-line-dashed"></div>
+                    <div class="table-responsive">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>欄位名稱</th>
+                                    <th>內容</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>帳號</td>
+                                    <td>@Model.Account</td>
+                                </tr>
+                                <tr>
+                                    <td>姓名</td>
+                                    <td>@Model.Name</td>
+                                </tr>
+                                <tr>
+                                    <td>暱稱</td>
+                                    <td>@Model.NickName</td>
+                                </tr>
+                                <tr>
+                                    <td>手機</td>
+                                    <td>@Model.CellPhoneNumber</td>
+                                </tr>
+                                <tr>
+                                    <td>信箱</td>
+                                    <td>@Model.Mail</td>
+                                </tr>
+                                <tr>
+                                    <td>更新時間</td>
+                                    <td>@Model.UpdateDateTime</td>
+                                </tr>
+                                <tr>
+                                    <td>創立時間</td>
+                                    <td>@Model.CreateDateTime</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="ibox-footer agile-detail">
+                    <a class="btn btn-warning" href="@Url.Action("Index", "Manager")">
+                        <i class="fa fa-undo"></i>&nbsp;回列表頁
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

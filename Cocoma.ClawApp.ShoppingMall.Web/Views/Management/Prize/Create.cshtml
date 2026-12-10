@@ -1,0 +1,148 @@
+﻿@using Cocoma.ClawApp.Business.ViewModels.Mall;
+@using Cocoma.ClawApp.Business.ViewModels.Mall.Prize;
+@using Cocoma.ClawApp.ShoppingMall.Web.ViewModels.Prize;
+@using Cocoma.ClawApp.Business.CoreBusiness.PrizeBusiness.ViewModel;
+
+@model Cocoma.ClawApp.ShoppingMall.Web.ViewModels.Page.Management.PrizeCreateView
+@{
+    ViewBag.Title = "Create";
+
+    PrizeCreateRequest prize = Model != null ? Model.Prize : null;
+    PrizeDetail detail = Model != null ? Model.PrizeDetail : null;
+    List<Photo> photos = detail != null ?
+                         detail.Photos.Select(m => new Photo
+                         {
+                             Id = Convert.ToInt64(m.Id),
+                             FileName = m.FileName,
+                             Src = Url.Action("Details", "Photo", new { filename = m.FileName, folder = "Prize" })
+                         })
+                                      .ToList() :
+                         new List<Photo>();
+}
+
+<h2>Create</h2>
+@Html.ActionLink("<<", "List")<br />
+
+@if (detail == null)
+{
+    <form method="post" id="create_form" action="@Url.Action("Create")">
+        <label>Name: </label><input name="Name" type="text" value="@(prize != null ? prize.Name : string.Empty)" /><br />
+        <label>Description: </label><input name="Description" type="text" value="@(prize != null ? prize.Description : string.Empty)" /><br />
+        <label>Inventory: </label><input name="Inventory" type="text" value="@(prize != null ? prize.Inventory : 0)" /><br />
+        <label>IsVoucher: </label><input name="IsVoucher" type="checkbox" value="True" @(prize != null && prize.IsVoucher ? "checked" : string.Empty) /><br />
+        <label>IsPublic: </label><input name="IsPublic" type="checkbox" value="True" @(prize != null && prize.IsPublic ? "checked" : string.Empty) /><br />
+        <label>Price: </label><input name="Price" type="text" value="@(prize != null ? prize.Price : 0)" /><br />
+        <label>ExtraFee: </label><input name="ExtraFee" type="text" value="@(prize != null ? prize.ExtraFee : 0)" /><br />
+        <label>Specification: </label><input name="Specification" type="text" value="@(prize != null ? prize.Specification : string.Empty)" /><br />
+        <label>RestrictedReceivingWay: </label>@Html.DropDownList("RestrictedReceivingWay", Model.RestrictedReceivingWayItems)<br />
+        <label>ExpirationDays: </label><input name="ExpirationDays" value="@(prize != null ? prize.ExpirationDays : 0)" /><br />
+        <label>Catalog: </label>@Html.DropDownList("CatalogId", Model.CatalogItems, Model.DefaultCatalog)<br />
+        <div id="photo_region"></div>
+        <input type="submit" value="Create" />
+    </form>
+}
+else
+{
+    <label>Id:</label><label>@detail.Id</label><br />
+    <label>Name:</label><label>@detail.Name</label><br />
+    <label>Description:</label><label>@detail.Description</label><br />
+    <label>Inventory:</label><label>@detail.Inventory</label><br />
+    <label>IsVoucher:</label><label>@detail.IsVoucher</label><br />
+    <label>IsPublic:</label><label>@detail.IsPublic</label><br />
+    <label>Price:</label><label>@detail.Price</label><br />
+    <label>ExtraFee:</label><label>@detail.ExtraFee</label><br />
+    <label>Specification:</label><label>@detail.Specification</label><br />
+    <label>RestrictedReceivingWay:</label><label>@detail.RestrictedReceivingWay.ToDescription()</label><br />
+    <label>ExpirationDays:</label><label>@detail.ExpirationDays</label><br />
+    <label>Catalog:</label><label>@(detail.Catalog != null ? detail.Catalog.NameCache : string.Empty)</label><br />
+    foreach (var photo in photos)
+    {
+        <div class="thumb" style="display: inline-block">
+            <a href="#modal-form-image-@photo.Id" data-toggle="modal"><img src=@photo.Src height="100" onerror="this.style.display='none'"></a>
+        </div>
+    }
+    foreach (var photo in photos)
+    {
+
+        <div id="modal-form-image-@photo.Id" class="modal fade" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-body">
+                        <div class="row">
+                            <div>
+                                <div class="ibox-content">
+                                    <form class="form-horizontal">
+                                        <img alt="image" class="img-responsive" src=@photo.Src style="display:block; margin:auto;">
+                                    </form>
+                                </div>
+                                <div class="text-center">
+                                    <button class="btn btn-w-m btn-primary" type="submit" data-dismiss="modal"><strong>關閉</strong></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+}
+<br />
+
+
+@section Scripts {
+
+    @if (HttpContext.Current.IsDebuggingEnabled)
+    {
+        <script type="text/javascript">
+            $(document).ready(function () {
+                if ($('input[name$="Name"]').val() == '')
+                    $('input[name$="Name"]').val("123");
+                if ($('input[name$="Description"]').val() == '')
+                    $('input[name$="Description"]').val("456");
+                if ($('input[name$="Inventory"]').val() == '0')
+                    $('input[name$="Inventory"]').val("100");
+                $('input[name$="IsVoucher"]').prop('checked', true);
+                $('input[name$="IsPublic"]').prop('checked', true);
+                if ($('input[name$="Price"]').val() == '')
+                    $('input[name$="Price"]').val("321");
+                if ($('input[name$="Specification"]').val() == '')
+                    $('input[name$="Specification"]').val("aaa");
+            });
+        </script>
+    }
+
+    @if (detail == null)
+    {
+        @Scripts.Render("~/plugins/vue");
+        @Html.Partial("_PhotoRegionTemplate")
+        <script>
+
+            (function ($) {
+
+                new $.PhotoRegion({
+
+                    el: "#photo_region",
+
+                    data: {
+
+                            images: @Html.Raw(Json.Encode(photos)),
+
+                            title: "商品圖片",
+                            photo_required: true,
+
+                            upload_action: "@Url.Action("Create", "Photo", new { folder = "Prize" })",
+                            upload_model_name: "file",
+
+                            delete_action: "@Url.Action("Delete", "Photo", new { folder = "Prize" })",
+                            delete_model_name: "Id",
+
+                            form_id: "#create_form",
+                            submit_model_name: "PhotoIds",
+                        }
+                });
+
+            })(jQuery);
+
+        </script>
+    }
+}

@@ -1,0 +1,134 @@
+﻿@model Binodata.ClawDevice.Management.Business.CoreBusiness.RentBusiness.ViewModel.UpdateRentViewModel
+@{
+    ViewBag.Title = "Update";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-10">
+        <h2>更新收租資訊</h2>
+        <ol class="breadcrumb">
+            <li>
+                <a href="@Url.Action("Dashboard_1", "Dashboards")">首頁</a>
+            </li>
+            <li>
+                <a>收租</a>
+            </li>
+            <li class="active">
+                <strong>更新收租資訊</strong>
+            </li>
+        </ol>
+    </div>
+    <div class="col-lg-2">
+
+    </div>
+</div>
+
+<div class="wrapper wrapper-content animated fadeInRight">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>更新收租資訊</h5>
+                </div>
+                <div class="ibox-content">
+                    <form class="form-horizontal" method="post" action="@Url.Action("Update", new { Guid = Model.Guid})">
+                        @Html.AntiForgeryToken()
+
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">全名</label>
+                            <label class="col-sm-10 control-label-left">@Model.Name</label>
+                        </div>
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">簡稱</label>
+                            <label class="col-sm-10 control-label-left">@Model.NickName</label>
+                        </div>
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+                            @Html.LabelFor(m => m.PayType, new { @class = "col-sm-2 control-label required" })
+                            <div class="col-sm-10" id="PayType">
+                                <label>@Html.RadioButtonFor(m => m.PayType, "1", new { id = "PayType_1" })&nbsp;是</label>&nbsp;&nbsp;
+                                <label>@Html.RadioButtonFor(m => m.PayType, "0", new { id = "PayType_0" })&nbsp;否</label>
+                                @Html.ValidationMessageFor(m => m.PayType, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+                            @Html.LabelFor(m => m.PayTWD, new { @class = "col-sm-2 control-label required" })
+                            <div class="col-sm-10">
+                                @Html.TextBoxFor(m => m.PayTWD, new { @class = "form-control", placeholder = Html.DisplayNameFor(m => m.PayTWD) })
+                                @Html.ValidationMessageFor(m => m.PayTWD, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+                            @Html.LabelFor(m => m.FinalMonthlyPayDay, new { @class = "col-sm-2 control-label required" })
+                            <div class="col-sm-10">
+                                @Html.TextBoxFor(m => m.FinalMonthlyPayDay, new { @class = "form-control", placeholder = Html.DisplayNameFor(m => m.FinalMonthlyPayDay) })
+                                @Html.ValidationMessageFor(m => m.FinalMonthlyPayDay, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+                            <label class="col-sm-12 control-label required">必填欄位</label>
+                            <div class="col-sm-4 col-sm-offset-2">
+                                <button class="btn btn-primary" type="submit">確定</button>
+                            </div>
+                        </div>
+                    </form>
+
+
+                </div>
+                <div class="ibox-footer agile-detail">
+                    <a class="btn btn-warning" href="@Url.Action("RentList", "Rent", new { Area = "RentManagement"})">
+                        <i class="fa fa-undo"></i>&nbsp;回列表頁
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+
+    @Scripts.Render("~/bundles/jqueryval")
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $('#PayType_1').click(function () {
+                $('#PayTWD, #FinalMonthlyPayDay')
+                    .prop('disabled', false);
+            });
+            $('#PayType_0').click(function () {
+                $('#PayTWD, #FinalMonthlyPayDay')
+                    .prop('disabled', true).val(0);
+            });
+            $('#PayType :checked').click();
+
+        });
+
+        //租金驗證
+        $.validator.unobtrusive.adapters.addBool("paytwd");
+        $.validator.addMethod("paytwd", function (value, element, param) {
+            var payType = $('#PayType :checked').val(); //undefined, 0, 1  
+            var iValue = parseInt(value, 10);
+            if (isNaN(iValue)) return false;
+            if (payType === '1') return iValue > 0;
+            if (payType === '0') return iValue === 0;
+            return true;
+        });
+
+        //收租日驗證
+        $.validator.unobtrusive.adapters.addBool("finalmonthlypayday");
+        $.validator.addMethod("finalmonthlypayday", function (value, element, param) {
+            var payType = $('#PayType :checked').val(); //undefined, 0, 1  
+            var iValue = parseInt(value, 10);
+            if (isNaN(iValue)) return false;
+            if (payType === '1') return iValue >= 1 && iValue <= 28;
+            if (payType === '0') return iValue === 0;
+            return true;
+        });
+    </script>
+
+}

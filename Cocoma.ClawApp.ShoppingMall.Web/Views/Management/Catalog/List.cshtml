@@ -1,0 +1,29 @@
+﻿
+@{
+    ViewBag.Title = "List";
+}
+
+<h2>List</h2>
+@Html.ActionLink("<<", "Index", "Management", new { }, new { })
+<hr />
+
+@Html.ActionLink("Create", "Create", "CatalogManagement", new { }, new { })
+<ul>
+    @foreach (var catalog in Model)
+    {
+        <li>
+            <label>Name: </label><label>@catalog.Name</label><br />
+            <label>Name Cache: </label><label>@catalog.NameCache</label><br />
+            @if (HttpContext.Current.IsDebuggingEnabled)
+            {
+                <label>Id Cache: </label><label>@catalog.IdCache</label><br />
+            }
+            @Html.ActionLink("Edit", "Edit", new { Id = catalog.Id })
+            @using (Html.BeginForm("Delete", "CatalogManagement"))
+            {
+                @Html.Hidden("Id", (object)catalog.Id);
+                <input type="submit" value="Delete" />
+            }
+        </li>
+    }
+</ul>

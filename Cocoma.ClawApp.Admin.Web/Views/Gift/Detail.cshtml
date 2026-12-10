@@ -1,0 +1,238 @@
+﻿
+@{
+    ViewBag.ControllerName = "Mascot";
+    ViewBag.Title = "隨機贈品詳細頁";
+}
+
+@section Styles {
+    <link href="@Url.Content("~/Content/select2.min.css")" rel="stylesheet" />
+}
+
+<div id="app">
+    <div class="row wrapper border-bottom white-bg page-heading">
+        <div class="col-lg-10">
+            <h2 v-text="title"></h2>
+            <ol class="breadcrumb">
+                <li>
+                    <a href="@Url.Action("Index", "Home")">首頁</a>
+                </li>
+                <li>
+                    吉祥物管理
+                </li>
+                <li>
+                    <a href="@Url.Action("Index", "Gift")">隨機贈品管理</a>
+                </li>
+                <li class="active">
+                    <strong v-text="title"></strong>
+                </li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="wrapper wrapper-content animated fadeInRight">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="ibox float-e-margins">
+                    <div class="ibox-title">
+                        <h5 v-text="title"></h5>
+                    </div>
+                    <div class="ibox-content">
+                        <div class="form-horizontal">
+
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label required">贈品名稱</label>
+                                <div class="col-sm-10">
+                                    <input type="text" class="form-control" value=""
+                                           v-model="newData.name"
+                                           v-validate="newData.name"
+                                           data-rules="required" />
+                                    <div v-show="errors.has('newData.name') && !isFirstSelect">
+                                        <div class="text-danger p-xs">請填寫贈品名稱！</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="hr-line-dashed"></div>
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label required">可兌換數量</label>
+                                <div class="col-sm-10 form-inline">
+                                    <input type="number" min="0" class="form-control"
+                                           v-model="newData.inventory"
+                                           v-validate="newData.inventory"
+                                           data-rules="required" /> (請輸入整數)
+                                    <div v-show="errors.has('newData.inventory') && !isFirstSelect">
+                                        <div class="text-danger p-xs">請填寫可兌換數量！</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="hr-line-dashed"></div>
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label required">中獎機率</label>
+                                <div class="col-sm-10 form-inline">
+                                    <input type="number" min="0" class="form-control"
+                                           v-model="newData.giftRate"
+                                           v-validate="newData.giftRate"
+                                           data-rules="required" /> (請輸入整數) <br />
+                                    目前機率加總<span class="text-danger" v-text="giftRateAmount + '%'"></span>，合計應為100%
+                                    <div v-show="errors.has('newData.giftRate') && !isFirstSelect">
+                                        <div class="text-danger p-xs">請填寫中獎機率！</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="hr-line-dashed"></div>
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label required">取得方式</label>
+                                <div class="col-sm-10">
+                                    <geo-multi-select2 data-rules="required"
+                                                       v-bind:default-values="[newData.shippingType]"
+                                                       v-bind:options="shippingTypeList"
+                                                       placeholder="請選擇..."
+                                                       v-bind:multiple="false"
+                                                       v-on:changed="setShippingType"></geo-multi-select2>
+                                    <div v-show="errors.has('newData.shippingtype') && !isFirstSelect">
+                                        <div class="text-danger p-xs">請選擇取得方式！</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="hr-line-dashed"></div>
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label required">保留天數</label>
+                                <div class="col-sm-10 form-inline">
+                                    <input type="number" min="0" class="form-control"
+                                           v-model="newData.keepDays"
+                                           v-validate="newData.keepDays"
+                                           data-rules="required" /> (請輸入整數)
+                                    <div v-show="errors.has('newData.keepDays') && !isFirstSelect">
+                                        <div class="text-danger p-xs">請填寫保留天數！</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div v-if="isVirtual">
+                                <div class="hr-line-dashed"></div>
+                                <div class="form-group">
+                                    <label class="col-sm-2 control-label required">有效日期</label>
+                                    <div class="col-sm-10 form-inline">
+                                        <input type="date" class="form-control"
+                                               v-model="newData.dueDateTime"
+                                               v-validate="newData.dueDateTime"
+                                               data-rules="required" /> (格式為yyyy/mm/dd)
+                                        <div v-show="errors.has('newData.dueDateTime') && !isFirstSelect && isVirtual">
+                                            <div class="text-danger p-xs">請填寫有效日期！</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="hr-line-dashed"></div>
+                                <div class="form-group">
+                                    <label class="col-sm-2 control-label required">供應商</label>
+                                    <div class="col-sm-10">
+                                        <geo-multi-select2 v-validate="newData.clientGUID"
+                                                           data-rules="required"
+                                                           v-bind:default-values="[newData.clientGUID]"
+                                                           v-bind:options="clients"
+                                                           placeholder="請選擇..."
+                                                           v-bind:multiple="false"
+                                                           v-on:changed="setClientGUID"></geo-multi-select2>
+                                        <div v-show="errors.has('newData.clientGUID') && !isFirstSelect && isVirtual">
+                                            <div class="text-danger p-xs">請選擇供應商！</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="hr-line-dashed"></div>
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label required">上傳圖片</label>
+                                <div class="col-sm-10 form-inline">
+                                    <geo-photo-upload id="giftPhoto" v-bind:photo-count="1" v-bind:ori-photos="getPhotoArr(newData.photoId, 0)" v-on:getmodifyphotos="getModifyPhotos" v-bind:type-id="0"></geo-photo-upload>
+                                    <div v-show="!newData.photoId && !isFirstSelect">
+                                        <div class="text-danger p-xs">請上傳圖片！</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="hr-line-dashed"></div>
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label">狀態</label>
+                                <div class="col-sm-10">
+                                    <div class="checkbox">
+                                        <label>
+                                            <input type="checkbox" v-model="newData.isPublish"> 啟用
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div v-show="giftPrizeId">
+                                <div class="hr-line-dashed"></div>
+                                <div class="form-group">
+                                    <label class="col-sm-2 control-label">建立者</label>
+                                    <div class="col-sm-10">
+                                        <p class="text-control" v-text="newData.createdBy"></p>
+                                    </div>
+                                </div>
+
+                                <div class="hr-line-dashed"></div>
+                                <div class="form-group">
+                                    <label class="col-sm-2 control-label">最後更新者</label>
+                                    <div class="col-sm-10">
+                                        <p class="text-control" v-text="newData.updatedBy"></p>
+                                    </div>
+                                </div>
+
+                                <div class="hr-line-dashed"></div>
+                                <div class="form-group">
+                                    <label class="col-sm-2 control-label">建立時間</label>
+                                    <div class="col-sm-10">
+                                        <p class="text-control" v-text="dateConvert(newData.createdDate)">2018/12/5 下午 05:18:23</p>
+                                    </div>
+                                </div>
+
+                                <div class="hr-line-dashed"></div>
+                                <div class="form-group">
+                                    <label class="col-sm-2 control-label">更新時間</label>
+                                    <div class="col-sm-10">
+                                        <p class="text-control" v-text="dateConvert(newData.updatedDate)">2018/12/5 下午 05:18:23</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="hr-line-dashed"></div>
+                            <div class="form-group">
+                                <label class="col-sm-12 control-label required">必填欄位</label>
+                                <div class="col-sm-4 col-sm-offset-2">
+                                    <button class="btn btn-primary" type="button" v-on:click="checkValidate()">確定</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ibox-footer agile-detail">
+                        <a class="btn btn-warning" href="@Url.Action("Index")">
+                            <i class="fa fa-undo"></i>&nbsp;回列表頁
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="@Url.Content("~/Scripts/moment/moment.min.js")"></script>
+    <script src="@Url.Content("~/Scripts/moment/zh-tw.js")"></script>
+    <script src="@Url.Content("~/Scripts/select2/select2.full.min.js")"></script>
+    <script src="@Url.Content("~/Scripts/plugins/vue/vue-resource.min.js")"></script>
+    <script src="@Url.Content("~/Scripts/vee-validate/vee-validate.min.js")"></script>
+    <script src="@Url.Content("~/Scripts/geo/components/mixinMethod.js")"></script>
+    <script src="@Url.Content("~/Scripts/geo/components/multiSelect2.js")"></script>
+    <script src="@Url.Content("~/Scripts/geo/components/photoUpload.js")"></script>
+    @Scripts.Render("~/plugins/vue")
+
+    <script src="@Url.Content("~/Scripts/geo/gift/detail.js")"></script>
+
+}
+

@@ -1,0 +1,125 @@
+﻿@using Cocoma.ClawApp.Business.CoreBusiness.PrizeBusiness.ViewModel
+@model ManageEditRespondViewModel
+
+@{
+    ViewBag.Title = "Update";
+}
+
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-10">
+        <h2>更新商品設定</h2>
+        <ol class="breadcrumb">
+            <li>
+                <a href="@Url.Action("Index", "Home")">首頁</a>
+            </li>
+            <li>
+                <a href="@Url.Action("Index", "Prize")">商品貨幣管理</a>
+            </li>
+            <li class="active">
+                <strong>更新商品設定</strong>
+            </li>
+        </ol>
+    </div>
+    <div class="col-lg-2">
+
+    </div>
+</div>
+
+<div class="wrapper wrapper-content animated fadeInRight">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>更新商品設定</h5>
+                </div>
+                <div class="ibox-content">
+
+                    <div class="form-group">
+                        <label class="col-lg-2 control-label">兌換類型 : </label>
+                        @Model.PrizeRuleString
+                    </div>
+                    <div class="hr-line-dashed"></div>
+                    <div class="form-group">
+                        <label class="col-lg-2 control-label">獎項 : </label>
+                        @Model.Title
+                    </div>
+                    <div class="hr-line-dashed"></div>
+                    <div class="form-group">
+                        <label class="col-lg-2 control-label">獎品名稱 : </label>
+                        @Model.Name
+                    </div>
+                    <div class="hr-line-dashed"></div>
+
+                    <form method="POST" action="@Url.Action("Update")" id="update_form" class="form-horizontal">
+
+                        @Html.AntiForgeryToken()
+                        @Html.HiddenFor(m => m.GUID)
+
+
+                        @if (Model.PrizeRuleString != "晶幣商城")
+                        {
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label">額外晶幣數</label>
+                                <div class="col-sm-10">
+                                    @Html.TextBoxFor(m => m.ExtraCoinCost, new { @class = "form-control" })
+                                    @Html.ValidationMessageFor(m => m.ExtraCoinCost, "", new { @class = "text-danger" })
+                                </div>
+                            </div>
+                            <div class="hr-line-dashed"></div>
+                        }
+
+                        <div class="form-group">
+                            <label class="col-lg-2 control-label">返回次數</label>
+                            <div class="col-sm-10">
+                                @Html.TextBoxFor(m => m.RecycleDeposit, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(m => m.RecycleDeposit, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">返回晶幣數</label>
+                            <div class="col-sm-10">
+                                @Html.TextBoxFor(m => m.RecycleCoin, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(m => m.RecycleCoin, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label required">返回貨幣狀態</label>
+                            <div class="col-sm-10">
+                                @Html.DropDownList("RecycleStatus", Model.RecycleStatusList, new { @class = "form-control" })
+
+                            </div>
+                        </div>
+
+
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+                            <div class="col-sm-4 col-sm-offset-2">
+                                <button class="btn btn-primary" type="submit">確定</button>
+                            </div>
+                        </div>
+                    </form>
+
+                </div>
+                <div class="ibox-footer agile-detail">
+                    <a class="btn btn-warning" href="@Url.Action("Index")">
+                        <i class="fa fa-undo"></i>&nbsp;回列表頁
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/jqueryval")
+
+    @Scripts.Render("~/plugins/vue")
+    @Html.Partial("_PhotoRegionTemplate")
+
+}

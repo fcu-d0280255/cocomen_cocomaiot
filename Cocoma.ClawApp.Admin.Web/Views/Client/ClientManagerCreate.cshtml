@@ -1,0 +1,125 @@
+﻿@using Cocoma.ClawApp.Business.CoreBusiness.ClientBusiness.ViewModels
+@model CreateClientManagerViewModel
+@{
+    ViewBag.Title = "Add";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-10">
+        <h2>新增經銷商帳號</h2>
+        <ol class="breadcrumb">
+            <li>
+                <a href="@Url.Action("Index", "Home")">首頁</a>
+            </li>
+            <li>
+                <a href="@Url.Action("Index", "Client")">經銷商</a>
+            </li>
+            <li>
+               經銷商詳細資料
+            </li>
+            <li class="active">
+                <strong>新增經銷商帳號</strong>
+            </li>
+        </ol>
+    </div>
+    <div class="col-lg-2">
+
+    </div>
+</div>
+
+<div class="wrapper wrapper-content animated fadeInRight">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>新增下層單位帳號</h5>
+                </div>
+                <div class="ibox-content">
+                    <form method="post" action="@Url.Action("ClientManagerCreate")" class="form-horizontal">
+                        @Html.AntiForgeryToken()
+                        @Html.HiddenFor(m => m.GUID)
+                        @Html.HiddenFor(m => m.ClientGuid)
+                        @Html.HiddenFor(m => m.ClientId)
+                        <div class="form-group">
+                            @Html.LabelFor(m => m.Account, new { @class = "col-sm-2 control-label required" })
+                            <div class="col-sm-10">
+                                @Html.TextBoxFor(m => m.Account, new { @class = "form-control", placeholder = Html.DisplayNameFor(m => m.Account) })
+                                @Html.ValidationMessageFor(m => m.Account, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+                            @Html.LabelFor(m => m.Password, new { @class = "col-sm-2 control-label required" })
+                            <div class="col-sm-10">
+                                @Html.PasswordFor(m => m.Password, new { @class = "form-control", placeholder = Html.DisplayNameFor(m => m.Password) })
+                                @Html.ValidationMessageFor(m => m.Password, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+                            @Html.LabelFor(m => m.ConfirmedPassword, new { @class = "col-sm-2 control-label required" })
+                            <div class="col-sm-10">
+                                @Html.PasswordFor(m => m.ConfirmedPassword, new { @class = "form-control", placeholder = Html.DisplayNameFor(m => m.ConfirmedPassword) })
+                                @Html.ValidationMessageFor(m => m.ConfirmedPassword, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+                            @Html.LabelFor(m => m.Name, new { @class = "col-sm-2 control-label required" })
+                            <div class="col-sm-10">
+                                @Html.TextBoxFor(m => m.Name, new { @class = "form-control", placeholder = Html.DisplayNameFor(m => m.Name) })
+                                @Html.ValidationMessageFor(m => m.Name, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+                            @Html.LabelFor(m => m.CellPhoneNumber, new { @class = "col-sm-2 control-label" })
+                            <div class="col-sm-10">
+                                @Html.TextBoxFor(m => m.CellPhoneNumber, new { @class = "form-control", placeholder = Html.DisplayNameFor(m => m.CellPhoneNumber) })
+                                @Html.ValidationMessageFor(m => m.CellPhoneNumber, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+                            @Html.LabelFor(m => m.Mail, new { @class = "col-sm-2 control-label" })
+                            <div class="col-sm-10">
+                                @Html.TextBoxFor(m => m.Mail, new { @class = "form-control", placeholder = Html.DisplayNameFor(m => m.Mail) })
+                                @Html.ValidationMessageFor(m => m.Mail, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+
+                            <label class="col-sm-2 control-label"></label>
+                            <div class="col-sm-10">
+                                @Html.ValidationSummary(true, "信箱或電話 擇一必填", new { @class = "text-danger" })
+                                @Html.ValidationMessage("ValidateException", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+                            <label class="col-sm-12 control-label required">必填欄位</label>
+                            <div class="col-sm-4 col-sm-offset-2">
+                                <button class="btn btn-primary" type="submit">確定</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="ibox-footer agile-detail">
+                    <a class="btn btn-warning" href="@Url.Action("Details", new { guid = ViewBag.ClientGuid})">
+                        <i class="fa fa-undo"></i>&nbsp;回列表頁
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+
+</div>
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    @Scripts.Render("~/PrivateScripts")
+}

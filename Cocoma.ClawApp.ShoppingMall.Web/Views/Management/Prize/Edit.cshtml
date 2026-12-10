@@ -1,0 +1,238 @@
+﻿@using Cocoma.ClawApp.Business.Models.Mall;
+@using Cocoma.ClawApp.Business.ViewModels.Mall;
+@using Cocoma.ClawApp.Business.ViewModels.Mall.Prize;
+@using Cocoma.ClawApp.ShoppingMall.Web.ViewModels.Prize;
+@using Cocoma.ClawApp.Business.CoreBusiness.PrizeBusiness.ViewModel;
+
+@model Cocoma.ClawApp.ShoppingMall.Web.ViewModels.Page.Management.PrizeEditView
+@{
+    ViewBag.Title = "Edit";
+
+    PrizeEditRequest prize = Model != null ? Model.Prize : null;
+    List<MallCatalog> prize_catalogs = Model != null ? Model.PrizeCatalogs : new List<MallCatalog>();
+    PrizeDetail detail = Model != null ? Model.PrizeDetail : null;
+    List<Photo> photos = detail != null ?
+                         detail.Photos.Select(m => new Photo
+                         {
+                             Id = Convert.ToInt64(m.Id),
+                             FileName = m.FileName,
+                             Src = Url.Action("Details", "Photo", new { filename = m.FileName, folder = "Prize" })
+                         })
+                                      .ToList() :
+                         prize != null ?
+                         Model.PrizePhotos.Select(m => new Photo
+                                             {
+                                                 Id = Convert.ToInt64(m.Id),
+                                                 FileName = m.FileName,
+                                                 Src = Url.Action("Details", "Photo", new { filename = m.FileName, folder = "Prize" })
+                                             })
+                                          .ToList() :
+                         new List<Photo>();
+}
+
+<script type="text/javascript">
+    var add_catalog_url = "@Url.Action("AddCatalog")";
+    var remove_catalog_url = "@Url.Action("RemoveCatalog")";
+
+    function addCatalog() {
+        var catalog_id = $("select[name$='CatalogId']").val();
+        var prize_id = $("input[name='Id']").val();
+
+        if (catalog_id == "" || prize_id == "")
+            return;
+
+        $.ajax({
+            url: add_catalog_url,
+            method: 'POST',
+            contentType: "application/json; charset=utf-8",
+            data: JSON.stringify({
+                CatalogId: catalog_id,
+                PrizeId: prize_id
+            }),
+            error: function (xhr) {
+                alert('Ajax request 發生錯誤');
+            },
+            success: function (response) {
+                console.log(response);
+
+                if (!response.IsSuccess)
+                    return;
+
+                var catalog = response.Data;
+                var ul = $("ul#catalogs");
+                var li = $('<li id="">                                                                                  \
+                                <label></label>                                                       \
+                                <input id="" type="button" value="Remove" onclick="removeCatalog(this);" />  \
+                            </li>');
+                li.prop('id', catalog.Id);
+                li.children('label').text(catalog.NameCache);
+                li.children('input').prop('id', catalog.Id);
+                ul.append(li);
+
+                var option = $("select option[value='" + catalog.Id + "']");
+
+                option.prop('disabled', true);
+            }
+        });
+    }
+    function removeCatalog(trigger) {
+        var catalog_id = $(trigger).prop("id");
+        var prize_id = $("input[name='Id']").val();
+
+        if (catalog_id == "" || prize_id == "")
+            return;
+
+        $.ajax({
+            url: remove_catalog_url,
+            method: 'POST',
+            contentType: "application/json; charset=utf-8",
+            data: JSON.stringify({
+                CatalogId: catalog_id,
+                PrizeId: prize_id
+            }),
+            error: function (xhr) {
+                alert('Ajax request 發生錯誤');
+            },
+            success: function (response) {
+                console.log(response);
+
+                if (!response.IsSuccess)
+                    return;
+
+                var catalog = response.Data;
+                var li = $("li#" + catalog_id);
+
+                li.remove();
+
+                var option = $("select option[value='" + catalog.Id + "']");
+
+                option.prop('disabled', false);
+            }
+        });
+    }
+</script>
+
+<h2>Edit</h2>
+@Html.ActionLink("<<", "List")<br />
+<hr />
+
+@if (detail == null)
+{
+    <div>
+        @Html.Label("CatalogId", "Catalog: ")@Html.DropDownList("CatalogId", Model.CatalogItems, Model.DefaultCatalog)<input type="button" value="Add" onclick="addCatalog()" /><br />
+        <ul id="catalogs">
+            @foreach (var catalog in prize_catalogs)
+            {
+                <li id="@catalog.Id">
+                    <label>@catalog.NameCache</label>
+                    <input id="@catalog.Id" type="button" value="Remove" onclick="removeCatalog(this);" />
+                </li>
+            }
+        </ul>
+    </div>
+    <hr />
+    <form method="post" id="create_form" action="@Url.Action("Edit")">
+        <input type="hidden" name="Id" value="@(Model.Id)" />
+        @Html.Label("Name", "Name: ")@Html.TextBox("Name", prize != null ? prize.Name : string.Empty)<br />
+        @Html.Label("Description", "Description: ")@Html.TextBox("Description", prize != null ? prize.Description : string.Empty)<br />
+        @Html.Label("Inventory", "Inventory: ")@Html.TextBox("Inventory", prize != null ? prize.Inventory : 0)<br />
+        @Html.Label("IsVoucher", "IsVoucher: ")@Html.CheckBox("IsVoucher", prize != null ? prize.IsVoucher : false)<br />
+        @Html.Label("IsPublic", "IsPublic: ")@Html.CheckBox("IsPublic", prize != null ? prize.IsPublic : false)<br />
+        @Html.Label("Price", "Price: ")@Html.TextBox("Price", prize != null ? prize.Price : 0)<br />
+        @Html.Label("ExtraFee", "ExtraFee: ")@Html.TextBox("ExtraFee", prize != null ? prize.ExtraFee : 0)<br />
+        @Html.Label("Specification", "Specification: ")@Html.TextBox("Specification", prize != null ? prize.Specification : string.Empty)<br />
+        @Html.Label("RestrictedReceivingWay", "RestrictedReceivingWay: ")
+        @Html.DropDownList("RestrictedReceivingWay", Model.RestrictedReceivingWayItems)<br />
+        @Html.Label("ExpirationDays", "ExpirationDays: ")@Html.TextBox("ExpirationDays", prize != null ? prize.ExpirationDays : 0)<br />
+        <div id="photo_region"></div>
+        <input type="submit" value="Confirm" />
+    </form>
+}
+else
+{
+    <label>Id:</label><label>@detail.Id</label><br />
+    <label>Name:</label><label>@detail.Name</label><br />
+    <label>Description:</label><label>@detail.Description</label><br />
+    <label>Inventory:</label><label>@detail.Inventory</label><br />
+    <label>IsVoucher:</label><label>@detail.IsVoucher</label><br />
+    <label>IsPublic:</label><label>@detail.IsPublic</label><br />
+    <label>Price:</label><label>@detail.Price</label><br />
+    <label>ExtraFee:</label><label>@detail.ExtraFee</label><br />
+    <label>Specification:</label><label>@detail.Specification</label><br />
+    <label>RestrictedReceivingWay:</label><label>@detail.RestrictedReceivingWay.ToDescription()</label><br />
+    <label>ExpirationDays</label><label>@detail.ExpirationDays</label><br />
+    <label>Catalog:</label><label>@(detail.Catalog != null ? detail.Catalog.NameCache : string.Empty)</label><br />
+    foreach (var photo in photos)
+    {
+        <div class="thumb" style="display: inline-block">
+            <a href="#modal-form-image-@photo.Id" data-toggle="modal"><img src=@photo.Src height="100" onerror="this.style.display='none'"></a>
+        </div>
+    }
+    foreach (var photo in photos)
+    {
+
+        <div id="modal-form-image-@photo.Id" class="modal fade" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-body">
+                        <div class="row">
+                            <div>
+                                <div class="ibox-content">
+                                    <form class="form-horizontal">
+                                        <img alt="image" class="img-responsive" src=@photo.Src style="display:block; margin:auto;">
+                                    </form>
+                                </div>
+                                <div class="text-center">
+                                    <button class="btn btn-w-m btn-primary" type="submit" data-dismiss="modal"><strong>關閉</strong></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <br />
+    }
+    <a href="@Url.Action("Edit", new { Id = detail.Id })">
+        <input type="button" value="Edit" />
+    </a>
+}
+<br />
+
+@section Scripts {
+
+    @if (detail == null)
+    {
+        @Scripts.Render("~/plugins/vue");
+        @Html.Partial("_PhotoRegionTemplate")
+        <script>
+
+            (function ($) {
+
+                new $.PhotoRegion({
+
+                    el: "#photo_region",
+
+                    data: {
+
+                            images: @Html.Raw(Json.Encode(photos)),
+
+                            title: "商品圖片",
+                            photo_required: true,
+
+                            upload_action: "@Url.Action("Create", "Photo", new { folder = "Prize" })",
+                            upload_model_name: "file",
+
+                            delete_action: "@Url.Action("Delete", "Photo", new { folder = "Prize" })",
+                            delete_model_name: "Id",
+
+                            form_id: "#create_form",
+                            submit_model_name: "PhotoIds",
+                        }
+                });
+
+            })(jQuery);
+
+        </script>
+    }
+}

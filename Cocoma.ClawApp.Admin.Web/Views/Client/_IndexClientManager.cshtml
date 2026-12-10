@@ -1,0 +1,146 @@
+﻿@using Cocoma.ClawApp.Business.CoreBusiness.ClientBusiness.ViewModels
+@using Cocoma.ClawApp.Business.CoreBusiness.ManagerBusiness.Models
+@model DetailsViewModel
+<div class="ibox float-e-margins">
+    <div class="ibox-title">
+        <h5>經銷商帳號</h5>
+    </div>
+    <div class="ibox-content">
+        <div class="row">
+            <div class="col-sm-5 m-b-xs">
+                <button class="btn btn-primary" onclick="location.href='@Url.Action("ClientManagerCreate", new { clientGuid = ViewBag.ClientGuid })'"><i class="fa fa-plus"></i>&nbsp;新增</button>
+            </div>
+        </div>
+        <div class="hr-line-dashed"></div>
+        <div id="ClientManagerTable" class="table-responsive">
+            <table class="table table-striped table-bordered table-hover dataTables-clientManager">
+                <thead>
+                    <tr>
+                        <th>帳號</th>
+                        <th>姓名</th>
+                        <th>手機</th>
+                        <th>信箱</th>
+                        <th>更新時間</th>
+                        <th>創立時間</th>
+                        <th></th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var cModel in Model.clientManagerViewModels)
+                    {
+                    <tr class="gradeX">
+                        <td>@cModel.Account</td>
+                        <td>@cModel.Name</td>
+                        <td>@cModel.CellPhoneNumber</td>
+                        <td>@cModel.Mail</td>
+                        <td>@cModel.UpdateDateTime</td>
+                        <td>@cModel.CreateDateTime</td>
+                        <td>
+                            <a class="btn btn-warning btn-circle" href="#modal-form-resendClientManagerPassord-@cModel.GUID"
+                               data-toggle="modal" title="重送密碼">
+                                <i class="fa fa-key"></i>
+                            </a>
+                        </td>
+                        <td>
+                            <a class="btn btn-danger btn-circle" href="#modal-form-delete-@cModel.GUID"
+                               data-toggle="modal" title="刪除單筆資料">
+                                <i class="fa fa-trash-o"></i>
+                            </a>
+                        </td>
+                    </tr>
+                    }
+                </tbody>
+            </table>
+
+            @foreach (var cModel in Model.clientManagerViewModels)
+            {
+            @Html.Partial("_ResetClientManagerPasswordDialog", new ResetPasswordViewModel { GUID = cModel.GUID, Account = cModel.Account })
+            }
+
+            @foreach (var item in Model.clientManagerViewModels)
+            {
+            @RenderDeleteDialog(item.GUID)
+            }
+        </div>
+    </div>
+</div>
+
+<div class="ibox float-e-margins">
+    <div class="ibox-title">
+        <h5>經銷商銀行帳號</h5>
+    </div>
+    <div class="ibox-content">
+        <div id="ClientBankTable" class="table-responsive">
+            <table class="table table-striped table-bordered table-hover dataTables-clientBank">
+                <thead>
+                    <tr>
+                        <th>銀行戶名</th>
+                        <th>銀行代碼</th>
+                        <th>銀行帳號</th>
+                        <th>信箱</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="gradeX">
+                        <td>@Model.ClientBankInfo.Memo</td>
+                        <td>@Model.ClientBankInfo.FinancialCode</td>
+                        <td>@Model.ClientBankInfo.BankAccount</td>
+                        <td>@Model.ClientBankInfo.Email</td>
+                        <td>
+                            @if (Model.user.Layer == 0)
+        {
+                    <a class="btn btn-warning btn-circle" href="@Url.Action("ClientBankInfoUpdate", new { clientGuid = Model.ClientGUID })"
+                       data-toggle="modal" title="重新設定">
+                        <i class="fa fa-key"></i>
+                    </a>
+}
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+@helper RenderDeleteDialog(Guid? guid)
+{
+    <div id="modal-form-delete-@guid" class="modal fade" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <div class="row">
+                        <div>
+                            <h3 class="m-t-none m-b">是否要刪除此資料?</h3>
+
+                            <p>刪除資料後，資料無法回復，請確認刪除。</p>
+
+                            <form method="POST" action="@Url.Action("ClientManagerDelete", new { guid = guid})" style="display:inline-block;">
+                                @Html.AntiForgeryToken()
+                                @Html.HiddenFor(m => m.ClientGUID)
+                                <button class="btn btn-sm btn-danger" type="submit"><strong>Yes</strong></button>
+                            </form>
+                            <button class="btn btn-sm btn-primary" type="submit" data-dismiss="modal"><strong>No</strong></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+@*@section Styles {
+        @Styles.Render("~/Content/plugins/dataTables/dataTablesStyles")
+    }
+
+    @section Scripts{
+        @Scripts.Render("~/plugins/jeditable")
+        @Scripts.Render("~/plugins/dataTables")
+        <script type="text/javascript">
+            $(document).ready(function () {
+                $('.dataTables-clientManager').DataTable();
+            });
+        </script>
+
+    }*@

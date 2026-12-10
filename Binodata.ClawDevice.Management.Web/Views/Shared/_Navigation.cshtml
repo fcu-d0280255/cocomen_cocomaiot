@@ -1,0 +1,39 @@
+﻿<nav class="navbar-default navbar-static-side" role="navigation">
+    <div class="sidebar-collapse">
+        <ul class="nav" id="side-menu">
+            <li class="nav-header">
+                <div class="dropdown profile-element">
+					<a data-toggle="dropdown" class="dropdown-toggle" href="#">
+						<H3 >Cocomen</H3>
+					</a>
+				</div>
+                <div class="logo-element">
+                    Cocomen
+                </div>
+            </li>
+            <li style="@Html.Action("Enable", "Roles", new { roles = "管理者,主機管理者,下層單位", Area = "ManagersManagement"})" class="@Html.IsSelected(controller: "Devices")">
+                <a href="@Url.Action("Index", "Devices", new { Area = "DevicesManagement"})"><i class="fa fa-laptop"></i> <span class="nav-label" data-i18n="nav.layouts">裝置</span></a>
+            </li>
+            <li style="@Html.Action("Enable", "Roles", new { roles = "管理者,下層單位", Area = "ManagersManagement"})" class="@Html.IsSelected(controller: "Clients")">
+                <a href="@Url.Action("ClientsList", "Clients", new { Area = "ClientsManagement"})"><i class="fa fa-building-o"></i> <span class="nav-label" data-i18n="nav.layouts">下層單位</span></a>
+            </li>
+
+            <li style="@Html.Action("Enable", "Roles", new { roles = "管理者,下層單位", Area = "ManagersManagement"})" class="@Html.IsSelected(controller: "ClientManager")">
+                <a href="@Url.Action("ClientManagerList", "ClientManager", new { Area = "ClientsManagement"})"><i class="fa fa-users"></i> <span class="nav-label" data-i18n="nav.layouts">下層單位帳號</span></a>
+            </li>
+            <li style="@Html.Action("Enable", "Roles", new { roles = "sa,管理者", Area = "ManagersManagement"})" class="@Html.IsSelected(controller: "Managers")">
+                <a href="@Url.Action("ManagersList", "Managers", new { Area = "ManagersManagement"})"><i class="fa fa-user"></i> <span class="nav-label" data-i18n="nav.graphs">總部帳號</span></a>
+            </li>
+            
+            <li style="@Html.Action("Enable", "Roles", new { roles = "管理者,主機管理者", Area = "ManagersManagement"})" class="@Html.IsSelected(controller: "Location")">
+                <a href="@Url.Action("LocationList", "Location", new { Area = "LocationManagement"})"><i class="fa fa-compass"></i> <span class="nav-label" data-i18n="nav.graphs">營業地點</span></a>
+            </li>
+            <li style="@Html.Action("Enable", "Roles", new { roles = "管理者,主機管理者,下層單位", Area = "ManagersManagement"})" class="@Html.IsSelected(controller: "Layouts")">
+                <a href="@Url.Action("Index", "Layouts")"><i class="fa fa-diamond"></i> <span class="nav-label" data-i18n="nav.layouts">營收</span></a>
+            </li>
+            <li style="@Html.Action("Enable", "Roles", new { roles = "管理者,主機管理者", Area = "ManagersManagement"})" class="@Html.IsSelected(controller: "Rent")">
+                <a href="@Url.Action("RentList", "Rent", new { Area = "RentManagement"})"><i class="fa fa-money"></i> <span class="nav-label" data-i18n="nav.layouts">收租</span></a>
+            </li>
+        </ul>
+    </div>
+</nav>

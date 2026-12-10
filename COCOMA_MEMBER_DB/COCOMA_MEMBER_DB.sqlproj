@@ -1,0 +1,253 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="4.0">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <Name>COCOMA_MEMBER_DB</Name>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectVersion>4.1</ProjectVersion>
+    <ProjectGuid>{8de523c1-a434-495a-af9a-963516122a79}</ProjectGuid>
+    <DSP>Microsoft.Data.Tools.Schema.Sql.Sql120DatabaseSchemaProvider</DSP>
+    <OutputType>Database</OutputType>
+    <RootPath>
+    </RootPath>
+    <RootNamespace>COCOMA_MEMBER_DB</RootNamespace>
+    <AssemblyName>COCOMA_MEMBER_DB</AssemblyName>
+    <ModelCollation>1033, CI</ModelCollation>
+    <DefaultFileStructure>BySchemaAndSchemaType</DefaultFileStructure>
+    <DeployToDatabase>True</DeployToDatabase>
+    <TargetFrameworkVersion>v4.5.2</TargetFrameworkVersion>
+    <TargetLanguage>CS</TargetLanguage>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <SqlServerVerification>False</SqlServerVerification>
+    <IncludeCompositeObjects>True</IncludeCompositeObjects>
+    <TargetDatabaseSet>True</TargetDatabaseSet>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <BuildScriptName>$(MSBuildProjectName).sql</BuildScriptName>
+    <TreatWarningsAsErrors>False</TreatWarningsAsErrors>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <DefineDebug>false</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <BuildScriptName>$(MSBuildProjectName).sql</BuildScriptName>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <DefineDebug>true</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">12.0</VisualStudioVersion>
+    <!-- Default to the v11.0 targets path if the targets file for the current VS version is not found -->
+    <SSDTExists Condition="Exists('$(MSBuildExtensionsPath)\Microsoft\VisualStudio\v$(VisualStudioVersion)\SSDT\Microsoft.Data.Tools.Schema.SqlTasks.targets')">True</SSDTExists>
+    <VisualStudioVersion Condition="'$(SSDTExists)' == ''">11.0</VisualStudioVersion>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'DeviceManagement|AnyCPU' ">
+    <OutputPath>bin\Release\</OutputPath>
+    <BuildScriptName>$(MSBuildProjectName).sql</BuildScriptName>
+    <TreatWarningsAsErrors>False</TreatWarningsAsErrors>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <DefineDebug>false</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'MemberRelease|AnyCPU' ">
+    <BuildScriptName>$(MSBuildProjectName).sql</BuildScriptName>
+    <TreatWarningsAsErrors>False</TreatWarningsAsErrors>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <DefineDebug>false</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'ReleaseAlphaTest|AnyCPU' ">
+    <BuildScriptName>$(MSBuildProjectName).sql</BuildScriptName>
+    <TreatWarningsAsErrors>False</TreatWarningsAsErrors>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <DefineDebug>false</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'DebugAlphaTest|AnyCPU' ">
+    <OutputPath>bin\Debug\</OutputPath>
+    <BuildScriptName>$(MSBuildProjectName).sql</BuildScriptName>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <DefineDebug>true</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <Import Condition="'$(SQLDBExtensionsRefPath)' != ''" Project="$(SQLDBExtensionsRefPath)\Microsoft.Data.Tools.Schema.SqlTasks.targets" />
+  <Import Condition="'$(SQLDBExtensionsRefPath)' == ''" Project="$(MSBuildExtensionsPath)\Microsoft\VisualStudio\v$(VisualStudioVersion)\SSDT\Microsoft.Data.Tools.Schema.SqlTasks.targets" />
+  <ItemGroup>
+    <Folder Include="Properties" />
+    <Folder Include="dbo" />
+    <Folder Include="dbo\tables" />
+    <Folder Include="dbo\Stored Procedures\" />
+    <Folder Include="dbo\Views\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Build Include="dbo\tables\Member.sql" />
+    <Build Include="dbo\tables\CommTask.sql" />
+    <Build Include="dbo\tables\CommTaskLog.sql" />
+    <Build Include="dbo\tables\StatusCodeDefine.sql" />
+    <Build Include="dbo\tables\CommandDefine.sql" />
+    <Build Include="dbo\tables\SourceTypeDefine.sql" />
+    <Build Include="dbo\tables\CooperationVendors.sql" />
+    <Build Include="dbo\tables\Manager.sql" />
+    <Build Include="dbo\tables\Prize.sql" />
+    <Build Include="dbo\tables\Picture.sql" />
+    <Build Include="dbo\tables\Ball.sql" />
+    <Build Include="dbo\tables\Storage.sql" />
+    <Build Include="dbo\tables\Client.sql" />
+    <Build Include="dbo\tables\ClientType.sql" />
+    <Build Include="dbo\tables\MemberPocket.sql" />
+    <Build Include="dbo\tables\Currency.sql" />
+    <Build Include="dbo\tables\BallPocket.sql" />
+    <Build Include="dbo\tables\ClientPocket.sql" />
+    <Build Include="dbo\tables\BallPocketLog.sql" />
+    <Build Include="dbo\tables\MemberPocketLog.sql" />
+    <Build Include="dbo\tables\LvlMap.sql" />
+    <Build Include="dbo\tables\ClientPocketLog.sql" />
+    <Build Include="dbo\tables\Transaction.sql" />
+    <Build Include="dbo\tables\ActSequences.sql" />
+    <Build Include="dbo\Stored Procedures\usp_GetSeqVal.sql" />
+    <Build Include="dbo\tables\ClientStatus.sql" />
+    <Build Include="dbo\tables\IniTable.sql" />
+    <Build Include="dbo\tables\RoleType.sql" />
+    <Build Include="dbo\tables\DepositTask.sql" />
+    <Build Include="dbo\tables\DepositTaskLog.sql" />
+    <Build Include="dbo\tables\APPStatus.sql" />
+    <Build Include="dbo\tables\ClientCategory.sql" />
+    <Build Include="dbo\tables\ClientCategoryMeta.sql" />
+    <Build Include="dbo\tables\PrizeRule.sql" />
+    <Build Include="dbo\tables\PrizeRuleType.sql" />
+    <Build Include="dbo\tables\MemberAddress.sql" />
+    <Build Include="dbo\tables\BingoSubject.sql" />
+    <Build Include="dbo\tables\News.sql" />
+    <Build Include="dbo\tables\ExchangeRecord.sql" />
+    <Build Include="dbo\tables\ExchangeStatus.sql" />
+    <Build Include="dbo\tables\PrizeAttribute.sql" />
+    <Build Include="dbo\tables\Shipping.sql" />
+    <Build Include="dbo\tables\ApiTable.sql" />
+    <Build Include="dbo\Stored Procedures\usp_GiveSystemMemberPocket.sql" />
+    <Build Include="dbo\Stored Procedures\usp_GiveSystemClientPocket.sql" />
+    <Build Include="dbo\tables\BallPrizeType.sql" />
+    <Build Include="dbo\tables\LotteryPocket.sql" />
+    <Build Include="dbo\tables\FourStarSubject.sql" />
+    <Build Include="dbo\tables\GameStatus.sql" />
+    <Build Include="dbo\tables\LotteryManagement.sql" />
+    <Build Include="dbo\tables\LotteryStatus.sql" />
+    <Build Include="dbo\tables\DepositType.sql" />
+    <Build Include="dbo\tables\SecureConfigSetting.sql" />
+    <Build Include="dbo\tables\CoinWeightValue.sql" />
+    <Build Include="dbo\tables\APPVersion.sql" />
+    <Build Include="dbo\tables\ExchangeType.sql" />
+    <Build Include="dbo\tables\IssueTicket.sql" />
+    <Build Include="dbo\tables\IssueCategory.sql" />
+    <Build Include="dbo\tables\IssueStatus.sql" />
+    <Build Include="dbo\tables\VirtualPrize.sql" />
+    <Build Include="dbo\tables\VirtualExchangeRecord.sql" />
+    <Build Include="dbo\tables\VirtualExchangeStatus.sql" />
+    <Build Include="dbo\tables\ActivityPrize.sql" />
+    <Build Include="dbo\tables\ActivityPrizeType.sql" />
+    <Build Include="dbo\tables\ActivityPrizeLog.sql" />
+    <Build Include="dbo\tables\ActivityPrizeRule.sql" />
+    <Build Include="dbo\tables\ActivityPrizeTitle.sql" />
+    <Build Include="dbo\tables\MemberMessage.sql" />
+    <Build Include="dbo\tables\Leaderboard.sql" />
+    <Build Include="dbo\tables\ActivityPrizeAttribute.sql" />
+    <Build Include="dbo\tables\LeaderboardType.sql" />
+    <Build Include="dbo\Stored Procedures\usp_GetMemberLeaderboard.sql" />
+    <Build Include="dbo\tables\OrderStatusType.sql" />
+    <Build Include="dbo\tables\SharedReward.sql" />
+    <Build Include="dbo\tables\Order.sql" />
+    <Build Include="dbo\tables\PaymentType.sql" />
+    <Build Include="dbo\tables\Product.sql" />
+    <Build Include="dbo\tables\SpGatewayCommonInfo.sql" />
+    <Build Include="dbo\tables\SharedRewardStatus.sql" />
+    <Build Include="dbo\tables\ProductType.sql" />
+    <Build Include="dbo\tables\SharedRewardFileLog.sql" />
+    <Build Include="dbo\tables\SharedRewardCommonInfo.sql" />
+    <Build Include="dbo\tables\VirtualExchangeType.sql" />
+    <Build Include="dbo\tables\NewsTicker.sql" />
+    <Build Include="dbo\tables\TaskList.sql" />
+    <Build Include="dbo\tables\TaskType.sql" />
+    <Build Include="dbo\tables\TaskLog.sql" />
+    <Build Include="dbo\tables\SharedRewardRecord.sql" />
+    <Build Include="dbo\tables\RelMascotGradeAreaPhoto.sql" />
+    <Build Include="dbo\tables\MemberAccountType.sql" />
+    <Build Include="dbo\tables\MascotProduct.sql" />
+    <Build Include="dbo\tables\MascotPhoto.sql" />
+    <Build Include="dbo\tables\MascotInteractLog.sql" />
+    <Build Include="dbo\tables\MascotGradeArea.sql" />
+    <Build Include="dbo\tables\MascotGrade.sql" />
+    <Build Include="dbo\tables\MascotGiftPrize.sql" />
+    <Build Include="dbo\tables\MascotDay.sql" />
+    <Build Include="dbo\tables\Mascot.sql" />
+    <Build Include="dbo\tables\Log.sql" />
+    <Build Include="dbo\tables\InteractReward.sql" />
+    <Build Include="dbo\tables\InteractItem.sql" />
+    <Build Include="dbo\tables\InteractGift.sql" />
+    <Build Include="dbo\tables\Beacon.sql" />
+    <Build Include="dbo\tables\MascotProductLog.sql" />
+    <Build Include="dbo\tables\Interact.sql" />
+    <Build Include="dbo\tables\RelInteractReward.sql" />
+    <Build Include="dbo\tables\PropStoreLog.sql" />
+    <Build Include="dbo\tables\PropStore.sql" />
+    <Build Include="dbo\tables\MemberPropStore.sql" />
+    <Build Include="dbo\tables\VirtualExchangeRecordDetail.sql" />
+    <Build Include="dbo\tables\TestLog.sql" />
+    <Build Include="dbo\Views\View_VirtualExchangeRecord.sql" />
+    <Build Include="dbo\Views\View_PrizeRecord.sql" />
+    <Build Include="dbo\tables\MemberMarkDetail.sql" />
+    <Build Include="dbo\tables\MemberMarkStatus.sql" />
+    <Build Include="dbo\tables\CoinGameLog.sql" />
+    <Build Include="dbo\tables\MallPrizeExtension.sql" />
+    <Build Include="dbo\tables\MallPrizeCatalogRelationship.sql" />
+    <Build Include="dbo\tables\MallCatalog.sql" />
+    <Build Include="dbo\tables\ReceiptVerifierLog.sql" />
+    <Build Include="dbo\tables\ScanQRCodeErrorLog.sql" />
+    <Build Include="dbo\tables\VIPDepositTask.sql" />
+    <Build Include="dbo\tables\VIPPackInfo.sql" />
+    <Build Include="dbo\tables\RecycleRecordLog.sql" />
+    <Build Include="dbo\tables\ReservationPlace.sql" />
+    <Build Include="dbo\tables\ReservationSettingDateTime.sql" />
+    <Build Include="dbo\tables\PurchaseBallPocketUpper.sql" />
+    <Build Include="dbo\tables\BroadCastRead.sql" />
+    <Build Include="dbo\tables\ReservationPrizeSetting.sql" />
+    <Build Include="dbo\tables\DailyFreeDeposit.sql" />
+    <Build Include="dbo\tables\SerialNumberList.sql" />
+    <Build Include="dbo\tables\SerialNumberShortCut.sql" />
+    <Build Include="dbo\tables\PrizeBundleInfo.sql" />
+    <Build Include="dbo\tables\PrizeBundleRelationship.sql" />
+    <Build Include="dbo\tables\MemberTransCoinLog.sql" />
+    <Build Include="dbo\tables\ShoppingMallExchangeLog.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <PostDeploy Include="Script.PostDeployment.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <RefactorLog Include="COCOMA_MEMBER_DB.refactorlog" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="COCOMA_MEMBER_DB.publish.xml" />
+  </ItemGroup>
+</Project>

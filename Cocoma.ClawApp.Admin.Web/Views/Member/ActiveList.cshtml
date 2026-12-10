@@ -1,0 +1,120 @@
+﻿@using Cocoma.ClawApp.Business.CoreBusiness.ProfileBusiness.ViewModel
+@model List<ActivityListViewModel>
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-10">
+        <h2>活躍度排行</h2>
+        <ol class="breadcrumb">
+            <li>
+                <a href="@Url.Action("Index", "Home")">首頁</a>
+            </li>
+            <li class="active">
+                <strong>活躍度排行</strong>
+            </li>
+        </ol>
+    </div>
+    <div class="col-lg-2">
+
+    </div>
+</div>
+
+<div class="wrapper wrapper-content animated fadeInRight">
+
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>活躍度排行</h5>
+                </div>
+                <div class="ibox-content">
+                    <div class="row">
+                        <div class="col-lg-1">
+                            <a class="btn btn-primary" href="@Url.Action("ActiveList","Member", new { Days = 1})">當日</a>
+                        </div>
+                        <div class="col-lg-1">
+                            <a class="btn btn-primary" href="@Url.Action("ActiveList","Member", new { Days = 7})">當周</a>
+                        </div>
+                        <div class="col-lg-1">
+                            <a class="btn btn-primary" href="@Url.Action("ActiveList","Member", new { Days = 30})">當月</a>
+                        </div>
+                        <div class="col-lg-1">
+                            <a class="btn btn-primary" href="@Url.Action("ActiveList","Member", new { Days = 92})">當季</a>
+                        </div>
+                        <div class="col-lg-1">
+                            <a class="btn btn-primary" href="@Url.Action("ActiveList","Member", new { Days = 365})">當年</a>
+                        </div>
+                        <div class="col-lg-1">
+                            <a class="btn btn-primary" href="@Url.Action("ActiveList","Member", new { Days = 9999})">全部</a>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="ibox-content">
+                    <div class="table-responsive">
+                        <table class="table table-striped table-bordered table-hover dataTables-MemberIndex">
+                            <thead>
+                                <tr>
+                                    <th>帳號</th>
+                                    <th>姓名</th>
+                                    <th>活躍度</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+
+                                @foreach (var item in Model)
+                                {
+                                    <tr>
+                                        <td>@item.Account</td>
+                                        <td>@item.Name</td>
+                                        <td title=" 
+                                            探吉球增減 : @item.BallPocketLogCount
+                                            轉轉樂 : @item.CoinGameLogCount
+                                            每日免費點及 : @item.DailyFreeDepositCount
+                                            抽卡 : @item.DepositTaskCount
+                                            吉祥物互動 : @item.MascotInteractLogCount 
+                                            內購 : @item.MascotProductLogCount 
+                                            回購 : @item.RecycleRecordLogCount 
+                                            VIP領取 : @item.VIPDepositTaskCount
+                                            換取禮物 : @item.View_PrizeRecordCount
+                                         ">
+                                            @item.ActiveCount
+                                        </td>
+                                    </tr>
+                                }
+
+                            </tbody>
+                        </table>
+                        <div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+@section Styles {
+    @Styles.Render("~/Content/plugins/dataTables/dataTablesStyles")
+}
+
+@section Scripts{
+    @Scripts.Render("~/plugins/jeditable")
+    @Scripts.Render("~/plugins/dataTables")
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $('.dataTables-MemberIndex').DataTable({
+                "pageLength": 50,
+                "order": [[2, "desc"]]
+            });
+        });
+    </script>
+
+}
+
+

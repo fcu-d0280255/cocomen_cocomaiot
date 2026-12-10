@@ -1,0 +1,323 @@
+﻿@using Cocoma.ClawApp.Business.CoreBusiness.ClientBusiness.ViewModels
+@using Cocoma.ClawApp.Business.CoreBusiness.ManagerBusiness.Models
+@model ClientSettingViewModel
+
+@{
+    ViewBag.Title = "單位資料";
+}
+
+
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-10">
+        <h2>單位資料</h2>
+        <ol class="breadcrumb">
+            <li>
+                <a href="@Url.Action("Index", "Home")">首頁</a>
+            </li>
+            <li>
+                <a>單位資料</a>
+            </li>
+        </ol>
+    </div>
+</div>
+
+<div class="wrapper wrapper-content animated fadeInRight">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>本單位資料</h5>
+                </div>
+                <div class="ibox-content">
+
+                    <div class="row">
+                        <div class="col-sm-5 m-b-xs">
+                            @if (Model.ClientType == 0 || Model.ClientType == 1)
+                            {
+                            <button class="btn btn-primary" onclick="location.href='@Url.Action("Update", "Setting", new { guid = Model.ClientGUID })'" title="編輯資料"><i class="fa fa-pencil"></i>&nbsp;編輯本單位</button>
+                            }
+                            else
+                            {
+                            <button class="btn btn-primary" onclick="location.href='@Url.Action("StoreUpdate", "Setting", new { guid = Model.ClientGUID })'" title="編輯資料"><i class="fa fa-pencil"></i>&nbsp;編輯本單位</button>
+                            }
+                        </div>
+                    </div>
+                    <div class="hr-line-dashed"></div>
+                    <div class="row">
+                        <div class="col-lg-12 col-sm-12">
+                            <div class="table-responsive">
+                                <table class="table table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th>欄位名稱</th>
+                                            <th>內容</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>單位類別</td>
+                                            <td>@Model.ClientTypeText</td>
+                                        </tr>
+                                        <tr>
+                                            <td>名稱</td>
+                                            <td>@Model.Name</td>
+                                        </tr>
+                                        @if (Model.ClientType == 2)
+                                        {
+                                        <tr>
+                                            <td>類別</td>
+                                            <td>@Model.CategoryName</td>
+                                        </tr>
+                                        }
+                                        <tr>
+                                            <td>簡稱</td>
+                                            <td>@Model.ClientAliasesName</td>
+                                        </tr>
+                                        <tr>
+                                            <td>地址</td>
+                                            <td>@Model.City@Model.Town@Model.LocationAddress</td>
+                                        </tr>
+                                        <tr>
+                                            <td>經度</td>
+                                            <td>@Model.Longitude</td>
+                                        </tr>
+                                        <tr>
+                                            <td>緯度</td>
+                                            <td>@Model.Latitude</td>
+                                        </tr>
+                                        <tr>
+                                            <td>電話</td>
+                                            <td>@Model.Telephone</td>
+                                        </tr>
+                                        <tr>
+                                            <td>傳真</td>
+                                            <td>@Model.Fax</td>
+                                        </tr>
+                                        @if (Model.ClientType == 2)
+                                        {
+                                        <tr>
+                                            <td>統一編號</td>
+                                            <td>@Model.TaxId</td>
+                                        </tr>
+                                        }
+                                        <tr>
+                                            <td>營業時間</td>
+                                            <td>@Model.BusinessHours</td>
+                                        </tr>
+                                        <tr>
+                                            <td>店家資訊</td>
+                                            <td>@Model.Memo</td>
+                                        </tr>
+                                        <tr>
+                                            <td>創建日期</td>
+                                            <td>@Model.CreateDateTime.ToString("yyyy/MM/dd HH:mm:ss")</td>
+                                        </tr>
+                                        <tr>
+                                            <td>更新日期</td>
+                                            <td>@Model.UpdateTimeString</td>
+                                        </tr>
+                                        @if (Model.ClientType == 2)
+                                        {
+                                        <tr>
+                                            <td>店家照片</td>
+                                            <td>
+                                                @foreach (var item in Model.Photos)
+                                                        {
+                                                    <div class="thumb" style="display: inline-block">
+                                                        <a href="#modal-form-image-@item.Id" data-toggle="modal"><img src=@item.Src height="100"></a>
+                                                    </div>
+
+                                                        }
+
+                                            </td>
+                                        </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        @if (Model.ClientType == 1)
+                        {
+                        <div class="col-sm-8">
+                            <div>
+                                <img src="@Url.Action("GetQRCode", "Setting", new { text = @Url.Action("DeterTerms", "Account", new { id =  Model.Account } )})" alt="" />
+                            </div>
+                            <div>
+                                <a href="@Url.Action("DeterTerms", "Account", new { id =  Model.Account } )">特約商註冊連結</a>
+                            </div>
+                        </div>
+                        }
+                        else if (Model.ClientType == 2)
+                        {
+                        <div class="col-sm-8">
+                            <div>
+                                <img src="@Url.Action("GetOperatorQRCode", "Setting", new { text = Model.EncryptionGuid })" alt="" />
+                            </div>
+                        </div>
+                        }
+                    </div>
+                </div>
+            </div>
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>本帳號資料</h5>
+                </div>
+                <div class="ibox-content">
+                    <div class="row">
+                        <div class="col-sm-5 m-b-xs">
+                            <button class="btn btn-primary" onclick="location.href='@Url.Action("AccountUpdate", "Setting", new { guid = Model.DetailsViewModel.GUID })'" title="編輯資料"><i class="fa fa-pencil"></i>&nbsp;編輯帳號資料</button>
+                            <button class="btn btn-warning" href="#modal-form-resendpassord-@Model.DetailsViewModel.GUID" data-toggle="modal" title="重送密碼"><i class="fa fa-key"></i>&nbsp;重設密碼</button>
+                        </div>
+                    </div>
+                    <div class="hr-line-dashed"></div>
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div class="table-responsive">
+                                <table class="table table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th>欄位名稱</th>
+                                            <th>內容</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>帳號</td>
+                                            <td>@Model.DetailsViewModel.Account</td>
+                                        </tr>
+                                        <tr>
+                                            <td>姓名</td>
+                                            <td>@Model.DetailsViewModel.Name</td>
+                                        </tr>
+                                        <tr>
+                                            <td>手機</td>
+                                            <td>@Model.DetailsViewModel.CellPhoneNumber</td>
+                                        </tr>
+                                        <tr>
+                                            <td>信箱</td>
+                                            <td>@Model.DetailsViewModel.Mail</td>
+                                        </tr>
+
+                                        <tr>
+                                            <td>創建日期</td>
+                                            <td>@Model.DetailsViewModel.CreateDateTime</td>
+                                        </tr>
+                                        <tr>
+                                            <td>更新日期</td>
+                                            <td>@Model.DetailsViewModel.UpdateDateTime</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            @if (Model.ClientType == 1)
+            {
+                <div class="ibox float-e-margins">
+                    <div class="ibox-title">
+                        <h5>銀行帳號資料</h5>
+                    </div>
+                    <div class="ibox-content">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <div class="table-responsive">
+                                    <table class="table table-striped">
+                                        <thead>
+                                            <tr>
+                                                <th>銀行代碼</th>
+                                                <th>銀行帳戶</th>
+                                                <th>信箱</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>@Model.FinancialCode</td>
+                                                <td>@Model.BankAccount</td>
+                                                <td>@Model.Email</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+            @if (Model.ClientType == 0)
+            {
+                <div class="ibox float-e-margins">
+                    <div class="ibox-title">
+                        <h5>銀行分潤帳號資料</h5>
+                    </div>
+                    <div class="ibox-content">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <div class="table-responsive">
+                                    <table class="table table-striped">
+                                        <thead>
+                                            <tr>
+                                                <th>名稱</th>
+                                                <th>銀行帳戶</th>
+                                                <th>企業編號</th>
+                                                <th>身分證/統編</th>
+                                                <th></th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>@Model.sharedRewardInfo.Name</td>
+                                                <td>@Model.sharedRewardInfo.BankAccount</td>
+                                                <td>@Model.sharedRewardInfo.CompanyNo</td>
+                                                <td>@Model.sharedRewardInfo.IDN</td>
+                                                <td>
+                                                    <a class="btn btn-warning btn-circle" href="@Url.Action("SharedRewardInfoUpdate")"
+                                                       data-toggle="modal" title="重新設定">
+                                                        <i class="fa fa-key"></i>
+                                                    </a>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@Html.Partial("_ResetSettingPasswordDialog", new ResetPasswordViewModel { GUID = Model.DetailsViewModel.GUID, Account = Model.DetailsViewModel.Account })
+
+
+@if (Model.ClientType == 2)
+{
+    foreach (var item in Model.Photos)
+    {
+        <div id="modal-form-image-@item.Id" class="modal fade" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-body">
+                        <div class="row">
+                            <div>
+                                <div class="ibox-content">
+                                    <form class="form-horizontal">
+                                        <a href=@item.Src title=@item.FileName data-gallery=""><img alt="image" class="img-responsive" src=@item.Src style="display:block; margin:auto;"></a>
+                                    </form>
+                                </div>
+                                <div class="text-center">
+                                    <button class="btn btn-w-m btn-primary" type="submit" data-dismiss="modal"><strong>關閉</strong></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+}

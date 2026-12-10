@@ -1,0 +1,125 @@
+﻿@using Cocoma.ClawApp.Business.CoreBusiness.CooperationVendorBusiness.ViewModels
+@model DetailsViewModel
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-10">
+        <h2>營業地點詳細資料</h2>
+        <ol class="breadcrumb">
+            <li>
+                <a href="@Url.Action("Dashboard_1", "Dashboards")">首頁</a>
+            </li>
+            <li>
+                <a>營業地點</a>
+            </li>
+            <li>
+                <a>營業地點詳細資料</a>
+            </li>
+        </ol>
+    </div>
+</div>
+
+<div class="wrapper wrapper-content animated fadeInRight">
+    <div class="ibox float-e-margins">
+        <div class="ibox-title">
+            <h5>營業地點詳細資料</h5>
+            <div class="ibox-tools">
+                <a class="collapse-link">
+                    <i class="fa fa-chevron-up"></i>
+                </a>
+            </div>
+        </div>
+        <div class="ibox-content">
+            <div class="row">
+                <div class="col-sm-5 m-b-xs">
+                    <a class="btn btn-primary" href="@Url.Action("Update", new { guid = Model.LocationGUID } )">
+                        <i class="fa fa-pencil"></i>&nbsp;編輯
+                    </a>
+                </div>
+            </div>
+            <div class="hr-line-dashed"></div>
+            <div class="table-responsive">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>欄位名稱</th>
+                            <th>內容</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>店名</td>
+                            <td>@Model.LocationCode</td>
+                        </tr>
+                        <tr>
+                            <td>縣/市</td>
+                            <td>@Model.City</td>
+                        </tr>
+                        <tr>
+                            <td>區</td>
+                            <td>@Model.Town</td>
+                        </tr>
+                        <tr>
+                            <td>地址</td>
+                            <td>@Model.LocationAddress</td>
+                        </tr>
+
+                        <tr>
+                            <td>經度</td>
+                            <td>@Model.Longitude</td>
+                        </tr>
+
+                        <tr>
+                            <td>緯度</td>
+                            <td>@Model.Latitude</td>
+                        </tr>
+
+
+                        <tr>
+                            <td>店家資訊</td>
+                            <td>@Model.Memo</td>
+                        </tr>
+
+
+                        <tr>
+                            <td>營業時間</td>
+                            <td>@Model.BusinessHours</td>
+                        </tr>
+
+
+                        <tr>
+                            <td>更新時間</td>
+                            <td>@Model.UpdateDateTime</td>
+                        </tr>
+                        <tr>
+                            <td>創立時間</td>
+                            <td>@Model.CreateDateTime</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="ibox float-e-margins">
+        <div class="ibox-title">
+            <h5>空間配製圖</h5>
+            <div class="ibox-tools">
+                <a class="collapse-link">
+                    <i class="fa fa-chevron-up"></i>
+                </a>
+            </div>
+        </div>
+        <div class="ibox-content">
+
+        </div>
+        <div class="ibox-footer agile-detail">
+            <a class="btn btn-warning" href="@Url.Action("DevicesList", "Devices", new { Area = "DevicesManagement"})">
+                <i class="fa fa-undo"></i>&nbsp;回列表頁
+            </a>
+        </div>
+    </div>
+</div>

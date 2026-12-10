@@ -1,0 +1,128 @@
+﻿
+@{
+    ViewBag.ControllerName = "Mascot";
+    ViewBag.Title = "使用者購買紀錄";
+}
+
+
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-10">
+        <h2>@ViewBag.Title</h2>
+        <ol class="breadcrumb">
+            <li>
+                <a href="@Url.Action("Index", "Home")">首頁</a>
+            </li>
+            <li>
+                吉祥物管理
+            </li>
+            <li class="active">
+                <strong>@ViewBag.Title</strong>
+            </li>
+        </ol>
+    </div>
+</div>
+
+@*列表頁*@
+<div id="app" class="wrapper wrapper-content animated fadeInRight">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>@ViewBag.Title</h5>
+                </div>
+                <div class="ibox-content">
+                    @*<div class="row">
+                        <div class="col-sm-12 m-b-xs">
+                            <a href="@Url.Action("Detail", "MascotProduct")" class="btn btn-primary" title="新增">
+                                <i class="fa fa-plus"></i>&nbsp;新增
+                            </a>
+                        </div>
+                    </div>
+                    <div class="hr-line-dashed"></div>*@
+                    <div class="row form-horizontal">
+                        <div class="col-sm-12">
+                            <div class="form-group">
+                                <label class="control-label col-sm-2">關鍵字</label>
+                                <div class="col-sm-10">
+                                    <input type="text" class="form-control" v-model="params.keyWord" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-12">
+                            <div class="form-group">
+                                <label class="control-label col-sm-2">購買時間</label>
+                                <div class="col-sm-10">
+                                    <div class="col-sm-4">
+                                        <geo-datepicker v-on:changed="setStartOrderDate"></geo-datepicker>
+                                    </div>
+                                    <div class="col-sm-1">
+                                        -
+                                    </div>
+                                    <div class="col-sm-4">
+                                        <geo-datepicker v-on:changed="setEndOrderDate"></geo-datepicker>
+                                    </div>
+                                    <div class="col-sm-3 text-right">
+                                        <button type="button" class="btn btn-primary" v-on:click="query()">搜尋</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hr-line-dashed"></div>
+                    <geo-page-info v-bind:params="params" v-on:triggerquery="query()"></geo-page-info>
+                    <table class="table table-striped table-bordered table-hover dataTables-message dataTable">
+                        <thead>
+                            <tr>
+                                <th v-bind:class="getSortClass('MemberId')" v-on:click="sorting('MemberId')">會員編號</th>
+                                <th v-bind:class="getSortClass('MemberAccount')" v-on:click="sorting('MemberAccount')">購買帳號</th>
+                                <th v-bind:class="getSortClass('MemberName')" v-on:click="sorting('MemberName')">姓名</th>
+                                <th v-bind:class="getSortClass('PurchaseCount')" v-on:click="sorting('PurchaseCount')">購買次數累計</th>
+                                <th v-bind:class="getSortClass('MoneyAmount')" v-on:click="sorting('MoneyAmount')">台幣加總</th>
+                                <th v-bind:class="getSortClass('SuccessCount')" v-on:click="sorting('SuccessCount')">付款成功次數</th>
+                                <th v-bind:class="getSortClass('CancelCount')" v-on:click="sorting('CancelCount')">付款失敗次數</th>
+                                <th v-bind:class="getSortClass('FailCount')" v-on:click="sorting('FailCount')">退款次數</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="gradeX" v-for="(q, idx) in querys">
+                                <td v-text="q.memberId"></td>
+                                <td v-text="q.memberAccount"></td>
+                                <td v-text="q.memberName"></td>
+                                <td v-text="moneyFormat(q.purchaseCount)"></td>
+                                <td v-html="moneyAmountHandler(q)"></td>
+                                <td v-text="moneyFormat(q.successCount)"></td>
+                                <td v-text="moneyFormat(q.cancelCount)"></td>
+                                <td v-text="moneyFormat(q.failCount)"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <geo-pagination v-bind:pagination="pagination" v-on:changepage="query"></geo-pagination>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@section Styles {
+    <link href="@Url.Content("~/Content/bootstrap-datetimepicker.min.css")" rel="stylesheet" />
+    <link href="@Url.Content("~/Content/select2.min.css")" rel="stylesheet" />
+    @Styles.Render("~/Content/plugins/dataTables/dataTablesStyles")
+}
+
+@section Scripts {
+    <script src="@Url.Content("~/Scripts/moment/moment.min.js")"></script>
+    <script src="@Url.Content("~/Scripts/moment/zh-tw.js")"></script>
+    <script src="@Url.Content("~/Scripts/bootstrap-datetimepicker.min.js")"></script>
+    <script src="@Url.Content("~/Scripts/select2/select2.full.min.js")"></script>
+    <script src="@Url.Content("~/Scripts/plugins/vue/vue-resource.min.js")"></script>
+    <script src="@Url.Content("~/Scripts/geo/components/mixinMethod.js")"></script>
+    @Scripts.Render("~/plugins/vue")
+    <script src="@Url.Content("~/Scripts/geo/components/pagination.js")"></script>
+    <script src="@Url.Content("~/Scripts/geo/components/pageInfo.js")"></script>
+    <script src="@Url.Content("~/Scripts/geo/components/multiSelect2.js")"></script>
+    <script src="@Url.Content("~/Scripts/geo/components/datepicker.js")"></script>
+    <script src="@Url.Content("~/Scripts/geo/mascotProductLogByUser/index.js")"></script>
+}
+
+

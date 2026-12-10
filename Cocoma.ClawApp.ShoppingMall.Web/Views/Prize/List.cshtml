@@ -1,0 +1,103 @@
+﻿@using Cocoma.ClawApp.Business.Models.Mall;
+@using Cocoma.ClawApp.ShoppingMall.Web.ViewModels.Prize;
+@using Cocoma.ClawApp.Business.CoreBusiness.PrizeBusiness.ViewModel;
+@using Cocoma.ClawApp.ShoppingMall.Web.ViewModels.User
+@using Cocoma.ClawApp.ShoppingMall.Web.ViewModels.Page
+@{
+    LoginView member = Model != null && Model is AuthenticatedView ? Model.UserInfo : null;
+}
+
+@{
+    ViewBag.Title = "List";
+    string urlstring = Request.Url.Scheme + "://" + Request.Url.Authority;
+    string catalog_path = Model.CatalogPath;
+    string catalog_id_path = Model.CatalogIdPath;
+    List<MallCatalog> catalogs = Model.Catalogs;
+    List<PrizeList> prizes = Model.Prizes;
+}
+
+<link rel="stylesheet" href="~/assets/css/style.css">
+@*@Html.ActionLink("^Bag^", "List", "PrizeExchange", new { }, new { })
+    <hr />*@
+
+@Html.ActionLink("Home", "List")
+        @{
+            var names = catalog_path.Split(new string[] { MallCatalog.Separator }, StringSplitOptions.RemoveEmptyEntries);
+            var ids = catalog_id_path.Split(new string[] { MallCatalog.Separator }, StringSplitOptions.RemoveEmptyEntries);
+            for (var i = 0; i < names.Length; i++)
+            {
+                <label>/</label>
+                @Html.ActionLink(names[i], "Catalog", new { CatalogId = ids[i] })
+            }
+        }
+
+
+    <div>
+            <ul>
+                @foreach (var catalog in catalogs)
+                {
+                    <li>
+                        @Html.ActionLink(catalog.Name, "Catalog", new { CatalogId = catalog.Id })
+                    </li>
+                }
+            </ul>
+    </div>
+<div class="row">
+    <div class="col-md-12 col-xs-12 col-sm-12 col-lg-12">
+        @*<img class="img-responsive" src="@String.Format("{0}/assets/img/list_topbar_pic.png",urlstring)" />*@
+        <img class="img-responsive" src="~/assets/img/list_topbar_pic.png" />
+        <div style="position : absolute; left : 78%; top : 20%">
+            @if (member != null)
+            {
+                if (member.CoinDeposit < 100000)
+                {
+                    <h3 style=" color : aliceblue"> @member.CoinDeposit </h3>
+                }
+                else
+                {
+                    <h5 style=" color : aliceblue"> @member.CoinDeposit </h5>
+                }
+
+
+            }
+        </div>
+    </div>
+</div>
+<div class="row" style="margin-left : 5px">
+    @if (prizes == null || prizes.Count == 0)
+    {
+
+    }
+    else
+    {
+        foreach (var prize in prizes)
+        {
+            string imgsrc = prize.Photos.Any() ? Url.Action("Details", "PublicPhoto", new { filename = prize.Photos.First().FileName, folder = "Prize" }) : String.Format("{0}/assets/img/照片準備中.jpg", urlstring);
+
+            <!-- Blog Posts -->
+
+            <div class="col-sm-5 col-xs-5 col-md-5 col-lg-5 bg-color-light" style="margin :2vw 3vw; padding : 0;">
+                <div class="col-sm-12 col-xs-12 col-md-12 col-lg-12" style="padding :0">
+                    <a href="@Url.Action("Detail", new { Id = prize.Id })"><img class="img-responsive" src=@imgsrc alt="ShopItem" style="height : 28vw ;width : 43vw;"></a>
+
+                </div>
+                <div class="col-sm-12 col-xs-12 col-md-12 col-lg-12">
+                    @if (prize.Name.Count() < 6)
+                    {
+                        <h5 class="allfont"><a href="@Url.Action("Detail", new { Id = prize.Id })">@prize.Name</a></h5>
+                    }
+                    else
+                    {
+                        <h5 class="allfont"><a href="@Url.Action("Detail", new { Id = prize.Id })">@prize.Name</a></h5>
+                    }
+
+                    <h4 class="allfont">
+                        @prize.Price
+                    </h4>
+                </div>
+            </div>
+
+            <!-- End Blog Posts -->
+        }
+    }
+</div>

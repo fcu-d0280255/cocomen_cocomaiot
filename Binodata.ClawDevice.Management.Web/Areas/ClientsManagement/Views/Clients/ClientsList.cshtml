@@ -1,0 +1,124 @@
+﻿@{
+    ViewBag.Title = "下層單位";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-10">
+        <h2>下層單位</h2>
+        <ol class="breadcrumb">
+            <li>
+                <a href="@Url.Action("Dashboard_1", "Dashboards")">首頁</a>
+            </li>
+            <li>
+                <a>下層單位</a>
+            </li>
+        </ol>
+    </div>
+</div>
+
+<div class="wrapper wrapper-content animated fadeInRight">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>搜尋</h5>
+                    <div class="ibox-tools">
+                        <a class="collapse-link">
+                            <i class="fa fa-chevron-up"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="ibox-content">
+                    <div class="input-group">
+                        <input type="text" placeholder="Keywords" name="search" class="form-control input-lg">
+                        <div class="input-group-btn">
+                            <button class="btn btn-lg btn-primary" type="submit">
+                                Search
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>下層單位</h5>
+                </div>
+                <div class="ibox-content">
+                    <div class="row">
+                        <div class="col-sm-5 m-b-xs">
+                            <button class="btn btn-primary" onclick="location.href='@Url.Action("Add", "Clients", new { Area = "ClientsManagement"})'"><i class="fa fa-plus"></i>&nbsp;新增</button>
+                        </div>
+                    </div>
+                    <div class="hr-line-dashed"></div>
+                    <div id="clientTable" class="table-responsive">
+                        @* 分頁所在地,見下方js和PartialView *@
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="modal-form-delete" class="modal fade" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-body">
+                <div class="row">
+                    <div>
+                        <h3 class="m-t-none m-b">是否要刪除此資料?</h3>
+
+                        <p>刪除資料後，資料無法回復，請確認刪除。</p>
+
+                        <form method="POST" action="" style="display:inline-block;"
+                              id="form-delete">
+                            @Html.AntiForgeryToken()
+                            <button class="btn btn-sm btn-danger" type="submit"><strong>Yes</strong></button>
+                        </form>
+                        @*<button class="btn btn-sm btn-danger" type="submit" data-dismiss="modal"><strong>Yes</strong></button>*@
+                        <button class="btn btn-sm btn-primary" type="submit" data-dismiss="modal"><strong>No</strong></button>
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@section Styles {
+    @Styles.Render("~/Content/pagedList")
+}
+
+@section Scripts {
+
+@Scripts.Render("~/custom/custom-pagedList")
+@Scripts.Render("~/custom/custom-checkbox")
+
+<script type="text/javascript">
+        var checkedValueSet;
+        var tableCheckbox;
+
+        $(document).ready(function () {
+            tableCheckbox = new TableCheckBox('th input:checkbox', 'td input:checkbox');
+            checkedValueSet = tableCheckbox.checkedValueSet;
+
+            var pagedUrl = '@Url.Action("ClientListPartial", "Clients", new { Page = 1})';
+            var fetchPage_CallBack = function () {
+                $('.btn-delete').click(function () {
+                    $('#form-delete').attr('action', $(this).data('action'));
+                }); //刪除紐帶值到modal
+
+                tableCheckbox.CheckBoxsEventHandler();
+                tableCheckbox.ChangeCurrentPageCheckboxStatus();
+            };
+
+            fetchPage('#clientTable', pagedUrl, fetchPage_CallBack);
+        });
+
+
+</script>
+}

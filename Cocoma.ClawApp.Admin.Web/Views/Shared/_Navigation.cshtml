@@ -1,0 +1,286 @@
+﻿@using Cocoma.ClawApp.Business.CoreBusiness.ProfileBusiness.ViewModel
+
+<nav class="navbar-default navbar-static-side" role="navigation">
+    <div class="sidebar-collapse">
+        <ul class="nav" id="side-menu">
+            <li style="@Html.Action( "Enable", "Roles", new { roles = "經銷商,特約商,管理者,TypeD" })" class="@Html.IsSelected(controller: "Home")">
+                <a href="@Url.Action("Index", "Home")"><i class="fa fa-th-large"></i> <span class="nav-label" data-i18n="nav.gridoptions">首頁</span></a>
+            </li>
+            <li style="@Html.Action( "Enable", "Roles", new { roles = "管理者,TypeD" })" class="@Html.IsSelected(controller: "News")">
+                <a href="@Url.Action("Index", "News")"><i class="fa fa-newspaper-o"></i> <span class="nav-label" data-i18n="nav.layouts">最新消息</span></a>
+            </li>
+
+            <li style="@Html.Action( "Enable", "Roles", new { roles = "sa" })" class="@Html.IsSelected(controller: "Manager")">
+                <a href="@Url.Action("Index", "Manager")"><i class="fa fa-users"></i> <span class="nav-label" data-i18n="nav.metrics">管理者帳號</span> </a>
+            </li>
+
+            <li style="@Html.Action( "Enable", "Roles", new { roles = "管理者,TypeD" })" class="@Html.IsSelected(controller: "Member")">
+                <a href="#"><i class="fa fa-users"></i> <span class="nav-label" data-i18n="nav.tables">會員管理</span><span class="fa arrow"></span></a>
+                <ul class="nav nav-second-level collapse @Html.IsSelected(controller: "Tables", cssClass: "in")">
+                    <li style="@Html.Action( "Enable", "Roles", new { roles = "管理者,TypeD" })" class="@Html.IsSelected(controller: "Member")"><a href="@Url.Action("Index","Member")"><span class="nav-label" data-i18n="nav.layouts">會員管理</span></a></li>
+                    <li style="@Html.Action( "Enable", "Roles", new { roles = "管理者,TypeD" })" class="@Html.IsSelected(controller: "Member")"><a href="@Url.Action("ActiveList", "Member",new { Days = 30})"><span class="nav-label" data-i18n="nav.layouts">活躍度</span></a></li>
+                </ul>
+            </li>
+
+            <li style="@Html.Action("Enable", "Roles", new { roles = "管理者,TypeD"})">
+                <a href="#"><i class="fa fa-soccer-ball-o"></i> <span class="nav-label" data-i18n="nav.tables">遊戲管理</span><span class="fa arrow"></span></a>
+                <ul class="nav nav-second-level collapse @Html.IsSelected(controller: "Tables", cssClass: "in")">
+                    <li style="@Html.Action( "Enable", "Roles", new { roles = "管理者,TypeA,TypeD" })" class="@Html.IsSelected(controller: "Ball")"><a href="@Url.Action("Index", "Ball")"><span class="nav-label" data-i18n="nav.layouts">彩球管理</span></a></li>
+                    <li style="@Html.Action( "Enable", "Roles", new { roles = "管理者,TypeA,TypeD" })" class="@Html.IsSelected(controller: "VirtualBall")"><a href="@Url.Action("Index", "VirtualBall")"><span class="nav-label" data-i18n="nav.layouts">虛擬彩球管理</span></a></li>
+                    <li style="@Html.Action( "Enable", "Roles", new { roles = "管理者,TypeD" })" class="@Html.IsSelected(controller: "BingoManagement")"><a href="@Url.Action("Index", "BingoManagement")"><span class="nav-label" data-i18n="nav.layouts">賓果盤管理</span></a></li>
+                    <li style="@Html.Action( "Enable", "Roles", new { roles = "管理者,TypeD" })" class="@Html.IsSelected(controller: "CoinManagement")"><a href="@Url.Action("Index", "CoinManagement")"><span class="nav-label" data-i18n="nav.layouts">轉轉樂管理</span></a></li>
+                    <li style="@Html.Action( "Enable", "Roles", new { roles = "管理者,TypeD" })" class="@Html.IsSelected(controller: "FourStarManagement")"><a href="@Url.Action("Index", "FourStarManagement")"><span class="nav-label" data-i18n="nav.layouts">四星彩管理</span></a></li>
+                    @*<li style="@Html.Action( "Enable", "Roles", new { roles = "管理者,TypeA,TypeD" })" class="@Html.IsSelected(controller: "LotteryManagement")"><a href="@Url.Action("Index", "LotteryManagement")"><span class="nav-label" data-i18n="nav.layouts">樂透管理</span></a></li>*@
+                </ul>
+            </li>
+
+            <li style="@Html.Action("Enable", "Roles", new { roles = "管理者,TypeD"})" class="@Html.IsSelected(controller: "Prize")">
+                <a href="#"><i class="fa fa-gift"></i> <span class="nav-label" data-i18n="nav.tables">贈品管理</span><span class="fa arrow"></span></a>
+                <ul class="nav nav-second-level collapse @Html.IsSelected(controller: "Tables", cssClass: "in")">
+                    <li style="@Html.Action("Enable", "Roles", new { roles = "管理者,TypeD"})" class="@Html.IsSelected(action: "Index")"><a href="@Url.Action("Index", "Prize")">商品貨幣管理</a></li>
+                    <li style="@Html.Action("Enable", "Roles", new { roles = "管理者,TypeD"})" class="@Html.IsSelected(action: "Index")"><a href="@Url.Action("Index", "PrizeSingleBall")">特別號</a></li>
+                    <li style="@Html.Action("Enable", "Roles", new { roles = "管理者,TypeD"})" class="@Html.IsSelected(action: "Index")"><a href="@Url.Action("Index", "PrizeBingo")">賓果</a></li>
+                    <li style="@Html.Action("Enable", "Roles", new { roles = "管理者,TypeD"})" class="@Html.IsSelected(action: "Index")"><a href="@Url.Action("Index", "PrizeCoin")">轉轉樂</a></li>
+                    <li style="@Html.Action("Enable", "Roles", new { roles = "管理者,TypeD"})" class="@Html.IsSelected(action: "Index")"><a href="@Url.Action("Index", "PrizeFourStar")">四星彩</a></li>
+                    @*<li style="@Html.Action("Enable", "Roles", new { roles = "管理者,TypeD"})" class="@Html.IsSelected(action: "Index")"><a href="@Url.Action("Index", "PrizeLottery")">樂透</a></li>*@
+                </ul>
+            </li>
+
+            <li style="@Html.Action("Enable", "Roles", new { roles = "管理者,TypeD"})" class="@Html.IsSelected(controller: "ShoppingMall")">
+                <a href="#"><i class="fa fa-gift"></i> <span class="nav-label" data-i18n="nav.tables">晶幣商城</span><span class="fa arrow"></span></a>
+                <ul class="nav nav-second-level collapse @Html.IsSelected(controller: "Tables", cssClass: "in")">
+                    <li style="@Html.Action("Enable", "Roles", new { roles = "管理者,TypeD"})" class="@Html.IsSelected(action: "Index")"><a href="@Url.Action("List", "MallCatalogManagement")">分類管理</a></li>
+                    <li style="@Html.Action("Enable", "Roles", new { roles = "管理者,TypeD"})" class="@Html.IsSelected(action: "Index")"><a href="@Url.Action("List", "MallPrizeManagement")">商品管理</a></li>
+                </ul>
+            </li>
+
+            <li style="@Html.Action("Enable", "Roles", new { roles = "管理者,TypeD" })" class="">
+                <a href="#"><i class="fa fa-gift"></i> <span class="nav-label" data-i18n="nav.layouts">序號管理</span><span class="fa arrow"></span></a>
+                <ul class="nav nav-second-level collapse @Html.IsSelected(controller: "Tables", cssClass: "in")">
+                    <li style="@Html.Action("Enable", "Roles", new { roles = "管理者,TypeD"})"><a href="@Url.Action("SerialNumberIndex", "VirtualExchangeRecord")">禮物充值序號列</a></li>
+                    <li style="@Html.Action("Enable", "Roles", new { roles = "管理者,TypeD"})"><a href="@Url.Action("SerialNumberShortCutIndex", "VirtualExchangeRecord")">序號獎品捷徑列</a></li>
+
+                </ul>
+            </li>
+
+            <li style="@Html.Action("Enable", "Roles", new { roles = "管理者,TypeD" })" class="@Html.IsSelected(controller: "DefaultReservationTime")">
+                <a href="#"><i class="fa fa-ticket"></i> <span class="nav-label" data-i18n="nav.layouts">自取預約管理</span><span class="fa arrow"></span></a>
+                <ul class="nav nav-second-level collapse @Html.IsSelected(controller: "Tables", cssClass: "in")">
+                    <li style="@Html.Action("Enable", "Roles", new { roles = "管理者,TypeD"})"><a href="@Url.Action("PlaceList", "DefaultReservationTime")">地點設定管理</a></li>
+                    <li style="@Html.Action("Enable", "Roles", new { roles = "管理者,TypeD"})"><a href="@Url.Action("Index", "DefaultReservationTime")">時間設定管理</a></li>
+                    <li style="@Html.Action("Enable", "Roles", new { roles = "管理者,TypeD"})"><a href="@Url.Action("PrizePlaceList", "DefaultReservationTime")">商品自取地點設定</a></li>
+                    <li style="@Html.Action("Enable", "Roles", new { roles = "管理者,TypeD"})"><a href="@Url.Action("RecordList", "DefaultReservationTime")">預約紀錄</a></li>
+                </ul>
+            </li>
+
+            <li style="@Html.Action("Enable", "Roles", new { roles = "管理者,特約商,TypeD" })" class="@Html.IsSelected(controller: "VirtualPrize")">
+                <a href="#"><i class="fa fa-gift"></i> <span class="nav-label" data-i18n="nav.layouts">虛擬兌換管理</span><span class="fa arrow"></span></a>
+                <ul class="nav nav-second-level collapse @Html.IsSelected(controller: "Tables", cssClass: "in")">
+                    <li style="@Html.Action("Enable", "Roles", new { roles = "管理者,特約商,TypeD"})"><a href="@Url.Action("Index", "VirtualPrize")">獎品管理</a></li>
+                    <li style="@Html.Action("Enable", "Roles", new { roles = "管理者,TypeD"})"><a href="@Url.Action("VirtualPrizeItem", "VirtualPrize")">兌獎記錄搜尋</a></li>
+                    <li style="@Html.Action("Enable", "Roles", new { roles = "管理者,特約商,TypeD"})"><a href="@Url.Action("RecordList", "VirtualPrize")">特約商兌獎紀錄</a></li>
+                    <li style="@Html.Action("Enable", "Roles", new { roles = "管理者,特約商,TypeD"})"><a href="@Url.Action("PickUpSelfList", "VirtualPrize")">特約商未審核自取紀錄</a></li>
+                    <li style="@Html.Action("Enable", "Roles", new { roles = "管理者,特約商,TypeD"})"><a href="@Url.Action("AuditPickedUpSelfList", "VirtualPrize")">特約商已審核自取紀錄</a></li>
+                    <li style="@Html.Action("Enable", "Roles", new { roles = "管理者,TypeD"})"><a href="@Url.Action("PrizeBundleList", "VirtualPrize")">特約商品組合包</a></li>
+                    <li style="@Html.Action("Enable", "Roles", new { roles = "管理者,TypeD"})"><a href="@Url.Action("PrizeChart", "VirtualPrize")">圖表分析</a></li>
+                </ul>
+            </li>
+
+            <li style="@Html.Action( "Enable", "Roles", new { roles = "管理者,TypeD" })" class="@Html.IsSelected(controller: "ExchangeRecord")">
+                <a href="#"><i class="fa fa-truck"></i> <span class="nav-label" data-i18n="nav.layouts">實體兌獎管理</span><span class="fa arrow"></span></a>
+                <ul class="nav nav-second-level collapse @Html.IsSelected(controller: "Tables", cssClass: "in")">
+                    <li style="@Html.Action("Enable", "Roles", new { roles = "管理者,特約商,TypeD"})"><a href="@Url.Action("Index", "ExchangeRecord")">宅配管理</a></li>
+                    <li style="@Html.Action("Enable", "Roles", new { roles = "管理者,特約商,TypeD"})"><a href="@Url.Action("ReservatedList", "ExchangeRecord")">自取預約禮物</a></li>
+                </ul>
+            </li>
+
+            <li style="@Html.Action("Enable", "Roles", new { roles = "管理者,TypeD"})">
+                <a href="#"><i class="fa fa-list-alt"></i> <span class="nav-label" data-i18n="nav.tables">兌獎紀錄</span><span class="fa arrow"></span></a>
+                <ul class="nav nav-second-level collapse @Html.IsSelected(controller: "Tables", cssClass: "in")">
+
+                    <li style="@Html.Action( "Enable", "Roles", new { roles = "管理者,TypeD" })" @*class="@Html.IsSelected(controller: "ExchangeRecord")"*@>
+                        <a href="@Url.Action("RecordList", "ExchangeRecord")"> <span class="nav-label" data-i18n="nav.layouts">實體(已結案)</span></a>
+                    </li>
+
+                    <li style="@Html.Action( "Enable", "Roles", new { roles = "管理者,特約商,TypeD" })" @*class="@Html.IsSelected(controller: "VirtualPrize")"*@>
+                        <a href="@Url.Action("CancelList", "VirtualPrize")"> <span class="nav-label" data-i18n="nav.layouts">特約商禮物紀錄(已結案)</span></a>
+                    </li>
+
+                    <li style="@Html.Action( "Enable", "Roles", new { roles = "管理者,TypeD" })" @*class="@Html.IsSelected(controller: "ExchangeRecord")"*@>
+                        <a href="@Url.Action("RecycleBackList", "ExchangeRecord")"> <span class="nav-label" data-i18n="nav.layouts">返回貨幣紀錄</span></a>
+                    </li>
+
+                    <li style="@Html.Action("Enable", "Roles", new { roles = "管理者,TypeD" })" @*class="@Html.IsSelected(controller: "ActivityPrizeLog")"*@>
+                        <a href="@Url.Action("Index", "ActivityPrizeLog")"><span class="nav-label" data-i18n="nav.layouts">活動</span></a>
+                    </li>
+
+                    <li style="@Html.Action( "Enable", "Roles", new { roles = "管理者,TypeD" })" @*class="@Html.IsSelected(controller: "VirtualExchangeRecord")"*@>
+                        <a href="@Url.Action("Index", "VirtualExchangeRecord")"><span class="nav-label" data-i18n="nav.layouts">自取</span></a>
+                    </li>
+
+                    <li style="@Html.Action( "Enable", "Roles", new { roles = "管理者,TypeD" })" @*class="@Html.IsSelected(controller: "VirtualExchangeRecord")"*@>
+                        <a href="@Url.Action("ExpiredList", "VirtualExchangeRecord")"><span class="nav-label" data-i18n="nav.layouts">自取－已過期已兌換</span></a>
+                    </li>
+                </ul>
+            </li>
+
+            <li style="@Html.Action("Enable", "Roles", new { roles = "管理者,TypeD"})" class="@Html.IsSelected(controller: "ActivityPrize")">
+                <a href="#"><i class="fa fa-gift"></i> <span class="nav-label" data-i18n="nav.tables">活動管理</span><span class="fa arrow"></span></a>
+                <ul class="nav nav-second-level collapse @Html.IsSelected(controller: "Tables", cssClass: "in")">
+                    <li style="@Html.Action("Enable", "Roles", new { roles = "管理者,TypeD" })"><a href="@Url.Action("TitleList", "ActivityPrize")"><span class="nav-label" data-i18n="nav.layouts">期間設定</span></a></li>
+                    <li style="@Html.Action("Enable", "Roles", new { roles = "管理者,TypeD" })"><a href="@Url.Action("Index", "ActivityPrize")"><span class="nav-label" data-i18n="nav.layouts">獎勵設定</span></a></li>
+                    <li style="@Html.Action("Enable", "Roles", new { roles = "管理者,TypeD" })"><a href="@Url.Action("RuleList", "ActivityPrize")"><span class="nav-label" data-i18n="nav.layouts">規則設定</span></a></li>
+                </ul>
+            </li>
+
+            <li style="@Html.Action( "Enable", "Roles", new { roles = "管理者,TypeD,TypeA" })" class="@Html.IsSelected(controller: "MemberMessage")">
+                <a href="#"><i class="fa fa-gift"></i> <span class="nav-label" data-i18n="nav.tables">站內信管理</span><span class="fa arrow"></span></a>
+                <ul class="nav nav-second-level collapse @Html.IsSelected(controller: "Tables", cssClass: "in")">
+                    <li style="@Html.Action("Enable", "Roles", new { roles = "管理者,TypeD,TypeA" })"><a href="@Url.Action("Index", "MemberMessage")"><i class="fa fa-envelope"></i> <span class="nav-label" data-i18n="nav.layouts">站內信管理</span></a></li>
+                    <li style="@Html.Action("Enable", "Roles", new { roles = "管理者,TypeD,TypeA" })"><a href="@Url.Action("MemberSearch", "MemberMessage")"><i class="fa fa-envelope"></i> <span class="nav-label" data-i18n="nav.layouts">站內信搜尋</span></a></li>
+                </ul>
+            </li>
+
+            <li style="@Html.Action( "Enable", "Roles", new { roles = "管理者,TypeD,TypeA" })" class="@Html.IsSelected(controller: "IssueTicket")">
+                <a href="#"><i class="fa fa-envelope"></i> <span class="nav-label" data-i18n="nav.layouts">問題回報</span><span class="fa arrow"></span></a>
+                <ul class="nav nav-second-level collapse @Html.IsSelected(controller: "IssueTicket", cssClass: "in")">
+                    <li style="@Html.Action("Enable", "Roles", new { roles = "管理者,TypeD,TypeA"})"><a href="@Url.Action("ChattingHall", "IssueTicket")">聊天室大廳</a></li>
+                    <li style="@Html.Action("Enable", "Roles", new { roles = "管理者,TypeD,TypeA"})"><a href="@Url.Action("Index", "IssueTicket", new { Status = 0})">未處理</a></li>
+                    <li style="@Html.Action("Enable", "Roles", new { roles = "管理者,TypeD,TypeA"})"><a href="@Url.Action("Index", "IssueTicket", new { Status = 1})">處理中</a></li>
+                    <li style="@Html.Action("Enable", "Roles", new { roles = "管理者,TypeD,TypeA"})"><a href="@Url.Action("Index", "IssueTicket", new { Status = 2})">已完成</a></li>
+                </ul>
+            </li>
+
+            @*<li style="@Html.Action("Enable", "Roles", new { roles = "管理者,經銷商,TypeC,TypeB" })" class="@Html.IsSelected(controller: "Client")">
+                <a href="@Url.Action("Index", "Client")"><i class="fa fa-building-o"></i> <span class="nav-label" data-i18n="nav.layouts">經銷商</span></a>
+            </li>*@
+
+            <li style="@Html.Action("Enable", "Roles", new { roles = "管理者,經銷商,TypeC,TypeB" })" class="@Html.IsSelected(controller: "AppointedStore")">
+                <a href="@Url.Action("Index", "AppointedStore")"><i class="fa fa-shopping-cart"></i> <span class="nav-label" data-i18n="nav.layouts">特約商</span></a>
+            </li>
+
+            <li style="@Html.Action("Enable", "Roles", new { roles = "特約商" })" class="@Html.IsSelected(controller: "ASAppAccount")">
+                <a href="@Url.Action("Index", "ASAppAccount")"><i class="fa fa-user"></i> <span class="nav-label" data-i18n="nav.layouts">特約商APP帳號</span></a>
+            </li>
+
+            <li style="@Html.Action("Enable", "Roles", new { roles = "管理者" })" class="@Html.IsSelected(controller: "APPVersion")">
+                <a href="@Url.Action("Index", "APPVersion")"><i class="fa fa-mobile-phone"></i> <span class="nav-label" data-i18n="nav.layouts">APP版本管理</span></a>
+            </li>
+
+            @*<li style="@Html.Action("Enable", "Roles", new { roles = "管理者,TypeC" })" class="@Html.IsSelected(controller: "PocketProduct")">
+                <a href="@Url.Action("Index", "PocketProduct")"><i class="fa fa-rocket"></i> <span class="nav-label" data-i18n="nav.layouts">點數產品管理</span></a>
+            </li>*@
+
+            @*<li style="@Html.Action("Enable", "Roles", new { roles = "特約商" })" class="@Html.IsSelected(controller: "PurchasePocketPoint")">
+                <a href="@Url.Action("Index", "PurchasePocketPoint")"><i class="fa fa-user"></i> <span class="nav-label" data-i18n="nav.layouts">購買點數</span></a>
+            </li>*@
+
+            @*<li style="@Html.Action("Enable", "Roles", new { roles = "管理者,特約商,TypeC" })" class="@Html.IsSelected(controller: "PurchaseOrder")">
+                <a href="@Url.Action("Index", "PurchaseOrder")"><i class="fa fa-user"></i> <span class="nav-label" data-i18n="nav.layouts">購買訂單管理</span></a>
+            </li>*@
+
+            @*<li style="@Html.Action("Enable", "Roles", new { roles = "管理者,TypeC" })" class="@Html.IsSelected(controller: "SharedRewardReport")">
+                <a href="@Url.Action("Index", "SharedRewardReport")"><i class="fa fa-user"></i> <span class="nav-label" data-i18n="nav.layouts">分潤訂單管理</span></a>
+            </li>*@
+
+            @*<li style="@Html.Action("Enable", "Roles", new { roles = "管理者,經銷商,TypeC" })" class="@Html.IsSelected(controller: "SharedRewardResult")">
+                <a href="@Url.Action("Index", "SharedRewardResult")"><i class="fa fa-user"></i> <span class="nav-label" data-i18n="nav.layouts">分潤結果管理</span></a>
+            </li>*@
+
+            @*<li style="@Html.Action("Enable", "Roles", new { roles = "管理者" })" class="@Html.IsSelected(controller: "SharedReward")">
+                <a href="@Url.Action("Index", "SharedReward")"><i class="fa fa-user"></i> <span class="nav-label" data-i18n="nav.layouts">分潤管理</span></a>
+            </li>*@
+
+            @*<li style="@Html.Action("Enable", "Roles", new { roles = "管理者,TypeD" })" class="@Html.IsSelected(controller: "Task")">
+                <a href="@Url.Action("Index", "Task")"><i class="fa fa-book"></i> <span class="nav-label" data-i18n="nav.layouts">任務清單</span></a>
+            </li>*@
+
+            <li style="@Html.Action("Enable", "Roles", new { roles = "管理者,TypeD" })" class="@(ViewBag.ControllerName == "Mascot" ? "active" : "")">
+                <a href="#"><i class="fa fa-drupal"></i> <span class="nav-label" data-i18n="nav.tables">吉祥物管理</span><span class="fa arrow"></span></a>
+                <ul class="nav nav-second-level collapse @(ViewBag.ControllerName == "Mascot" ? "in" : "")">
+
+                    <li style="@Html.Action( "Enable", "Roles", new { roles = "管理者" })" class="@Html.IsSelected(controller: "Beacon")">
+                        <a href="@Url.Action("Index", "Beacon")"> <span class="nav-label" data-i18n="nav.layouts">Beacon管理</span></a>
+                    </li>
+
+                    <li style="@Html.Action( "Enable", "Roles", new { roles = "管理者" })" class="@Html.IsSelected(controller: "Mascot")">
+                        <a href="@Url.Action("Index", "Mascot")"> <span class="nav-label" data-i18n="nav.layouts">吉祥物設定</span></a>
+                    </li>
+
+                    <li style="@Html.Action( "Enable", "Roles", new { roles = "管理者" })" class="@Html.IsSelected(controller: "TriggerSet")">
+                        <a href="@Url.Action("Index", "TriggerSet")">
+                            <span class="nav-label" data-i18n="nav.layouts">
+                                入店觸發機率與每日獲得次數
+                            </span>
+                        </a>
+                    </li>
+
+                    <li style="@Html.Action( "Enable", "Roles", new { roles = "管理者" })" class="@Html.IsSelected(controller: "GiftRate")">
+                        <a href="@Url.Action("Index", "GiftRate")">
+                            <span class="nav-label" data-i18n="nav.layouts">
+                                獎品獲得率管理
+                            </span>
+                        </a>
+                    </li>
+
+                    <li style="@Html.Action( "Enable", "Roles", new { roles = "管理者,TypeD" })" class="@Html.IsSelected(controller: "Gift")">
+                        <a href="@Url.Action("Index", "Gift")">
+                            <span class="nav-label" data-i18n="nav.layouts">
+                                隨機贈品管理
+                            </span>
+                        </a>
+                    </li>
+
+                    <li style="@Html.Action( "Enable", "Roles", new { roles = "管理者,TypeD" })" class="@Html.IsSelected(controller: "InteractiveLog")">
+                        <a href="@Url.Action("Index", "InteractiveLog")">
+                            <span class="nav-label" data-i18n="nav.layouts">
+                                玩家互動紀錄
+                            </span>
+                        </a>
+                    </li>
+
+                    <li style="@Html.Action( "Enable", "Roles", new { roles = "管理者" })" class="@Html.IsSelected(controller: "MascotProduct")">
+                        <a href="@Url.Action("Index", "MascotProduct")">
+                            <span class="nav-label" data-i18n="nav.layouts">
+                                內購項目管理
+                            </span>
+                        </a>
+                    </li>
+
+                    <li style="@Html.Action( "Enable", "Roles", new { roles = "管理者,TypeD" })" class="@Html.IsSelected(controller: "MascotProductLog")">
+                        <a href="@Url.Action("Index", "MascotProductLog")">
+                            <span class="nav-label" data-i18n="nav.layouts">
+                                內購購買紀錄
+                            </span>
+                        </a>
+                    </li>
+
+                    <li style="@Html.Action( "Enable", "Roles", new { roles = "管理者,TypeD" })" class="@Html.IsSelected(controller: "MascotProductLogByUser")">
+                        <a href="@Url.Action("Index", "MascotProductLogByUser")">
+                            <span class="nav-label" data-i18n="nav.layouts">
+                                使用者購買紀錄
+                            </span>
+                        </a>
+                    </li>
+
+                    <li style="@Html.Action( "Enable", "Roles", new { roles = "管理者" })" class="@Html.IsSelected(controller: "PropStore")">
+                        <a href="@Url.Action("Index", "PropStore")">
+                            <span class="nav-label" data-i18n="nav.layouts">
+                                商城道具項目管理
+                            </span>
+                        </a>
+                    </li>
+
+                    <li style="@Html.Action( "Enable", "Roles", new { roles = "管理者,TypeD" })" class="@Html.IsSelected(controller: "PropStoreLog")">
+                        <a href="@Url.Action("Index", "PropStoreLog")">
+                            <span class="nav-label" data-i18n="nav.layouts">
+                                商城道具交換紀錄
+                            </span>
+                        </a>
+                    </li>
+
+                </ul>
+            </li>
+        </ul>
+    </div>
+</nav>

@@ -1,0 +1,102 @@
+﻿@using Cocoma.ClawApp.Business.CoreBusiness.IssueTicketBusiness.ViewModels
+@model List<IssueTicketListViewModel>
+
+@{
+    ViewBag.Title = "問題回報紀錄";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-10">
+        <h2>問題回報紀錄</h2>
+        <ol class="breadcrumb">
+            <li>
+                <a href="@Url.Action("Index", "Home")">首頁</a>
+            </li>
+            <li class="active">
+                <strong>問題回報紀錄</strong>
+            </li>
+        </ol>
+    </div>
+    <div class="col-lg-2">
+
+    </div>
+</div>
+
+<div class="wrapper wrapper-content animated fadeInRight">
+
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>問題回報紀錄</h5>
+                </div>
+                <div class="ibox-content">
+                    <div class="table-responsive">
+                        <table class="table table-striped table-bordered table-hover dataTables-IssueIndex">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>會員帳號</th>
+                                    <th>會員姓名</th>
+                                    <th>問題類型</th>
+                                    <th>問題備註</th>
+                                    <th>處理狀態</th>
+                                    <th>負責人</th>
+                                    <th>創建日期</th>
+                                    <th>更新日期</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+
+                                @foreach (var item in Model)
+                                {
+                                    <tr>
+                                        <td>@item.Id</td>
+                                        <td>@item.MemberAccount</td>
+                                        <td>@item.MemberName</td>
+                                        <td>@item.CategoryName</td>
+                                        <td>@item.Memo</td>
+                                        <td>@item.Status</td>
+                                        <td>@item.InCharge</td>
+                                        <td>@item.CreateDateTime</td>
+                                        <td>@item.UpdateDateTime</td>
+                                        <td>
+                                            <a class="btn btn-primary btn-circle" href="@Url.Action("Detail","IssueTicket", new {id = item.Id})"
+                                               data-toggle="tooltip" data-placement="bottom" title="詳細資料">
+                                                <i class="fa fa-list"></i>
+                                            </a>
+                                        </td>
+                                    </tr>
+                                }
+
+                            </tbody>
+                        </table>
+                        <div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+@section Styles {
+    @Styles.Render("~/Content/plugins/dataTables/dataTablesStyles")
+}
+
+@section Scripts{
+    @Scripts.Render("~/plugins/jeditable")
+    @Scripts.Render("~/plugins/dataTables")
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $('.dataTables-IssueIndex').DataTable({
+                "pageLength": 50,
+                "order": [[0, "desc"]],
+            });
+        });
+    </script>
+
+}

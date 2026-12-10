@@ -1,0 +1,153 @@
+﻿@using Cocoma.ClawApp.Business.CoreBusiness.OrderBusiness.ViewModels
+@model PurchaseOrderDetailViewModel
+@{
+    ViewBag.Title = "購買訂單詳細資料";
+}
+
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-10">
+        <h2>購買訂單詳細資料</h2>
+        <ol class="breadcrumb">
+            <li>
+                <a href="@Url.Action("Index", "Home")">首頁</a>
+            </li>
+            <li>
+                <a href="@Url.Action("Index", "PurchaseOrder")">購買訂單查詢</a>
+            </li>
+            <li class="active">
+                <strong>購買訂單詳細資料</strong>
+            </li>
+        </ol>
+    </div>
+</div>
+
+<div class="wrapper wrapper-content animated fadeInRight">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>購買訂單詳細資料</h5>
+                </div>
+                <div class="ibox-content">
+                    <div class="table-responsive">
+                        <table class="table table-striped" style="table-layout:fixed">
+                            <thead>
+                                <tr>
+                                    <th class="col-sm-1">欄位名稱</th>
+                                    <th class="col-sm-11">內容</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>訂單編號</td>
+                                    <td>@Model.OrderNo</td>
+                                </tr>
+                                <tr>
+                                    <td>智付通交易序號</td>
+                                    <td>@Model.TradeNo</td>
+                                </tr>
+                                <tr>
+                                    <td>產品名稱</td>
+                                    <td>@Model.ProductName</td>
+                                </tr>
+                                <tr>
+                                    <td>金額</td>
+                                    <td>@Model.Amount</td>
+                                </tr>
+                                <tr>
+                                    <td>付款方式</td>
+                                    <td>@Model.PaymentType</td>
+                                </tr>
+                                <tr>
+                                    <td>訂單狀態</td>
+                                    <td>@Model.OrderStatusType</td>
+                                </tr>
+                                @if (Model.PaymentType.Contains("ATM轉帳"))
+                {
+                    <tr>
+                        <td>金融機構代碼</td>
+                        <td>@Model.BankCode</td>
+                    </tr>
+                    <tr>
+                        <td>繳費代碼</td>
+                        <td>@Model.CodeNo</td>
+                    </tr>
+                    <tr>
+                        <td>繳費有效日期</td>
+                        <td>@Model.ExpireDatetime</td>
+                    </tr>
+}
+                                @if (Model.OrderStatusType.Contains("已付款"))
+                {
+                    <tr>
+                        <td>繳費時間</td>
+                        <td>@Model.ReceiptDatetime</td>
+                    </tr>
+                    <tr>
+                        <td>發票資訊</td>
+                        <td>@Model.InvoiceMemo</td>
+                    </tr>
+}
+                                @if (ViewBag.UserLayer == 0)
+                {
+                    <tr>
+                        <td>特約商帳號</td>
+                        <td>@Model.ClientAccount</td>
+                    </tr>
+                    <tr>
+                        <td>特約商名稱</td>
+                        <td>@Model.ClientName</td>
+                    </tr>
+}
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table table-striped" style="table-layout:fixed">
+                            <thead>
+                                <tr>
+                                    <th class="col-sm-1">欄位名稱</th>
+                                    <th class="col-sm-11">內容</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>發票資訊</td>
+                                    <td>@Model.InvoiceMemo</td>
+                                </tr>
+                            <tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="ibox-footer agile-detail">
+                    <a class="btn btn-warning" href="@Url.Action("Index", "PurchaseOrder")">
+                        <i class="fa fa-undo"></i>&nbsp;回列表頁
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    @Styles.Render("~/Content/plugins/dataTables/dataTablesStyles")
+}
+
+@section Scripts {
+    @Scripts.Render("~/plugins/dataTables")
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+
+            var $messageTable = $('.dataTables-message');
+
+            $messageTable.DataTable({
+
+                "ordering": false,
+            });
+        });
+
+    </script>
+}

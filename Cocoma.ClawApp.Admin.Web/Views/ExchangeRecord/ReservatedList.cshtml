@@ -1,0 +1,156 @@
+﻿@using Cocoma.ClawApp.Business.CoreBusiness.ExchangeRecordBusiness.ViewModel
+@model List<ReservatedListViewModel>
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-10">
+        <h2>自取預約禮物</h2>
+        <ol class="breadcrumb">
+            <li>
+                <a href="@Url.Action("Index", "Home")">首頁</a>
+            </li>
+            <li>
+                <a>實體兌獎管理</a>
+            </li>
+            <li>
+                <strong>自取預約禮物</strong>
+            </li>
+        </ol>
+    </div>
+</div>
+
+
+
+<div class="wrapper wrapper-content animated fadeInRight">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>自取預約禮物</h5>
+                </div>
+                <div class="ibox-content">
+                    <div class="hr-line-dashed"></div>
+                    <table class="table table-striped table-bordered table-hover dataTables-Exchange">
+                        <thead>
+                            <tr>
+                                <th><input type="checkbox" name="CheckAll" value="核取方塊" id="CheckAll" /></th>
+                                <th>兌獎編號</th>
+                                <th>會員帳號</th>
+                                <th>會員姓名</th>
+                                <th>獎項</th>
+                                <th>贈品名稱</th>
+                                <th>遊戲種類</th>
+                                <th>預約時間</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>@Html.CheckBox("Check", new { value = item.Guid })</td>
+                                    <td>@item.Id</td>
+                                    <td>@item.Account</td>
+                                    <td>@item.Name</td>
+                                    <td>@item.PrizeTitle</td>
+                                    <td>@item.PrizeName</td>
+                                    <td>@item.PrizeRule</td>
+                                    <td><a href="#modal-form-@item.Guid" data-toggle="modal" title="詳細時間">@item.ReservationTime</a></td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@*@foreach (var item in Model)
+    {
+        @MemberStatusDetail(item.GUID, item.MarkMemo)
+    }
+
+
+    @helper MemberStatusDetail(Guid guid, string Memo)
+    {
+        <div id="modal-form-@guid" class="modal fade" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-body">
+                        <div class="row">
+                            <div>
+                                <p>@Memo</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }*@
+@foreach (var item in Model)
+{
+    <div id="modal-form-@item.Guid" class="modal fade" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <div class="row">
+                        <div>
+                            <p>創建時間: @item.CreateDateTime</p>
+                            <p>更新時間: @item.UpdateDateTime</p>
+                            <p>截止時間: @item.DueDAteTime</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+@section Styles {
+    @Styles.Render("~/Content/plugins/dataTables/dataTablesStyles")
+}
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    @Scripts.Render("~/plugins/dataTables")
+
+    <script type="text/javascript">
+
+        $(document).ready(function () {
+
+            var table = $('.dataTables-Exchange').DataTable({
+                "pageLength": 50,
+                dom: '<"html5buttons"B>lTfgitp',
+                buttons: [
+                    {
+                        extend: 'excel',
+                        title: '兌獎名單_' + @DateTime.Now.ToString("yyyyMMdd"),
+                        exportOptions: {
+                            rows:
+                            function (idx, data, node) {
+                                return $(node).find(":checkbox").prop("checked");
+                            }
+                        }
+                    }
+                ],
+             });
+
+            $("#CheckAll").on('click',function () {
+                $('.dataTables-Exchange')
+                    .DataTable()
+                    .column(0)
+                    .nodes()
+                    .to$()
+                    .find('input[type=checkbox]')
+                    .prop('checked', this.checked);
+            })
+        });
+
+
+
+
+    </script>
+}
+
+

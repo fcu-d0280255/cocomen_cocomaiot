@@ -1,0 +1,253 @@
+﻿@using Binodata.ClawDevice.Management.Business.CoreBusiness.LocationBusiness.Models
+@model CreateViewModel
+
+@{
+    ViewBag.Title = "Add";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-10">
+        <h2>新增營業地點</h2>
+        <ol class="breadcrumb">
+            <li>
+                <a href="@Url.Action("Dashboard_1", "Dashboards")">首頁</a>
+            </li>
+            <li>
+                <a>營業地點</a>
+            </li>
+            <li class="active">
+                <strong>新增營業地點</strong>
+            </li>
+        </ol>
+    </div>
+    <div class="col-lg-2">
+
+    </div>
+</div>
+
+<div class="wrapper wrapper-content animated fadeInRight">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>新增營業地點</h5>
+                </div>
+                <div class="ibox-content">
+                    <form method="post" id="create_form" action="@Url.Action("Add")" class="form-horizontal">
+                        @Html.AntiForgeryToken()
+
+                        <div class="form-group">
+
+                            <label class="col-sm-2 control-label required">店名</label>
+                            <div class="col-sm-10">
+                                @Html.TextBoxFor(m => m.LocationCode, new { @class = "form-control", placeholder = "店名" })
+                                @Html.ValidationMessageFor(m => m.LocationCode, "", new { @class = "text-danger" })
+                            </div>
+
+                        </div>
+
+
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label required">地址</label>
+                            <div class="col-sm-2">
+                                <select class="form-control m-b" name="City" id="Citys"></select>
+                            </div>
+
+                            <div class="col-sm-2">
+                                <select class="form-control m-b" name="Town" id="Towns"></select>
+                            </div>
+
+                            <div class="col-sm-6">
+                                @Html.TextBoxFor(m => m.LocationAddress, new { @class = "form-control", placeholder = "地址" })
+                                @Html.ValidationMessageFor(m => m.LocationAddress, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+
+                            <label class="col-sm-2 control-label">經度</label>
+                            <div class="col-sm-10">
+                                @Html.TextBoxFor(m => m.Longitude, new { @class = "form-control", placeholder = "longitude", type = "number" })
+                                @Html.ValidationMessageFor(m => m.Longitude, "", new { @class = "text-danger" })
+                            </div>
+
+                        </div>
+
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+
+                            <label class="col-sm-2 control-label">緯度</label>
+                            <div class="col-sm-10">
+                                @Html.TextBoxFor(m => m.Latitude, new { @class = "form-control", placeholder = "latitude", type = "number" })
+                                @Html.ValidationMessageFor(m => m.Latitude, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+
+                            <label class="col-sm-2 control-label required">聯絡電話</label>
+                            <div class="col-sm-10">
+                                @Html.TextBoxFor(m => m.Telephone, new { @class = "form-control", placeholder = "聯絡電話" })
+                                @Html.ValidationMessageFor(m => m.Telephone, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+
+                            <label class="col-sm-2 control-label">店家介紹</label>
+                            <div class="col-sm-10">
+                                @Html.TextAreaFor(m => m.Memo, new { @class = "form-control", placeholder = "店家介紹" })
+                                @Html.ValidationMessageFor(m => m.Memo, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">營業時間</label>
+                            <div class="col-sm-10">
+                                @Html.TextAreaFor(m => m.BusinessHours, new { @class = "form-control", placeholder = "營業時間" })
+                                @Html.ValidationMessageFor(m => m.BusinessHours, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div class="hr-line-dashed"></div>
+                        <div id="photo_region"></div>
+
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label ">店家類型</label>
+                            <div class="col-sm-10">
+                                @Html.DropDownListFor(m => m.LocationTypeId, Model.LocationTypeList, new { @class = "form-control m-b" })
+                            </div>
+                        </div>
+
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label ">主機管理者</label>
+                            <div class="col-sm-10">
+                                <select class="form-control m-b" name="ManagerName">
+                                    @foreach (var name in Model.ManagerNames)
+                                    {
+                                        <option>@name</option>
+                                    }
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="hr-line-dashed"></div>
+
+
+                        <!--div class="form-group">
+        <label class="col-sm-2 control-label">空間配置圖</label>
+        <div class="col-sm-10"><input type="text" placeholder="備註" class="form-control"></div>
+    </div-->
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+                            <label class="col-sm-12 control-label required">必填欄位</label>
+                            <div class="col-sm-4 col-sm-offset-2">
+                                <button class="btn btn-primary" type="submit">確定</button>
+                            </div>
+                        </div>
+                    </form>
+
+
+                </div>
+                <div class="ibox-footer agile-detail">
+                    <a class="btn btn-warning" href="@Url.Action("LocationList", "Location", new { Area = "LocationManagement"})">
+                        <i class="fa fa-undo"></i>&nbsp;回列表頁
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@section Scripts {
+
+    @Scripts.Render("~/bundles/jqueryval")
+    @Scripts.Render("~/PrivateScripts")
+    @Scripts.Render("~/bundles/jqueryval")
+    @Scripts.Render("~/plugins/vue")
+    @Html.Partial("_PhotoRegionTemplate")
+
+    <script>
+
+        (function($){
+
+            //城鎮互動式選單,前兩個參數為select元件id,第三個為資料源(json格式),後面兩個為初始值(可為空)
+            $.cityPicker("#Citys", "#Towns", @ViewBag.Address, "@Model.Town", "@Model.City");
+
+            // 經度驗證
+            $.addValidator("longitude", function(value){
+                return value >= -180 && value <= 180;
+            });
+
+            // 緯度驗證
+            $.addValidator("latitude", function(value){
+                return value >= -90 && value <= 90;
+            });
+
+            $('form').submit(function () {
+
+                var isvalidate = $("#create_form").valid();
+
+                if (isvalidate) {
+                    $("#submitbtn").text('請稍候...');
+                    $("#submitbtn").prop('disabled', true);
+                }
+            });
+
+            // 地址自動轉換經緯度
+             $("#LocationAddress").change(function () {
+
+            var citys =$('#Citys').val();
+            var towns= $('#Towns').val();
+            var locationAddress=$('#LocationAddress').val();
+            var address = citys+towns+locationAddress;
+            var url='@Url.Action("GetLatLng", "Location", new { Area = "LocationManagement"})';
+            var totalurl = url+"?address="+address;
+
+            $.ajax({
+                method: "GET",
+                dataType: "json",
+                url: totalurl,
+                success: function (data) {
+                    $('#Latitude').val(data.Latitude);
+                    $('#Longitude').val(data.Longitude);
+                }
+            });
+        });
+
+            new $.PhotoRegion({
+
+                el: "#photo_region",
+
+                data: {
+
+                    images: [],
+
+                    title: "上傳圖片",
+                    photo_required: false,
+
+                    upload_action: "@Url.Action("Create", "Photo", new { Area = "" })",
+                upload_model_name: "file",
+
+                delete_action: "@Url.Action("Delete", "Photo", new { Area = "" })",
+                delete_model_name: "Id",
+
+            form_id: "#create_form",
+            submit_model_name: "ThumbList",
+            }
+          });
+
+        })(jQuery);
+
+
+    </script>
+}

@@ -1,0 +1,380 @@
+﻿@using Cocoma.ClawApp.Business.CoreBusiness.HomeBusiness.ViewModels
+@using Cocoma.ClawApp.Business.CoreBusiness.Constants;
+@model IndexViewModel
+@{
+    ViewBag.Title = "Home Page";
+}
+
+
+<div class="row wrapper border-bottom white-bg page-heading">
+    <h2>首頁</h2>
+</div>
+<div class="hr-line-dashed"></div>
+<div class="wrapper wrapper-content animated fadeInRight">
+    @if (!string.IsNullOrEmpty(Model.ValidateError))
+    {
+        <h3 class="text-danger">
+            移轉錯誤訊息：@Model.ValidateError
+        </h3>
+    }
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>現有次數組成</h5>
+                    <div class="ibox-tools">
+                        <a class="collapse-link">
+                            <i class="fa fa-chevron-up"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="ibox-content">
+                    <div class="row">
+                        <div class="col-sm-4 m-b-xs">
+                            @if (Model.AccountType == 1)
+                            {
+                                <a class="btn btn-warning" href="#modal-form-PockectPurchaseDialog" data-toggle="modal" title="購買次數" data-action="@Url.Action("PockectPurchase", "Home")"> <i class="fa fa-star"></i>&nbsp;購買次數</a>
+                            }
+                            @if (Model.AccountType == 1 || Model.AccountType == 2)
+                            {
+                                <a class="btn btn-success" href="#modal-form-PockectTransferDialog" data-toggle="modal" title="轉移次數" data-action="@Url.Action("PockectTransfer", "Home")"> <i class="fa fa-star"></i>&nbsp;轉移次數</a>
+                            }
+
+                            <a class="btn btn-primary" title="次數充值" onclick="location.href='@Url.Action("GenerateDepositQRCode", "Home")'"> <i class="fa fa-star"></i>&nbsp;次數充值</a>
+                            @if (Model.AccountType == 1)
+                            {
+                                <a class="btn btn-primary" title="晶幣充值" onclick="location.href='@Url.Action("GenerateCoinDepositQRCode", "Home")'"> <i class="fa fa-star"></i>&nbsp;晶幣充值</a>
+                            }
+                        </div>
+                        <div class="col-sm-4 m-b-xs" style="text-align:center">
+                            <h2>
+                                @string.Format("現有次數：{0} 次", Model.PocketAmountSum)
+                            </h2>
+
+                        </div>
+                        <div class="col-sm-4 m-b-xs" style="text-align:right">
+                            <h4>
+                                次數帳號：@Model.Account
+                            </h4>
+                        </div>
+                    </div>
+                    <div class="hr-line-dashed"></div>
+                    <div class="table-responsive">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>欄位名稱</th>
+                                    <th>內容</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model.ClientPoc)
+                                {
+                                    <tr>
+                                        <td>@item.Type</td>
+                                        <td>@item.Amount</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>次數使用記錄</h5>
+                    <div class="ibox-tools">
+                        <a class="collapse-link">
+                            <i class="fa fa-chevron-up"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="ibox-content">
+                    <table class="table table-striped table-bordered table-hover dataTables-ClientPoc">
+                        <thead>
+                            <tr>
+                                <th>日期</th>
+                                <th>存入</th>
+                                <th>提出</th>
+                                <th>類別</th>
+                                <th>對象</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model.ClientPocLog)
+                            {
+                                <tr>
+                                    <td>@item.CreateDateTime</td>
+                                    <td>@item.IncreaseAmount</td>
+                                    <td>@item.DecreaseAmount</td>
+                                    <td>@item.Type</td>
+                                    <td>@item.Memo</td>
+                                </tr>
+                            }
+                        </tbody>
+
+                    </table>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>充值條碼列表</h5>
+                    <div class="ibox-tools">
+                        <a class="collapse-link">
+                            <i class="fa fa-chevron-up"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="ibox-content">
+                    <table class="table table-striped table-bordered table-hover dataTables-ClientPoc">
+                        <thead>
+                            <tr>
+                                <th>有效日期</th>
+                                <th>次數</th>
+                                <th>總張數</th>
+                                <th>已兌換張數</th>
+                                <th>建立時間</th>
+                                <th></th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model.DepositQRCodeGroupViewModel)
+                            {
+                                <tr>
+                                    <td>@item.DueDateTime</td>
+                                    <td>@item.Deposit</td>
+                                    <td>@item.TotalBatch</td>
+                                    <td>@item.ChangedBatch</td>
+                                    <td>@item.CreateDateTime</td>
+                                    <td>
+                                        <a class="btn btn-warning btn-circle" href="@Url.Action("GetQRCodeGuid", "Home", new { guid = item.Guid} )"
+                                           data-toggle="tooltip" data-placement="bottom" title="取得批量QRCode">
+                                            <i class="fa fa-edit"></i>
+                                        </a>
+                                    </td>
+                                    <td>
+                                        <a class="btn btn-primary btn-circle" href="@Url.Action("DepsitDetail","Home", new { guid = item.Guid })"
+                                           data-toggle="tooltip" data-placement="bottom" title="詳細資料">
+                                            <i class="fa fa-list"></i>
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+                @*<div class="ibox-content">
+                        <table class="table table-striped table-bordered table-hover dataTables-ClientPoc">
+                            <thead>
+                                <tr>
+                                    <th>有效日期</th>
+                                    <th>狀態</th>
+                                    <th>次數</th>
+                                    <th>兌換人</th>
+                                    <th>建立時間</th>
+                                    <th>更新時間</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model.depositQRCodeListViewModel)
+                                {
+                                    <tr>
+                                        <td>@item.DueDateTime</td>
+                                        <td>@item.statusName</td>
+                                        <td>@item.Deposit</td>
+                                        <td>@item.MemberAccount</td>
+                                        <td>@item.CreateDateTime</td>
+                                        <td>@item.UpdateDateTime</td>
+                                        <td>
+                                            <a class="btn btn-primary btn-circle" href="#modal-form-qrcode"
+                                               data-toggle="modal" title="取得充值條碼"
+                                               data-guid="@item.TaskCode"
+                                               data-action="@Url.Action("GetQRCode", "Home", new { text = item.TaskCode })">
+                                                <i class="fa fa-qrcode"></i>
+                                            </a>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>*@
+            </div>
+        </div>
+    </div>
+
+    @if (Model.AccountType == 1)
+    {
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="ibox float-e-margins">
+                    <div class="ibox-title">
+                        <h5>晶幣條碼列表</h5>
+                        <div class="ibox-tools">
+                            <a class="collapse-link">
+                                <i class="fa fa-chevron-up"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="ibox-content">
+                        <table class="table table-striped table-bordered table-hover dataTables-ClientPoc">
+                            <thead>
+                                <tr>
+                                    <th>有效日期</th>
+                                    <th>晶幣</th>
+                                    <th>總張數</th>
+                                    <th>已兌換張數</th>
+                                    <th>建立時間</th>
+                                    <th></th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model.CoinQRCodeGroupViewModel)
+                                {
+                                    <tr>
+                                        <td>@item.DueDateTime</td>
+                                        <td>@item.Deposit</td>
+                                        <td>@item.TotalBatch</td>
+                                        <td>@item.ChangedBatch</td>
+                                        <td>@item.CreateDateTime</td>
+                                        <td>
+                                            <a class="btn btn-warning btn-circle" href="@Url.Action("GetQRCodeGuid", "Home", new { guid = item.Guid})"
+                                               data-toggle="tooltip" data-placement="bottom" title="取得批量QRCode">
+                                                <i class="fa fa-edit"></i>
+                                            </a>
+                                        </td>
+                                        <td>
+                                            <a class="btn btn-primary btn-circle" href="@Url.Action("DepsitDetail", "Home", new { guid = item.Guid })"
+                                               data-toggle="tooltip" data-placement="bottom" title="詳細資料">
+                                                <i class="fa fa-list"></i>
+                                            </a>
+                                        </td>
+                                    </tr>
+
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                    @*<div class="ibox-content">
+                            <table class="table table-striped table-bordered table-hover dataTables-ClientPoc">
+                                <thead>
+                                    <tr>
+                                        <th>有效日期</th>
+                                        <th>狀態</th>
+                                        <th>次數</th>
+                                        <th>兌換人</th>
+                                        <th>建立時間</th>
+                                        <th>更新時間</th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var item in Model.depositCoinQRCodeListViewModel)
+                                    {
+                                        <tr>
+                                            <td>@item.DueDateTime</td>
+                                            <td>@item.statusName</td>
+                                            <td>@item.Deposit</td>
+                                            <td>@item.MemberAccount</td>
+                                            <td>@item.CreateDateTime</td>
+                                            <td>@item.UpdateDateTime</td>
+                                            <td>
+                                                <a class="btn btn-primary btn-circle" href="#modal-form-qrcode"
+                                                   data-toggle="modal" title="取得晶幣條碼"
+                                                   data-guid="@item.TaskCode"
+                                                   data-action="@Url.Action("GetQRCode", "Home", new { text = item.TaskCode })">
+                                                    <i class="fa fa-qrcode"></i>
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>*@
+                </div>
+            </div>
+        </div>
+    }
+
+</div>
+
+
+<div id="modal-form-qrcode" class="modal fade" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-body">
+                <div class="row">
+                    <div>
+                        <div class="ibox-content">
+                            <form class="form-horizontal">
+                                <img id="qrImg" alt="image" class="img-responsive" src="" style="display:block; margin:auto;">
+                            </form>
+                        </div>
+                        <div class="text-center">
+                            <button class="btn btn-w-m btn-primary" type="submit" data-dismiss="modal"><strong>關閉</strong></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+@{Html.RenderPartial("_PockectPurchaseDialog", new PurchaseViewModel { }); }
+
+
+@{Html.RenderPartial("_PockectTransferDialog", new TransferViewModel { }); }
+
+
+
+@section Styles {
+    @Styles.Render("~/Content/plugins/dataTables/dataTablesStyles")
+}
+
+@section Scripts {
+    @Scripts.Render("~/plugins/jeditable")
+    @Scripts.Render("~/plugins/dataTables")
+
+    <script type="text/javascript">
+        function writeLog(t) { try { console.log(t); } catch (e) { } }
+
+        $(document).ready(function () {
+            $('.dataTables-ClientPoc').DataTable({
+                "order": [[4, "desc"]],
+            });
+
+
+            $('#modal-form-qrcode').on('show.bs.modal', function (e) {
+                var data = $(e.relatedTarget).data();
+                var url = data.action;
+                document.getElementById('qrImg').src = data.action;
+            })
+
+        });
+    </script>
+}
+
+
+
+
+
+
+
+
+
+
+

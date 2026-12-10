@@ -1,0 +1,248 @@
+﻿@using Cocoma.ClawApp.Business.CoreBusiness.BallBusiness.ViewModel
+@model IEnumerable<IndexViewModel>
+
+@{
+    ViewBag.Title = "Index";
+}
+
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-10">
+        <h2>彩球管理</h2>
+        <ol class="breadcrumb">
+            <li>
+                <a href="@Url.Action("Index", "Home")">首頁</a>
+            </li>
+            <li>
+                <a>彩球管理</a>
+            </li>
+        </ol>
+    </div>
+</div>
+
+<div class="wrapper wrapper-content animated fadeInRight">
+
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>彩球出獎型別-數量</h5>
+                    <div class="ibox-tools">
+                        <a class="collapse-link">
+                            <i class="fa fa-chevron-up"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="ibox-content">
+                    <button class="btn btn-primary" onclick="location.href='@Url.Action("CreateQuan")'"><i class="fa fa-plus"></i>&nbsp;新增</button>
+                    <div class="hr-line-dashed"></div>
+                    <div class="table-responsive">
+                        <table class="table table-striped table-bordered table-hover dataTables-ball">
+                            <thead>
+                                <tr>
+                                    <th>彩球編號</th>
+                                    <th>出獎型別</th>
+                                    <th>數量</th>
+                                    <th>數量歸零</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+
+                                @foreach (var item in Model)
+                                {
+                                    if (item.TypeName == "數量")
+                                    {
+                                        <tr>
+                                            <td>@item.BallNumber</td>
+                                            <td>@item.TypeName</td>
+                                            <td>@item.Value</td>
+
+                                            <td>
+                                                <a class="btn btn-danger btn-circle" href="#modal-form-delete-@item.GUID" data-toggle="modal">
+                                                    <i class="fa fa-undo"></i>
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    }
+                                }
+
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>彩球出獎型別-機率</h5>
+                    <div class="ibox-tools">
+                        <a class="collapse-link">
+                            <i class="fa fa-chevron-up"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="ibox-content">
+                    <button class="btn btn-primary" onclick="location.href='@Url.Action("CreateProb")'"><i class="fa fa-plus"></i>&nbsp;新增</button>
+                    <button class="btn btn-success" onclick=Refresh()><i class="fa fa-refresh"></i>&nbsp;刷新紀錄</button>
+
+                    <div class="hr-line-dashed"></div>
+                    <div class="table-responsive">
+                        <table class="table table-striped table-bordered table-hover dataTables-ball">
+                            <thead>
+                                <tr>
+                                    <th>彩球編號</th>
+                                    <th>出獎型別</th>
+                                    <th>權數</th>
+                                    <th>中獎機率</th>
+                                    <th>權數歸零</th>
+                                    <th>修改權數</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+
+                                @foreach (var item in Model)
+                                {
+                                    if (item.TypeName == "機率")
+                                    {
+                                        <tr>
+                                            <td>@item.BallNumber</td>
+                                            <td>@item.TypeName</td>
+                                            <td>@item.Value</td>
+                                            <td>@(item.Percentage)%</td>
+                                            <td>
+                                                <a class="btn btn-danger btn-circle" href="#modal-form-delete-@item.GUID" data-toggle="modal">
+                                                    <i class="fa fa-undo"></i>
+                                                </a>
+                                            </td>
+                                            <td>
+                                                <a class="btn btn-warning btn-circle" href="#modal-form-update-value"
+                                                   data-toggle="modal" title="修改權數"
+                                                   data-guid="@item.GUID"
+                                                   data-action="@Url.Action("UpdateProbValue", "Ball")" id="sendMessage">
+                                                    <i class="fa fa-edit"></i>
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    }
+                                }
+
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@foreach (var item in Model)
+{
+    <div id="modal-form-delete-@item.GUID" class="modal fade" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="text-center">
+                            <h3 class="m-t-none m-b">是否要將此資料數量或權數歸零?</h3>
+
+                            <form style="display:inline-block;" method="POST" action="@Url.Action("Delete", new { GUID = item.GUID })">
+                                @Html.AntiForgeryToken()
+                                <button class="btn btn-w-m btn-danger" type="submit"><strong>Yes</strong></button>
+                            </form>
+
+                            <button class="btn btn-w-m btn-primary" type="submit" data-dismiss="modal"><strong>No</strong></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+
+<div id="modal-form-update-value" class="modal fade" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-body">
+                <div class="row">
+                    <div>
+                        <h3 class="m-t-none m-b">修改權數</h3>
+                        <div class="ibox-content">
+                            <form class="form-horizontal" id="updateValueForm">
+                                <div class="form-group">
+                                    <label class="col-sm-2 control-label required">權數</label>
+                                    <div class="col-sm-10">
+                                        <input id="Editvalue" type="number" min="0" max="1000" placeholder="請輸入0~1000數字" class="form-control">
+                                    </div>
+                                </div>
+                                <div class="text-center">
+                                    <button class="btn btn-w-m btn-danger btn-ok" type="submit"><strong>確定</strong></button>
+                                    <button class="btn btn-w-m btn-primary" data-dismiss="modal"><strong>取消</strong></button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@using (Html.BeginForm(null, null, FormMethod.Post, new { id = "__AjaxAntiForgeryForm" }))
+{
+    @Html.AntiForgeryToken()
+}
+
+@section Styles {
+    @Styles.Render("~/Content/plugins/dataTables/dataTablesStyles")
+}
+
+
+@section Scripts{
+    @Scripts.Render("~/plugins/dataTables")
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $('.dataTables-ball').DataTable({
+                "ordering": false
+            });
+        });
+
+        $('#modal-form-update-value').on('click', '.btn-ok', function (e) {
+            var $modalPoint = $(e.delegateTarget);
+            var guid = $(this).data('guid');
+            var action = $(this).data('action');
+            var value = $('#Editvalue').val();
+            var form = $('#__AjaxAntiForgeryForm');
+            var token = $('input[name="__RequestVerificationToken"]', form).val();
+
+            if (value >= 0 && value <= 1000) {
+                var posting = $.post(action, { guid: guid, value: value, __RequestVerificationToken: token  });
+
+                posting.done(function (result) {
+                    if (result.ErrorCode == 0) {
+                        location.reload();
+                    } else {
+                        $modalPoint.modal('hide');
+                    }
+                });
+            }
+        })
+
+        $('#modal-form-update-value').on('show.bs.modal', function (e) {
+            var data = $(e.relatedTarget).data();
+            $('.btn-ok', this).data('guid', data.guid);
+            $('.btn-ok', this).data('action', data.action);
+        })
+
+        function Refresh() {
+
+            location.reload();
+
+        }
+    </script>
+
+}

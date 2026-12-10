@@ -1,0 +1,124 @@
+﻿@using Cocoma.ClawApp.Business.CoreBusiness.BallBusiness.ViewModel
+@model EditViewModel
+
+@{
+    ViewBag.Title = "Update";
+}
+
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-10">
+        <h2>更新贈品</h2>
+        <ol class="breadcrumb">
+            <li>
+                <a href="@Url.Action("Index", "Home")">首頁</a>
+            </li>
+            <li>
+                <a href="@Url.Action("Index", "PrizeSingleBall")">贈品管理</a>
+            </li>
+            <li class="active">
+                <strong>更新贈品</strong>
+            </li>
+        </ol>
+    </div>
+    <div class="col-lg-2">
+
+    </div>
+</div>
+
+<div class="wrapper wrapper-content animated fadeInRight">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>更新贈品</h5>
+                </div>
+                <div class="ibox-content">
+
+                    <form method="POST" action="@Url.Action("Update")" class="form-horizontal">
+                        @Html.AntiForgeryToken()
+                        @Html.HiddenFor( m => m.GUID )
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">獎項</label>
+                            <div class="col-sm-10">
+                                @Html.TextBoxFor(m => m.ShortDescription, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(m => m.ShortDescription, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">獎品圖片</label>
+                            <div class="col-sm-10">圖檔</div>
+                        </div>
+
+                        <div class="hr-line-dashed"></div>
+
+                        <div class="form-group">
+                            <label class="col-lg-2 control-label">獎品名稱</label>
+                            <div class="col-sm-10">
+                                @Html.TextBoxFor(m => m.Name, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(m => m.Name, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div class="hr-line-dashed"></div>
+
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">獎品說明</label>
+
+                            <div class="col-sm-10">
+                                @Html.TextAreaFor(m => m.LongDescription, new { @class = "form-control", placeholder = "例5.5吋 (64GB)智慧型手機 Iphone6;限150字以內" })
+                                @Html.ValidationMessageFor(m => m.LongDescription, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div class="hr-line-dashed"></div>
+
+
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">屬性</label>
+                            <div class="col-sm-10">
+                                @foreach (var item in Model.AttributeNames)
+                                {
+                                    <label class="checkbox-inline"><input type="radio" value="@item.Item1" name="Attribute" @item.Item3> @item.Item2</label>
+                                }
+                            </div>
+                        </div>
+
+                        <div class="hr-line-dashed"></div>
+
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">出獎型別</label>
+                            <div class="col-sm-10">
+                                @foreach (var item in Model.GameTypeNames)
+                                {
+                                    <label class="checkbox-inline"><input type="radio" value="@item.Item1" name="GameType" @item.Item3> @item.Item2</label>
+                                }
+                            </div>
+                        </div>
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+                            <div class="col-sm-4 col-sm-offset-2">
+                                <button class="btn btn-primary" type="submit">確定</button>
+                            </div>
+                        </div>
+                    </form>
+
+                </div>
+                <div class="ibox-footer agile-detail">
+                    <a class="btn btn-warning" href="@Url.Action("Index")">
+                        <i class="fa fa-undo"></i>&nbsp;回列表頁
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/jqueryval")
+}
+
+

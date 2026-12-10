@@ -1,0 +1,219 @@
+﻿@using Cocoma.ClawApp.Business.CoreBusiness.PrizeBusiness.ViewModel
+@model CreateViewModel
+
+@{
+    ViewBag.Title = "Create";
+}
+
+
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-10">
+        <h2>新增贈品</h2>
+        <ol class="breadcrumb">
+            <li>
+                <a href="@Url.Action("Index", "Home")">首頁</a>
+            </li>
+            <li>
+                <a>贈品管理</a>
+            </li>
+            <li>
+                <a href="@Url.Action("Index", "PrizeBingo")">賓果</a>
+            </li>
+            <li class="active">
+                <strong>新增賓果贈品</strong>
+            </li>
+        </ol>
+    </div>
+    <div class="col-lg-2">
+
+    </div>
+</div>
+
+<div class="wrapper wrapper-content animated fadeInRight">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>新增賓果贈品</h5>
+                </div>
+                <div class="ibox-content">
+
+                    <form method="post" id="create_form" action="@Url.Action("Create")" class="form-horizontal">
+                        @Html.AntiForgeryToken()
+
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label required">兌換類型(注意此欄!)</label>
+
+                            <div class="col-sm-10">
+                                <select name="PrizeRuleId" class="form-control">
+                                    @foreach (var num in Model.PrizeRuleList)
+                                    {
+                                        <option value="@num.RuleId">@num.ConditionValue</option>
+                                    }
+                                </select>
+                                @foreach (var num in Model.PrizeRuleList)
+                                {
+                                    <input type="hidden" name="RuleId" value="@num.RuleId">
+                                    <input type="hidden" name="ConditionValue" value="@num.ConditionValue">
+                                }
+                            </div>
+                        </div>
+
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label required">獎項</label>
+
+                            <div class="col-sm-10">
+                                @Html.TextBoxFor(m => m.Title, new { @class = "form-control", placeholder = "例頭獎;限10字以內" })
+                                @Html.ValidationMessageFor(m => m.Title, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label required">獎品名稱</label>
+
+                            <div class="col-sm-10">
+                                @Html.TextBoxFor(m => m.Name, new { @class = "form-control", placeholder = "例 APPLE iPhone 6S Plus;限10字以內" })
+                                @Html.ValidationMessageFor(m => m.Name, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div class="hr-line-dashed"></div>
+
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">獎品說明</label>
+
+                            <div class="col-sm-10">
+                                @Html.TextAreaFor(m => m.Description, new { @class = "form-control", placeholder = "例5.5吋 (64GB)智慧型手機 Iphone6;限150字以內" })
+                                @Html.ValidationMessageFor(m => m.Description, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                        @*<div class="hr-line-dashed"></div>
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label required">屬性</label>
+                                <div class="col-sm-10">
+                                    @foreach (var item in CreateViewModel.AttributeNames)
+                                    {
+                                        <label class="checkbox-inline"><input type="radio" value="@item.Item1" name="Attribute" @item.Item3> @item.Item2</label>
+                                    }
+                                </div>
+                            </div>*@
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">庫存數量</label>
+                            <div class="col-sm-10">
+                                @Html.TextBoxFor(m => m.Inventory, new { @class = "form-control", placeholder = "數量", id = "prize_stock" })
+                                @Html.ValidationMessageFor(m => m.Inventory, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div class="hr-line-dashed"></div>
+
+                        <div class="hr-line-dashed"></div>
+
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">取得方式</label>
+                            <div class="col-sm-10">
+                                @Html.RadioButtonFor(m => m.ShippingType, 1) 自取
+                                @Html.RadioButtonFor(m => m.ShippingType, 0) 宅配
+                                @Html.RadioButtonFor(m => m.ShippingType, 4) 都可
+                                @Html.RadioButtonFor(m => m.ShippingType, 5) 序號
+                            </div>
+                        </div>
+
+                        <div class="hr-line-dashed"></div>
+
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label required">保留天數</label>
+                            <div class="col-sm-10">
+                                @Html.TextBoxFor(m => m.KeepDays, new { @class = "form-control", placeholder = "天數", @Value = 30 })
+                                @Html.ValidationMessageFor(m => m.KeepDays, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div class="hr-line-dashed"></div>
+
+                        <div id="photo_region"></div>
+
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+                            <label class="col-sm-12 control-label required">必填欄位</label>
+                            <div class="col-sm-4 col-sm-offset-2">
+                                <button class="btn btn-primary" type="submit">確定</button>
+                            </div>
+                        </div>
+                    </form>
+
+
+                </div>
+                <div class="ibox-footer agile-detail">
+                    <a class="btn btn-warning" href="@Url.Action("Index")">
+                        <i class="fa fa-undo"></i>&nbsp;回列表頁
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/jqueryval")
+    <script>
+
+        (function () {
+
+            var restore = 0;
+            $("input[name='Attribute']").click(function (e) {
+
+                if ($(this).val() == 1) {
+                    $("#prize_stock").prop("readonly", false);
+                    $("#prize_stock").val(restore);
+                }
+                else {
+                    $("#prize_stock").prop("readonly", true);
+                    restore = $("#prize_stock").val();
+                    $("#prize_stock").val(9999);
+                }
+            });
+
+        })(jQuery);
+
+    </script>
+
+    @Scripts.Render("~/plugins/vue")
+    @Html.Partial("_PhotoRegionTemplate")
+    <script>
+
+        (function ($) {
+
+            new $.PhotoRegion({
+
+                el: "#photo_region",
+
+                data: {
+
+                        images: [],
+
+                        title: "獎品圖片",
+                        photo_required: true,
+
+                        upload_action: "@Url.Action("Create", "Photo", new { folder = "Prize" })",
+                        upload_model_name: "file",
+
+                        delete_action: "@Url.Action("Delete", "Photo", new { folder = "Prize" })",
+                        delete_model_name: "Id",
+
+                        form_id: "#create_form",
+                        submit_model_name: "ThumbList",
+                    }
+            });
+
+        })(jQuery);
+
+    </script>
+}
+
+

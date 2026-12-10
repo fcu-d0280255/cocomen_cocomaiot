@@ -1,0 +1,165 @@
+﻿@using Cocoma.ClawApp.Business.CoreBusiness.MemberMessageBusiness.ViewModels
+@model MemberMessageCreateViewModel
+
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-10">
+        <h2>新增站內信</h2>
+        <ol class="breadcrumb">
+            <li>
+                <a href="@Url.Action("Index", "Home")">首頁</a>
+            </li>
+            <li>
+                <a href="@Url.Action("Index", "MemberMessage")">會員站內信紀錄</a>
+            </li>
+            <li class="active">
+                <strong>新增站內信</strong>
+            </li>
+        </ol>
+    </div>
+    <div class="col-lg-2">
+
+    </div>
+</div>
+
+<div class="wrapper wrapper-content animated fadeInRight">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>新增站內信</h5>
+                </div>
+                <div class="ibox-content">
+
+                    <form method="POST" role="form" id="create_form" action="@Url.Action("Create")" class="form-horizontal">
+                        @Html.AntiForgeryToken()
+
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">會員帳號</label>
+                            <div class="col-sm-10">
+                                @Html.TextBoxFor(m => m.Account, new { @class = "form-control", placeholder = "此欄位輸入八個0即可發送給全體會員" })
+                                @Html.ValidationMessageFor(m => m.Account, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label required">標題</label>
+                            <div class="col-sm-10">
+                                @Html.TextBoxFor(m => m.Title, new { @class = "form-control", placeholder = "" })
+                                @Html.ValidationMessageFor(m => m.Title, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label required">內文</label>
+                            <div class="col-sm-10">
+                                @Html.TextAreaFor(m => m.Content, new { @class = "form-control", placeholder = "" })
+                                @Html.ValidationMessageFor(m => m.Content, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">網址連結</label>
+                            <div class="col-sm-10">
+                                @Html.TextBoxFor(m => m.Url, new { @class = "form-control", placeholder = "" })
+                                @Html.ValidationMessageFor(m => m.Url, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">獎品活動名稱</label>
+                            <div class="col-sm-10">
+                                @Html.DropDownListFor(m => m.ActivityPrizeGUID, Model.ActivityPrizeList, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(m => m.ActivityPrizeGUID, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div class="hr-line-dashed"></div>
+                        <div id="photo_region"></div>
+
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group" style="padding-left:180px;">
+                            <p><b>【參考回覆】</b></p>
+                            <p>主旨：故障申告</p>
+                            <p>內文：</p>
+                            <p>您好，感謝您的回報，我們會盡快派員前往查看修復，謝謝</p>
+                            <p>您好，請提供店名或地址，我們會盡快派員前往查看，謝謝</p>
+                        </div>
+
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+                            <label class="col-sm-12 control-label required">必填欄位</label>
+                            <div class="col-sm-4 col-sm-offset-2">
+                                <button class="btn btn-primary" type="submit" id="submitbtn">確定</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="ibox-footer agile-detail">
+                    <a class="btn btn-warning" href="@Url.Action("Index")">
+                        <i class="fa fa-undo"></i>&nbsp;回列表頁
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/jqueryval")
+    @Scripts.Render("~/plugins/vue")
+    @Html.Partial("_PhotoRegionTemplate")
+    <script>
+
+        (function ($) {
+
+            $('form').submit(function () {
+
+                var isvalidate = $("#create_form").valid();
+
+                if (isvalidate) {
+                    $("#submitbtn").text('請稍候...');
+                    $("#submitbtn").prop('disabled', true);
+                }
+            });
+
+
+        })(jQuery);
+
+    </script>
+
+    <script>
+
+        (function ($) {
+
+            new $.PhotoRegion({
+
+                el: "#photo_region",
+
+                data: {
+
+                        images: [],
+
+                        title: "站內信圖片",
+                        photo_required: false,
+
+                        upload_action: "@Url.Action("Create", "Photo", new { folder = "Message" })",
+                        upload_model_name: "file",
+
+                        delete_action: "@Url.Action("Delete", "Photo", new { folder = "Message" })",
+                        delete_model_name: "Id",
+
+                        form_id: "#create_form",
+                        submit_model_name: "ThumbList",
+                    }
+            });
+
+        })(jQuery);
+
+    </script>
+}

@@ -1,0 +1,204 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="14.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{4FCA1A45-ACF3-4F41-8A0E-351E8F932750}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Binodata.IoT.Cocoma.Entities</RootNamespace>
+    <AssemblyName>Binodata.IoT.Cocoma.Entities</AssemblyName>
+    <TargetFrameworkVersion>v4.5.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <SolutionDir Condition="$(SolutionDir) == '' Or $(SolutionDir) == '*Undefined*'">..\</SolutionDir>
+    <RestorePackages>true</RestorePackages>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'DeviceManagement|AnyCPU'">
+    <OutputPath>bin\DeviceManagement\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'MemberRelease|AnyCPU'">
+    <OutputPath>bin\MemberRelease\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'ReleaseAlphaTest|AnyCPU'">
+    <OutputPath>bin\ReleaseAlphaTest\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'DebugAlphaTest|AnyCPU'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\DebugAlphaTest\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.1.3\lib\net45\EntityFramework.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.1.3\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="EF\AccountStatus.cs">
+      <DependentUpon>BINODATA_IOT_COCOMAEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="EF\AccountType.cs">
+      <DependentUpon>BINODATA_IOT_COCOMAEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="EF\AreaCode.cs">
+      <DependentUpon>BINODATA_IOT_COCOMAEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="EF\BINODATA_IOT_COCOMAEntities.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>BINODATA_IOT_COCOMAEntities.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="EF\BINODATA_IOT_COCOMAEntities.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>BINODATA_IOT_COCOMAEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="EF\BINODATA_IOT_COCOMAEntities.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>BINODATA_IOT_COCOMAEntities.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="EF\CityCode.cs">
+      <DependentUpon>BINODATA_IOT_COCOMAEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="EF\ClientRentSetting.cs">
+      <DependentUpon>BINODATA_IOT_COCOMAEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="EF\ClientRentTransactionRecord.cs">
+      <DependentUpon>BINODATA_IOT_COCOMAEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="EF\Clients.cs">
+      <DependentUpon>BINODATA_IOT_COCOMAEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="EF\C__RefactorLog.cs">
+      <DependentUpon>BINODATA_IOT_COCOMAEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="EF\Devices.cs">
+      <DependentUpon>BINODATA_IOT_COCOMAEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="EF\DeviceTransaction.cs">
+      <DependentUpon>BINODATA_IOT_COCOMAEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="EF\DeviceType.cs">
+      <DependentUpon>BINODATA_IOT_COCOMAEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="EF\ManagementStatus.cs">
+      <DependentUpon>BINODATA_IOT_COCOMAEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="EF\Managers.cs">
+      <DependentUpon>BINODATA_IOT_COCOMAEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="EF\Picture.cs">
+      <DependentUpon>BINODATA_IOT_COCOMAEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="EF\StoreLocations.cs">
+      <DependentUpon>BINODATA_IOT_COCOMAEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="EF\StoreLocationType.cs">
+      <DependentUpon>BINODATA_IOT_COCOMAEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="EF\TaskLogs.cs">
+      <DependentUpon>BINODATA_IOT_COCOMAEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="EF\UseStatusType.cs">
+      <DependentUpon>BINODATA_IOT_COCOMAEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.Config" />
+    <EntityDeploy Include="EF\BINODATA_IOT_COCOMAEntities.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>BINODATA_IOT_COCOMAEntities.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <None Include="EF\BINODATA_IOT_COCOMAEntities.edmx.diagram">
+      <DependentUpon>BINODATA_IOT_COCOMAEntities.edmx</DependentUpon>
+    </None>
+    <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="EF\BINODATA_IOT_COCOMAEntities.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>BINODATA_IOT_COCOMAEntities.edmx</DependentUpon>
+      <LastGenOutput>BINODATA_IOT_COCOMAEntities.Context.cs</LastGenOutput>
+    </Content>
+    <Content Include="EF\BINODATA_IOT_COCOMAEntities.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>BINODATA_IOT_COCOMAEntities.edmx</DependentUpon>
+      <LastGenOutput>BINODATA_IOT_COCOMAEntities.cs</LastGenOutput>
+    </Content>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(SolutionDir)\.nuget\NuGet.targets" Condition="Exists('$(SolutionDir)\.nuget\NuGet.targets')" />
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>此專案參考這部電腦上所缺少的 NuGet 封裝。請啟用 NuGet 封裝還原，以下載該封裝。如需詳細資訊，請參閱 http://go.microsoft.com/fwlink/?LinkID=322105。缺少的檔案是 {0}。</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('$(SolutionDir)\.nuget\NuGet.targets')" Text="$([System.String]::Format('$(ErrorText)', '$(SolutionDir)\.nuget\NuGet.targets'))" />
+  </Target>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

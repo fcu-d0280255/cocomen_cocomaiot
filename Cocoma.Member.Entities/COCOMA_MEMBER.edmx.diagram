@@ -1,0 +1,233 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="56a827957fcd496ba98a784a8a922e76" Name="Diagram1" ZoomLevel="78">
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.ActivityPrize" Width="1.5" PointX="20" PointY="3.125" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.ActivityPrizeAttribute" Width="1.5" PointX="20.75" PointY="10.875" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.ActivityPrizeLog" Width="1.5" PointX="12.75" PointY="6.375" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.ActivityPrizeRule" Width="1.5" PointX="25.25" PointY="3.5" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.ActivityPrizeTitle" Width="1.5" PointX="23" PointY="10.375" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.ActivityPrizeType" Width="1.5" PointX="17.75" PointY="3.875" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.ActSequences" Width="1.5" PointX="13.75" PointY="1.375" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.ApiTable" Width="1.5" PointX="14.75" PointY="5.375" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.APPStatus" Width="1.5" PointX="6" PointY="50" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.APPVersion" Width="1.5" PointX="10.75" PointY="19.375" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.Ball" Width="1.5" PointX="12.75" PointY="15.625" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.BallPocket" Width="1.5" PointX="15" PointY="10.875" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.BallPocketLog" Width="1.5" PointX="15" PointY="22.625" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.BallPrizeType" Width="1.5" PointX="10.5" PointY="16.375" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.Beacon" Width="1.5" PointX="10.75" PointY="22.375" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.BingoSubject" Width="1.5" PointX="0.75" PointY="24.375" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.Client" Width="1.5" PointX="3" PointY="8.25" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.ClientCategory" Width="1.5" PointX="0.75" PointY="8.75" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.ClientPocket" Width="1.5" PointX="8.25" PointY="11.375" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.ClientPocketLog" Width="1.5" PointX="5.25" PointY="11.125" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.ClientStatus" Width="1.5" PointX="0.75" PointY="11.75" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.ClientType" Width="1.5" PointX="15.75" PointY="1.375" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.CoinWeightValue" Width="1.5" PointX="2.75" PointY="24.375" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.CommandDefine" Width="1.5" PointX="7.75" PointY="17.375" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.CommTask" Width="1.5" PointX="22.75" PointY="26.625" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.CooperationVendors" Width="1.5" PointX="10.75" PointY="26.375" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.Currency" Width="1.5" PointX="6" PointY="33.5" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.DepositTask" Width="1.5" PointX="8.25" PointY="33.5" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.DepositTaskLog" Width="1.5" PointX="10.5" PointY="34.625" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.DepositType" Width="1.5" PointX="6" PointY="47.625" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.ExchangeStatus" Width="1.5" PointX="6" PointY="42.625" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.FourStarSubject" Width="1.5" PointX="0.75" PointY="27.375" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.GameStatus" Width="1.5" PointX="19.75" PointY="14.375" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.IniTable" Width="1.5" PointX="21.75" PointY="14.375" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.InteractGift" Width="1.5" PointX="24.75" PointY="22.75" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.InteractItem" Width="1.5" PointX="24.75" PointY="14.875" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.IssueCategory" Width="1.5" PointX="8.75" PointY="2.5" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.IssueStatus" Width="1.5" PointX="8.75" PointY="19.5" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.IssueTicket" Width="1.5" PointX="11" PointY="1.625" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.Leaderboard" Width="1.5" PointX="28" PointY="10.625" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.LeaderboardType" Width="1.5" PointX="25.75" PointY="11.125" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.LotteryManagement" Width="1.5" PointX="26.75" PointY="7.375" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.LotteryPocket" Width="1.5" PointX="18" PointY="10.75" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.LotteryStatus" Width="1.5" PointX="15.75" PointY="8.375" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.LvlMap" Width="1.5" PointX="26.75" PointY="18.375" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.Manager" Width="1.5" PointX="5.25" PointY="17.625" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.Mascot" Width="1.5" PointX="20" PointY="18.875" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.MascotGiftPrize" Width="1.5" PointX="20" PointY="28.625" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.MascotGrade" Width="1.5" PointX="17.75" PointY="16.375" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.MascotGradeArea" Width="1.5" PointX="22.25" PointY="17" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.MascotInteractLog" Width="1.5" PointX="22.25" PointY="19.875" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.MascotPhoto" Width="1.5" PointX="17.75" PointY="19.125" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.Member" Width="1.5" PointX="12.75" PointY="9.875" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.MemberAddress" Width="1.5" PointX="15" PointY="25.875" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.MemberMessage" Width="1.5" PointX="26.75" PointY="21.375" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.MemberPocket" Width="1.5" PointX="15" PointY="18.5" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.MemberPocketLog" Width="1.5" PointX="15" PointY="14.25" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.News" Width="1.5" PointX="6" PointY="0.75" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.NewsTicker" Width="1.5" PointX="27.75" PointY="1.375" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.Order" Width="1.5" PointX="5.25" PointY="5" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.OrderStatusType" Width="1.5" PointX="3" PointY="4.25" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.PaymentType" Width="1.5" PointX="3" PointY="18.125" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.Picture" Width="1.5" PointX="8.25" PointY="7" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.PrizeAttribute" Width="1.5" PointX="3.75" PointY="27.375" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.PrizeRule" Width="1.5" PointX="3.75" PointY="29.875" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.PrizeRuleType" Width="1.5" PointX="1.5" PointY="30.375" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.Product" Width="1.5" PointX="27.75" PointY="26.375" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.ProductType" Width="1.5" PointX="24.75" PointY="1.375" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.RelMascotGradeAreaPhoto" Width="1.5" PointX="24.5" PointY="19.25" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.RoleType" Width="1.5" PointX="19.75" PointY="26.375" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.SecureConfigSetting" Width="1.5" PointX="27.75" PointY="4.375" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.SharedReward" Width="1.5" PointX="28.75" PointY="7.375" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.SharedRewardCommonInfo" Width="1.5" PointX="12.75" PointY="29.375" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.SharedRewardFileLog" Width="1.5" PointX="14.75" PointY="29.375" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.SharedRewardRecord" Width="1.5" PointX="10.5" PointY="9" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.SharedRewardStatus" Width="1.5" PointX="3" PointY="1.625" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.Shipping" Width="1.5" PointX="6" PointY="39.375" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.SourceTypeDefine" Width="1.5" PointX="16.75" PointY="29.375" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.SpGatewayCommonInfo" Width="1.5" PointX="28.75" PointY="18.375" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.StatusCodeDefine" Width="1.5" PointX="28.75" PointY="21.375" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.Storage" Width="1.5" PointX="29.75" PointY="1.375" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.TaskList" Width="1.5" PointX="22.25" PointY="3.125" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.TaskLog" Width="1.5" PointX="24.5" PointY="6.5" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.TaskType" Width="1.5" PointX="20" PointY="7.875" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.Transaction" Width="1.5" PointX="3" PointY="21.5" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.VirtualExchangeStatus" Width="1.5" PointX="6" PointY="14.75" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.VirtualExchangeType" Width="1.5" PointX="6" PointY="36.5" />
+        <AssociationConnector Association="COCOMA_MEMBER_DBModel.FK_ActivityPrize_Type" />
+        <AssociationConnector Association="COCOMA_MEMBER_DBModel.FK_ActivityPrizeRule_ActivityPrizeId" />
+        <AssociationConnector Association="COCOMA_MEMBER_DBModel.FK_TaskList_ActivityPrizeId" />
+        <AssociationConnector Association="COCOMA_MEMBER_DBModel.FK_ActivityPrizeTitle_Attribute" />
+        <AssociationConnector Association="COCOMA_MEMBER_DBModel.FK_ActivityPrizeRule_TitleId" />
+        <AssociationConnector Association="COCOMA_MEMBER_DBModel.FK_DepositTask_StatusId" />
+        <AssociationConnector Association="COCOMA_MEMBER_DBModel.FK_Ball_TypeId" />
+        <AssociationConnector Association="COCOMA_MEMBER_DBModel.FK_BallPocket_Ball_Id" />
+        <AssociationConnector Association="COCOMA_MEMBER_DBModel.FK_BallPocket_MemberId" />
+        <AssociationConnector Association="COCOMA_MEMBER_DBModel.FK_BallPocketLog_MemberId" />
+        <AssociationConnector Association="COCOMA_MEMBER_DBModel.FK_Client_ClientId" />
+        <AssociationConnector Association="COCOMA_MEMBER_DBModel.FK_Client_ClientStatusId" />
+        <AssociationConnector Association="COCOMA_MEMBER_DBModel.FK_Client_ParentClient" />
+        <AssociationConnector Association="COCOMA_MEMBER_DBModel.FK_ClientPocket_ClientId" />
+        <AssociationConnector Association="COCOMA_MEMBER_DBModel.FK_ClientPocketLog_ClientId" />
+        <AssociationConnector Association="COCOMA_MEMBER_DBModel.FK_Managers_ClientId" />
+        <AssociationConnector Association="COCOMA_MEMBER_DBModel.FK_Order_AppointedClientId" />
+        <AssociationConnector Association="COCOMA_MEMBER_DBModel.FK_Order_DealerClientId" />
+        <AssociationConnector Association="COCOMA_MEMBER_DBModel.FK_SharedRewardRecord_Client" />
+        <AssociationConnector Association="COCOMA_MEMBER_DBModel.FK_SharedRewardRecord_DealerClient" />
+        <AssociationConnector Association="COCOMA_MEMBER_DBModel.FK_ClientPocket_CurrencyId" />
+        <AssociationConnector Association="COCOMA_MEMBER_DBModel.FK_ClientPocketLog_TransactionId" />
+        <AssociationConnector Association="COCOMA_MEMBER_DBModel.FK_DepositTask_Currency" />
+        <AssociationConnector Association="COCOMA_MEMBER_DBModel.FK_MemberPocket_CurrencyId" />
+        <AssociationConnector Association="COCOMA_MEMBER_DBModel.FK_Transaction_CurrencyId" />
+        <AssociationConnector Association="COCOMA_MEMBER_DBModel.FK_DepositTask_DepositTypeId" />
+        <AssociationConnector Association="COCOMA_MEMBER_DBModel.FK_DepositTaskLog" />
+        <AssociationConnector Association="COCOMA_MEMBER_DBModel.FK_IssueTicket_IssueCategoryId" />
+        <AssociationConnector Association="COCOMA_MEMBER_DBModel.FK_IssueTicket_IssueStatusId" />
+        <AssociationConnector Association="COCOMA_MEMBER_DBModel.FK_Leaderboard_Type" />
+        <AssociationConnector Association="COCOMA_MEMBER_DBModel.FK_LotteryPocket_MemberId" />
+        <AssociationConnector Association="COCOMA_MEMBER_DBModel.FK_LotteryPocket_StatusId" />
+        <AssociationConnector Association="COCOMA_MEMBER_DBModel.FK_Mascot_MascotGrade" />
+        <AssociationConnector Association="COCOMA_MEMBER_DBModel.FK_Mascot_Photo" />
+        <AssociationConnector Association="COCOMA_MEMBER_DBModel.FK_MascotGradeArea_Mascot" />
+        <AssociationConnector Association="COCOMA_MEMBER_DBModel.FK_MascotUserContributeTake_Mascot" />
+        <AssociationConnector Association="COCOMA_MEMBER_DBModel.FK_MascotGiftPrize_MascotPhoto" />
+        <AssociationConnector Association="COCOMA_MEMBER_DBModel.FK_RelMascotGradeAreaPhoto_MascotGradeArea" />
+        <AssociationConnector Association="COCOMA_MEMBER_DBModel.FK_RelMascotGradeAreaPhoto_Photo" />
+        <AssociationConnector Association="COCOMA_MEMBER_DBModel.FK_MemberAdress_MemberId" />
+        <AssociationConnector Association="COCOMA_MEMBER_DBModel.FK_MemberPocket_MemberId" />
+        <AssociationConnector Association="COCOMA_MEMBER_DBModel.FK_MemberPocketLog_MemberId" />
+        <AssociationConnector Association="COCOMA_MEMBER_DBModel.FK_MemberPocketLog_TransactionId" />
+        <AssociationConnector Association="COCOMA_MEMBER_DBModel.FK_News_NewsId" />
+        <AssociationConnector Association="COCOMA_MEMBER_DBModel.FK_Order_OrderStatusTypeId" />
+        <AssociationConnector Association="COCOMA_MEMBER_DBModel.FK_Order_PaymentTypeId" />
+        <AssociationConnector Association="COCOMA_MEMBER_DBModel.FK_Order_SharedRewardStatusId" />
+        <AssociationConnector Association="COCOMA_MEMBER_DBModel.FK_SharedRewardRecord_Order" />
+        <AssociationConnector Association="COCOMA_MEMBER_DBModel.FK_PrizeRule_RuleTypeId" />
+        <AssociationConnector Association="COCOMA_MEMBER_DBModel.FK_SharedRewardRecord_SharedRewardStatus" />
+        <AssociationConnector Association="COCOMA_MEMBER_DBModel.FK_TaskList_Type" />
+        <AssociationConnector Association="COCOMA_MEMBER_DBModel.FK_TaskLog_TaskId" />
+        <AssociationConnector Association="COCOMA_MEMBER_DBModel.ClientCategoryMeta" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.MascotDay" Width="1.5" PointX="25.375" PointY="30" />
+        <AssociationConnector Association="COCOMA_MEMBER_DBModel.FK_Mascot_MascotDay" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.MemberAccountType" Width="1.5" PointX="18.375" PointY="0.75" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.MascotProduct" Width="1.5" PointX="27.375" PointY="29.75" />
+        <AssociationConnector Association="COCOMA_MEMBER_DBModel.FK_Picture_MemberMessage" />
+        <AssociationConnector Association="COCOMA_MEMBER_DBModel.FK_MascotProduct_MascotPhoto" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.TestLog" Width="1.5" PointX="29.375" PointY="14.75" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.Interact" Width="1.5" PointX="30.375" PointY="11" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.InteractReward" Width="1.5" PointX="32.625" PointY="16.625" />
+        <AssociationConnector Association="COCOMA_MEMBER_DBModel.FK_InteractReward_InteractGift" />
+        <AssociationConnector Association="COCOMA_MEMBER_DBModel.FK_InteractReward_InteractItem" />
+        <AssociationConnector Association="COCOMA_MEMBER_DBModel.RelInteractReward" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.PropStore" Width="1.5" PointX="20" PointY="33.5" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.PropStoreLog" Width="1.5" PointX="22.375" PointY="30.75" />
+        <AssociationConnector Association="COCOMA_MEMBER_DBModel.FK_PropStore_MascotPhoto" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.MemberPropStore" Width="1.5" PointX="22.25" PointY="36" />
+        <AssociationConnector Association="COCOMA_MEMBER_DBModel.FK_MemberPropStore_PropStore" />
+        <AssociationConnector Association="COCOMA_MEMBER_DBModel.FK_Mascot_Interact" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.Log" Width="1.5" PointX="30.375" PointY="23.75" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.VirtualExchangeRecord" Width="1.5" PointX="8.25" PointY="22.75" />
+        <AssociationConnector Association="COCOMA_MEMBER_DBModel.FK_VirtualExchangeRecord_VirtualExchangeStatusId" />
+        <AssociationConnector Association="COCOMA_MEMBER_DBModel.FK_VirtualExchangeRecord_VirtualExchangeTypeId" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.VirtualExchangeRecordDetail" Width="1.5" PointX="13.5" PointY="35.875" />
+        <AssociationConnector Association="COCOMA_MEMBER_DBModel.FK_VirtualExchangeRecordDetail_ExchangeStatus" />
+        <AssociationConnector Association="COCOMA_MEMBER_DBModel.FK_VirtualExchangeRecordDetail_Shipping" />
+        <AssociationConnector Association="COCOMA_MEMBER_DBModel.FK_VirtualExchangeRecordDetail_VirtualExchangeRecord" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.View_VirtualExchangeRecord" Width="1.5" PointX="31.375" PointY="27.75" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.ExchangeRecord" Width="1.5" PointX="8.25" PointY="40.625" />
+        <AssociationConnector Association="COCOMA_MEMBER_DBModel.FK_ExchangeRecord_ExchangeStatusId" />
+        <AssociationConnector Association="COCOMA_MEMBER_DBModel.FK_ExchangeRecord_ShippingId" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.MascotProductLog" Width="1.5" PointX="6.375" PointY="27.75" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.ExchangeType" Width="1.5" PointX="3" PointY="39.75" />
+        <AssociationConnector Association="COCOMA_MEMBER_DBModel.FK_ExchangeRecord_ExchangeTypeId" />
+        <AssociationConnector Association="COCOMA_MEMBER_DBModel.FK_VirtualExchangeRecordDetail_ExchangeType" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.MemberMarkStatus" Width="1.5" PointX="24.75" PointY="34.5" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.CoinGameLog" Width="1.5" PointX="5.375" PointY="22.75" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.MallCatalog" Width="1.5" PointX="0.75" PointY="32.75" />
+        <AssociationConnector Association="COCOMA_MEMBER_DBModel.FK_MallCatalog_MallCatalog" />
+        <AssociationConnector Association="COCOMA_MEMBER_DBModel.MallPrizeCatalogRelationship" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.MallPrizeExtension" Width="1.5" PointX="16.25" PointY="38.25" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.ReceiptVerifierLog" Width="1.5" PointX="31.375" PointY="7.75" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.ScanQRCodeErrorLog" Width="1.5" PointX="8.375" PointY="30.75" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.VIPDepositTask" Width="1.5" PointX="32.375" PointY="10.75" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.VIPPackInfo" Width="1.5" PointX="13.375" PointY="32.75" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.Prize" Width="1.5" PointX="14" PointY="40.75" />
+        <AssociationConnector Association="COCOMA_MEMBER_DBModel.FK_ExchangeRecord_PrizeId" />
+        <AssociationConnector Association="COCOMA_MEMBER_DBModel.FK_Prize_ExchangeType" />
+        <AssociationConnector Association="COCOMA_MEMBER_DBModel.FK_MallPrizeExtension_Prize" />
+        <AssociationConnector Association="COCOMA_MEMBER_DBModel.FK_Prize_PrizeId" />
+        <AssociationConnector Association="COCOMA_MEMBER_DBModel.FK_Prize_Attribute" />
+        <AssociationConnector Association="COCOMA_MEMBER_DBModel.FK_Prize_PrizeRuleId" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.RecycleRecordLog" Width="1.5" PointX="15.375" PointY="32.75" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.View_PrizeRecord" Width="1.5" PointX="32.375" PointY="0.75" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.ReservationPlace" Width="1.5" PointX="32.375" PointY="23.875" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.ReservationSettingDateTime" Width="1.5" PointX="34.625" PointY="24.125" />
+        <AssociationConnector Association="COCOMA_MEMBER_DBModel.FK_ReservationSettingDateTime_ReservationPlace" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.CommTaskLog" Width="1.5" PointX="25" PointY="27" />
+        <AssociationConnector Association="COCOMA_MEMBER_DBModel.FK_CommTask_TaskId" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.PurchaseBallPocketUpper" Width="1.5" PointX="20.375" PointY="0.75" />
+        <AssociationConnector Association="COCOMA_MEMBER_DBModel.FK_Issue_IssueId" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.BroadCastRead" Width="1.5" PointX="29" PointY="34.25" />
+        <AssociationConnector Association="COCOMA_MEMBER_DBModel.FK_BroadCastRead_MessageId" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.ReservationPrizeSetting" Width="1.5" PointX="34.625" PointY="27" />
+        <AssociationConnector Association="COCOMA_MEMBER_DBModel.FK_ReservationPrizeSetting_ReservationPlace" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.DailyFreeDeposit" Width="1.5" PointX="17.25" PointY="24.875" />
+        <AssociationConnector Association="COCOMA_MEMBER_DBModel.FK_DailyFreeDeposit_MemberPocket" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.SerialNumberList" Width="1.5" PointX="32.375" PointY="20.75" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.SerialNumberShortCut" Width="1.5" PointX="33.375" PointY="7.75" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.PrizeBundleInfo" Width="1.5" PointX="33.375" PointY="30.75" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.PrizeBundleRelationship" Width="1.5" PointX="31.375" PointY="33.75" />
+        <AssociationConnector Association="COCOMA_MEMBER_DBModel.FK_PrizeBundleRelationship_PrizeBundleInfo" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.MemberMarkDetail" Width="1.5" PointX="27" PointY="14.875" />
+        <AssociationConnector Association="COCOMA_MEMBER_DBModel.FK_MemberMarkDetail_Member" />
+        <AssociationConnector Association="COCOMA_MEMBER_DBModel.FK_MemberMarkDetail_MemberMarkStatus" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.VirtualPrize" Width="1.5" PointX="11" PointY="37.75" />
+        <AssociationConnector Association="COCOMA_MEMBER_DBModel.FK_VirtualPrize_ExchangeType" />
+        <AssociationConnector Association="COCOMA_MEMBER_DBModel.FK_VirtualPrize_VirtualId" />
+        <AssociationConnector Association="COCOMA_MEMBER_DBModel.FK_VirtualPrize_Attribute" />
+        <AssociationConnector Association="COCOMA_MEMBER_DBModel.FK_VirtualPrize_PrizeRuleId" />
+        <AssociationConnector Association="COCOMA_MEMBER_DBModel.FK_VirtualExchangeRecord_PrizeId" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.MemberTransCoinLog" Width="1.5" PointX="34.375" PointY="0.75" />
+        <EntityTypeShape EntityType="COCOMA_MEMBER_DBModel.ShoppingMallExchangeLog" Width="1.5" PointX="34.375" PointY="3.75" />
+        </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

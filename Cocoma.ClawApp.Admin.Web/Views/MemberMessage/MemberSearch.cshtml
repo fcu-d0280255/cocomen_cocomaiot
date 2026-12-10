@@ -1,0 +1,143 @@
+﻿@using Cocoma.ClawApp.Business.CoreBusiness.MemberMessageBusiness.ViewModels
+@model MemberMessageSearchViewModel
+
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-10">
+        <h2>搜尋站內信</h2>
+        <ol class="breadcrumb">
+            <li>
+                <a href="@Url.Action("Index", "Home")">首頁</a>
+            </li>
+            <li>
+                <a href="@Url.Action("Index", "MemberMessage")">站內信列表</a>
+            </li>
+            <li class="active">
+                <strong>搜尋站內信</strong>
+            </li>
+        </ol>
+    </div>
+    <div class="col-lg-2">
+
+    </div>
+</div>
+
+<div class="wrapper wrapper-content animated fadeInRight">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>搜尋站內信</h5>
+                </div>
+                <div class="ibox-content">
+
+                    <form method="POST" role="form" id="create_form" action="@Url.Action("MemberSearch")" class="form-horizontal">
+
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">會員帳號</label>
+                            <div class="col-sm-10">
+                                @Html.TextBoxFor(m => m.Account, new { @class = "form-control", placeholder = "" })
+                            </div>
+                        </div>
+
+                        <div class="hr-line-dashed"></div>
+
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">起始時間</label>
+                            <div class="col-sm-10">
+                                @Html.TextBoxFor(m => m.StartTime, new { @id = "startDate", @class = "form-control", placeholder = "" })
+                            </div>
+                        </div>
+
+                        <div class="hr-line-dashed"></div>
+
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">結束時間</label>
+                            <div class="col-sm-10">
+                                @Html.TextBoxFor(m => m.EndTime, new { @id = "endDate", @class = "form-control", placeholder = "" })
+                            </div>
+                        </div>
+
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+                            
+                            <div class="col-sm-4 col-sm-offset-2">
+                                <button class="btn btn-primary" type="submit" id="submitbtn">確定</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="ibox-footer agile-detail">
+                    <a class="btn btn-warning" href="@Url.Action("Index")">
+                        <i class="fa fa-undo"></i>&nbsp;回列表頁
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+
+    @Styles.Render("~/plugins/datetimepickerStyles")
+
+}
+
+@section Scripts {
+
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/jqueryval")
+    @Scripts.Render("~/plugins/vue")
+    @Html.Partial("_PhotoRegionTemplate")
+    @Scripts.Render("~/plugins/datetimepicker")
+
+    <script src="@Url.Content("~/Scripts/plugins/jquery-ui/jquery-ui.min.js")"></script>
+
+    <script>
+
+        (function ($) {
+
+            $('form').submit(function () {
+
+                var isvalidate = $("#create_form").valid();
+
+                if (isvalidate) {
+                    $("#submitbtn").text('請稍候...');
+                    $("#submitbtn").prop('disabled', true);
+                }
+            });
+            
+            $.datepicker.regional["tw"] = {
+                dayNames: ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"],
+                dayNamesMin: ["日", "一", "二", "三", "四", "五", "六"],
+                monthNames: ["一月", "二月", "三月", "四月", "五月", "六月", "七月", "八月", "九月", "十月", "十一月", "十二月"],
+                monthNamesShort: ["一月", "二月", "三月", "四月", "五月", "六月", "七月", "八月", "九月", "十月", "十一月", "十二月"],
+                prevText: "上月",
+                nextText: "次月",
+                weekHeader: "週"
+            };
+            $.datepicker.setDefaults($.datepicker.regional["tw"]);
+
+            $('#startDate').datetimepicker({
+                format: 'Y/m/d H:i',
+                onShow: function (ct) {
+                    //this.setOptions({
+                    //    minDate: "d" //today
+                    //})
+                },
+            });
+
+            $('#endDate').datetimepicker({
+                format: 'Y/m/d H:i',
+                onShow: function (ct) {
+                    //this.setOptions({
+                    //    minDate:"d" //today
+                    //})
+                },
+            });
+
+        })(jQuery);
+
+    </script>
+}
+

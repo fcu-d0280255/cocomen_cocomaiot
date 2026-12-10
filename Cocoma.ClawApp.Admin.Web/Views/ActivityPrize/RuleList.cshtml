@@ -1,0 +1,161 @@
+﻿@using Cocoma.ClawApp.Business.CoreBusiness.ActivityPrizeBusiness.ViewModels
+@model List<ActivityPrizeRuleViewModel>
+
+@{
+                /**/
+
+                ViewBag.Title = "活動規則列表";
+}
+
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-10">
+        <h2>活動規則列表</h2>
+        <ol class="breadcrumb">
+            <li>
+                <a href="@Url.Action("Index", "Home")">首頁</a>
+            </li>
+            <li class="active">
+                <strong>活動規則列表</strong>
+            </li>
+        </ol>
+    </div>
+</div>
+
+
+<div class="wrapper wrapper-content animated fadeInRight">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>活動規則列表</h5>
+                </div>
+                <div class="ibox-content">
+                    <div class="row">
+                        <div class="col-sm-1 m-b-xs">
+                            <button class="btn btn-primary" onclick="location.href='@Url.Action("CreateRule", "ActivityPrize")'" title="新增規則"><i class="fa fa-plus"></i>&nbsp;新增規則</button>
+                        </div>
+                    </div>
+                    <div class="hr-line-dashed"></div>
+
+                    <table class="table table-striped table-bordered table-hover dataTables-message">
+                        <thead>
+                            <tr>
+                                <th>編號</th>
+                                <th>活動標題</th>
+                                <th>活動類型</th>
+                                <th>獎勵編號</th>
+                                <th>獎勵資訊</th>
+                                <th>需累積次數</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>@item.Id</td>
+                                    <td>@item.TitleName</td>
+                                    <td>@item.ActivityPrizeType </td>
+                                    <td>@item.ActivityPrizeId </td>
+                                    <td>@item.PrizeInfo</td>
+                                    <td>@item.Count</td>
+                                    <td>
+                                        <a class="btn btn-danger btn-circle" href="#modal-form-delete"
+                                           data-toggle="modal" title="刪除單筆資料"
+                                           data-guid="@item.Id"
+                                           data-action="@Url.Action("DeleteRule", "ActivityPrize")">
+                                            <i class="fa fa-trash-o"></i>
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="modal-form-delete" class="modal fade" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-body">
+                <div class="row">
+                    <div>
+                        <h3 class="m-t-none m-b">刪除單筆資料</h3>
+                        <div class="ibox-content">
+                            <form class="form-horizontal">
+                                <p>刪除資料後，資料無法回復，請確認刪除。</p>
+                            </form>
+                        </div>
+                        <div class="text-center">
+                            <button class="btn btn-w-m btn-danger btn-ok"><strong>確定</strong></button>
+                            <button class="btn btn-w-m btn-primary" data-dismiss="modal"><strong>取消</strong></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@using (Html.BeginForm(null, null, FormMethod.Post, new { id = "__AjaxAntiForgeryForm" }))
+{
+    @Html.AntiForgeryToken()
+}
+
+@section Styles {
+    @Styles.Render("~/Content/plugins/dataTables/dataTablesStyles")
+}
+
+@section Scripts {
+    @Scripts.Render("~/plugins/dataTables")
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+
+            var $messageTable = $('.dataTables-message');
+
+            $messageTable.DataTable({
+
+                "order": [[0, "desc"]]
+            });
+
+
+            // Bind click to OK button within popup
+            $('#modal-form-delete').on('click', '.btn-ok', function (e) {
+
+                var $modalDiv = $(e.delegateTarget);
+                var id = $(this).data('guid');
+                var action = $(this).data('action');
+
+                var form = $('#__AjaxAntiForgeryForm');
+                var token = $('input[name="__RequestVerificationToken"]', form).val();
+
+                $modalDiv.addClass('loading');
+                var posting = $.post(action, { id: id, __RequestVerificationToken: token });
+                posting.done(function (result) {
+                    if (result.ErrorCode == 0) {
+                        location.reload();
+                    } else {
+                        $modalDiv.modal('hide').removeClass('loading');
+                    }
+                });
+            });
+
+            // Bind to modal opening to set necessary data properties to be used to make request
+            $('#modal-form-delete').on('show.bs.modal', function (e) {
+                var data = $(e.relatedTarget).data();
+                $('.btn-ok', this).data('guid', data.guid);
+                $('.btn-ok', this).data('action', data.action);
+            });
+        });
+
+    </script>
+}
+
+
+
+

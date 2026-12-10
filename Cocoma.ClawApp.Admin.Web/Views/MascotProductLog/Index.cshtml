@@ -1,0 +1,178 @@
+﻿
+@{
+    ViewBag.ControllerName = "Mascot";
+    ViewBag.Title = "內購購買紀錄";
+}
+
+
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-10">
+        <h2>@ViewBag.Title</h2>
+        <ol class="breadcrumb">
+            <li>
+                <a href="@Url.Action("Index", "Home")">首頁</a>
+            </li>
+            <li>
+                吉祥物管理
+            </li>
+            <li class="active">
+                <strong>@ViewBag.Title</strong>
+            </li>
+        </ol>
+    </div>
+</div>
+
+@*列表頁*@
+<div id="app" class="wrapper wrapper-content animated fadeInRight">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>@ViewBag.Title</h5>
+                </div>
+                <div class="ibox-content">
+                    <div class="row">
+                        <div class="col-sm-12 m-b-xs">
+                            <a href="@Url.Action("Detail", "MascotProduct")" class="btn btn-primary" title="新增">
+                                <i class="fa fa-plus"></i>&nbsp;新增
+                            </a>
+                        </div>
+                    </div>
+                    <div class="hr-line-dashed"></div>
+                    <div class="row form-horizontal">
+                        <div class="col-sm-12">
+                            <div class="form-group">
+                                <label class="control-label col-sm-2">關鍵字</label>
+                                <div class="col-sm-10">
+                                    <input type="text" class="form-control" v-model="params.keyWord"/>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-12">
+                            <div class="form-group">
+                                <label class="control-label col-sm-2">購買時間</label>
+                                <div class="col-sm-10">
+                                    <div class="col-sm-4">
+                                        <geo-datepicker v-on:changed="setStartOrderDate"></geo-datepicker>
+                                    </div>
+                                    <div class="col-sm-1">
+                                        -
+                                    </div>
+                                    <div class="col-sm-4">
+                                        <geo-datepicker v-on:changed="setEndOrderDate"></geo-datepicker>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label class="control-label col-sm-4">幣別</label>
+                                <div class="col-sm-8">
+                                    <geo-multi-select2 v-bind:options="currencyCodeList"
+                                                       v-bind:default-values="[params.currencyCode]"
+                                                       placeholder="請選擇..."
+                                                       v-bind:multiple="false"
+                                                       v-on:changed="setCurrencyCode"></geo-multi-select2>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label class="control-label col-sm-4">付款狀況</label>
+                                <div class="col-sm-8">
+                                    <geo-multi-select2 v-bind:options="payStatus"
+                                                       v-bind:default-values="[params.payStatus]"
+                                                       placeholder="請選擇..."
+                                                       v-bind:multiple="false"
+                                                       v-on:changed="setPayStatus"></geo-multi-select2>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label class="control-label col-sm-4">Store</label>
+                                <div class="col-sm-8">
+                                    <geo-multi-select2 v-bind:options="appCodeList"
+                                                       v-bind:default-values="[params.appCode]"
+                                                       placeholder="請選擇..."
+                                                       v-bind:multiple="false"
+                                                       v-on:changed="setAppCode"></geo-multi-select2>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6 text-right">
+                            <button type="button" class="btn btn-primary" v-on:click="query()">搜尋</button>
+                        </div>
+                    </div>
+                    <div class="hr-line-dashed"></div>
+                    <geo-page-info v-bind:params="params" v-on:triggerquery="query()"></geo-page-info>
+                    <div class="form-inline" style="margin-top: -2em">
+                        <select class="form-control" v-model="targetPayStatus" v-on:change="payStatusHandler">
+                            <option value="">付款狀態修改</option>
+                            <option v-bind:value="p.code" v-for="p in payStatus" v-text="p.name"></option>
+                        </select>
+                    </div>
+                    <table class="table table-striped table-bordered table-hover dataTables-message dataTable">
+                        <thead>
+                            <tr>
+                                <th>
+                                    <input type="checkbox" id="checkAll" v-model="checkAll" v-on:change="getTargetList" />
+                                </th>
+                                <th v-bind:class="getSortClass('MemberId')" v-on:click="sorting('MemberId')">會員編號</th>
+                                <th v-bind:class="getSortClass('OrderId')" v-on:click="sorting('OrderId')">訂單編號</th>
+                                <th v-bind:class="getSortClass('MemberAccount')" v-on:click="sorting('MemberAccount')">購買帳號</th>
+                                <th v-bind:class="getSortClass('MemberName')" v-on:click="sorting('MemberName')">姓名</th>
+                                <th v-bind:class="getSortClass('OrderDate')" v-on:click="sorting('OrderDate')">購買時間</th>
+                                <th v-bind:class="getSortClass('Price')" v-on:click="sorting('Price')">價格</th>
+                                <th v-bind:class="getSortClass('CurrencyCode')" v-on:click="sorting('CurrencyCode')">幣別</th>
+                                <th v-bind:class="getSortClass('AppCode')" v-on:click="sorting('AppCode')">Store別</th>
+                                <th v-bind:class="getSortClass('PayStatus')" v-on:click="sorting('PayStatus')">付款狀況</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="gradeX" v-for="(q, idx) in querys">
+                                <td>
+                                    <input type="checkbox" v-model="targetList[idx].checked" v-on:change="getTargetList(idx)"/>
+                                </td>
+                                <td v-text="q.memberId"></td>
+                                <td v-text="q.orderId"></td>
+                                <td v-text="q.memberAccount"></td>
+                                <td v-text="q.memberName"></td>
+                                <td v-text="dateConvert(q.orderDate)"></td>
+                                <td v-text="moneyFormat(q.price)"></td>
+                                <td v-text="q.currencyCode"></td>
+                                <td v-text="q.appCode"></td>
+                                <td v-text="getPayStatusName(q.payStatus)"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <geo-pagination v-bind:pagination="pagination" v-on:changepage="query"></geo-pagination>
+                    </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@section Styles {
+    <link href="@Url.Content("~/Content/bootstrap-datetimepicker.min.css")" rel="stylesheet" />
+    <link href="@Url.Content("~/Content/select2.min.css")" rel="stylesheet" />
+    @Styles.Render("~/Content/plugins/dataTables/dataTablesStyles")
+}
+
+@section Scripts {
+    <script src="@Url.Content("~/Scripts/moment/moment.min.js")"></script>
+    <script src="@Url.Content("~/Scripts/moment/zh-tw.js")"></script>
+    <script src="@Url.Content("~/Scripts/bootstrap-datetimepicker.min.js")"></script>
+    <script src="@Url.Content("~/Scripts/select2/select2.full.min.js")"></script>
+    <script src="@Url.Content("~/Scripts/plugins/vue/vue-resource.min.js")"></script>
+    <script src="@Url.Content("~/Scripts/geo/components/mixinMethod.js")"></script>
+    @Scripts.Render("~/plugins/vue")
+    <script src="@Url.Content("~/Scripts/geo/components/pagination.js")"></script>
+    <script src="@Url.Content("~/Scripts/geo/components/pageInfo.js")"></script>
+    <script src="@Url.Content("~/Scripts/geo/components/multiSelect2.js")"></script>
+    <script src="@Url.Content("~/Scripts/geo/components/datepicker.js")"></script>
+    <script src="@Url.Content("~/Scripts/geo/mascotProductLog/index.js")"></script>
+}
+
+

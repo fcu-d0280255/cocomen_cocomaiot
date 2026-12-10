@@ -1,0 +1,173 @@
+﻿@using Cocoma.ClawApp.Business.CoreBusiness.IssueTicketBusiness.ViewModels
+@model IssueTicketUpdateViewModel
+
+@{
+    ViewBag.Title = "更新問題回報";
+}
+
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-10">
+        <h2>更新問題回報</h2>
+        <ol class="breadcrumb">
+            <li>
+                <a href="@Url.Action("Index", "Home")">首頁</a>
+            </li>
+            <li>
+                <a href="@Url.Action("Index", "IssueTicket")">問題回報紀錄</a>
+            </li>
+            <li class="active">
+                <strong>更新問題回報</strong>
+            </li>
+        </ol>
+    </div>
+    <div class="col-lg-2">
+
+    </div>
+</div>
+
+<div class="wrapper wrapper-content animated fadeInRight">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>更新問題回報</h5>
+                </div>
+                <div class="ibox-content">
+
+                    <form method="post" role="form" id="update_form" action="@Url.Action("Update")" class="form-horizontal">
+                        @Html.AntiForgeryToken()
+
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label ">會員帳號</label>
+                            <div class="col-sm-10">
+                                @Html.TextBoxFor(m => m.MemberAccount, new { @class = "form-control", placeholder = "", @readonly = "readonly" })
+                                @Html.ValidationMessageFor(m => m.MemberAccount, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label ">會員姓名</label>
+                            <div class="col-sm-10">
+                                @Html.TextBoxFor(m => m.MemberName, new { @class = "form-control", placeholder = "", @readonly = "readonly" })
+                                @Html.ValidationMessageFor(m => m.MemberName, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label ">信箱</label>
+                            <div class="col-sm-10">
+                                @Html.TextBoxFor(m => m.Mail, new { @class = "form-control", placeholder = "", @readonly = "readonly" })
+                                @Html.ValidationMessageFor(m => m.Mail, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label ">問題類型</label>
+                            <div class="col-sm-10">
+                                @Html.TextBoxFor(m => m.CategoryName, new { @class = "form-control", placeholder = "", @readonly = "readonly" })
+                                @Html.ValidationMessageFor(m => m.CategoryName, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label ">問題備註</label>
+                            <div class="col-sm-10">
+                                @Html.TextBoxFor(m => m.Memo, new { @class = "form-control", placeholder = "", @readonly = "readonly" })
+                                @Html.ValidationMessageFor(m => m.Memo, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                      
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">問題描述</label>
+                            <div class="col-sm-10">
+                                @Html.TextAreaFor(m => m.Content, new { @class = "form-control", placeholder = "", @readonly = "readonly" })
+                                @Html.ValidationMessageFor(m => m.Content, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div class="hr-line-dashed"></div>
+
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label required">處理狀態</label>
+                            <div class="col-sm-10">
+                                <div class="checkbox-inline i-checks"><label>@Html.RadioButtonFor(model => model.Status, 0) <i></i> 未處理</label></div>
+                                <div class="checkbox-inline i-checks"><label>@Html.RadioButtonFor(model => model.Status, 1) <i></i> 處理中</label></div>
+                                <div class="checkbox-inline i-checks"><label>@Html.RadioButtonFor(model => model.Status, 2) <i></i> 已完成</label></div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label required">負責人</label>
+                            <div class="col-sm-10">
+                                @Html.TextBoxFor(m => m.InCharge, new { @class = "form-control", placeholder = "" })
+                                @Html.ValidationMessageFor(m => m.InCharge, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+                            <label class="col-sm-12 control-label required">必填欄位</label>
+                            <div class="col-sm-4 col-sm-offset-2">
+                                <button class="btn btn-primary" type="submit" id="submitbtn">確定</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="ibox-footer agile-detail">
+                    <a class="btn btn-warning" href="@Url.Action("Index")">
+                        <i class="fa fa-undo"></i>&nbsp;回列表頁
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/jqueryval")
+    @Scripts.Render("~/plugins/vue")
+    @Html.Partial("_PhotoRegionTemplate")
+    <script>
+
+        (function ($) {
+
+            $('form').submit(function () {
+
+                var isvalidate = $("#update_form").valid();
+
+                if (isvalidate) {
+                    $("#submitbtn").text('請稍候...');
+                    $("#submitbtn").prop('disabled', true);
+                }
+            });
+
+
+            @*new $.PhotoRegion({
+
+                el: "#photo_region",
+
+                data: {
+
+                    images: @Html.Raw(Json.Encode(Model.Photos)),
+
+                    title: "問題圖片",
+                    photo_required: false,
+
+                    upload_action: "@Url.Action("Create", "Photo", new { folder = "News" })",
+                    upload_model_name: "file",
+
+                    delete_action: "@Url.Action("Delete", "Photo", new { folder = "News" })",
+                    delete_model_name: "Id",
+
+                    form_id: "#update_form",
+                    submit_model_name: "ThumbList",
+                }
+            });*@
+
+        })(jQuery);
+
+    </script>
+}

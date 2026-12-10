@@ -1,0 +1,243 @@
+﻿
+@{
+    ViewBag.Title = "Index";
+}
+
+
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-10">
+        <h2>經銷商</h2>
+        <ol class="breadcrumb">
+            <li>
+                <a href="@Url.Action("Dashboard_1", "Dashboards")">首頁</a>
+            </li>
+            <li class="active">
+                <strong>經銷商</strong>
+            </li>
+        </ol>
+    </div>
+</div>
+
+
+<div class="wrapper wrapper-content animated fadeInRight">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>經銷商</h5>
+                </div>
+                <div class="ibox-content">
+                    <div class="row">
+                        <div class="col-sm-5 m-b-xs">
+                            <button class="btn btn-primary" onclick="location.href='@Url.Action("Create","DistributorAccount")'" title="新增帳號"><i class="fa fa-plus"></i>&nbsp;新增</button>
+                        </div>
+                    </div>
+
+                    <table class="table table-striped table-bordered table-hover dataTables-example">
+                        <thead>
+                            <tr>
+                                <th>名稱</th>
+                                <th>簡稱</th>
+                                <th>縣/市</th>
+                                <th>區</th>
+                                <th>地址</th>
+                                <th>次數帳號</th>
+                                <th>現有次數</th>
+                                <th>上層單位</th>
+                                <th></th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="gradeX">
+                                <td>清新福全</td>
+                                <td>清新</td>
+                                <td>台北市</td>
+                                <td>中正區</td>
+                                <td>台北市中正區愛國東路一段44號</td>
+                                <td>201705300002</td>
+                                <td>400</td>
+                                <td>北區經銷商</td>
+                                <td>
+                                    <button class="btn btn-primary btn-circle" onclick="location.href='@Url.Action("Detail", "Distributor")'"
+                                            data-toggle="tooltip" data-placement="bottom" title="詳細資料">
+                                        <i class="fa fa-list"></i>
+                                    </button>
+                                </td>
+                                <td>
+                                    <button class="btn btn-danger btn-circle" href="#modal-form-delete" data-toggle="modal" title="刪除單筆資料">
+                                        <i class="fa fa-trash-o"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr class="gradeC">
+                                <td>康是美</td>
+                                <td>康是美</td>
+                                <td>台北市</td>
+                                <td>松山區</td>
+                                <td>台北市松山區民權東路四段193號</td>
+                                <td>201705120003</td>
+                                <td>200</td>
+                                <td>北區經銷商</td>
+                                <td>
+                                    <button class="btn btn-primary btn-circle" onclick="location.href='@Url.Action("Detail", "Distributor")'"
+                                            data-toggle="tooltip" data-placement="bottom" title="詳細資料">
+                                        <i class="fa fa-list"></i>
+                                    </button>
+                                </td>
+                                <td>
+                                    <button class="btn btn-danger btn-circle" href="#modal-form-delete" data-toggle="modal" title="刪除單筆資料">
+                                        <i class="fa fa-trash-o"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr class="gradeA">
+                                <td>早安美之晨</td>
+                                <td>美之晨</td>
+                                <td>台北市</td>
+                                <td>中山區</td>
+                                <td>台北市中山區中山北路五段193號</td>
+                                <td>2017051310001</td>
+                                <td>200</td>
+                                <td>北區經銷商</td>
+                                <td>
+                                    <button class="btn btn-primary btn-circle" onclick="location.href='@Url.Action("Detail", "Distributor")'"
+                                            data-toggle="tooltip" data-placement="bottom" title="詳細資料">
+                                        <i class="fa fa-list"></i>
+                                    </button>
+                                </td>
+                                <td>
+                                    <button class="btn btn-danger btn-circle" href="#modal-form-delete" data-toggle="modal" title="刪除單筆資料">
+                                        <i class="fa fa-trash-o"></i>
+                                    </button>
+                                </td>
+                            </tr>
+
+
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <th>店名</th>
+                                <th>簡稱</th>
+                                <th>縣/市</th>
+                                <th>區</th>
+                                <th>地址</th>
+                                <th>次數帳號</th>
+                                <th>現有次數</th>
+                                <th>上層單位</th>
+                                <th></th>
+                                <th></th>
+                            </tr>
+                        </tfoot>
+                    </table>
+
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div id="modal-form-delete" class="modal fade" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-body">
+                <div class="row">
+                    <div>
+                        <h3 class="m-t-none m-b">刪除店家</h3>
+                        <div class="ibox-content">
+                            <form class="form-horizontal">
+                                <p>刪除資料後，資料無法回復，請確認刪除。</p>
+                            </form>
+                        </div>
+                        <div class="text-center">
+                            <button class="btn btn-w-m btn-danger" type="submit"><strong>確定</strong></button>
+                            <button class="btn btn-w-m btn-primary" type="submit" data-dismiss="modal"><strong>取消</strong></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+@section Styles {
+    @Styles.Render("~/Content/plugins/dataTables/dataTablesStyles")
+    @Styles.Render("~/Content/plugins/iCheck/iCheckStyles")
+}
+
+@section Scripts {
+    @Scripts.Render("~/plugins/jeditable")
+    @Scripts.Render("~/plugins/dataTables")
+    @Scripts.Render("~/plugins/iCheck")
+    <script type="text/javascript">
+            $(document).ready(function () {
+
+                $('.dataTables-example').DataTable({
+                    dom: '<"html5buttons"B>lTfgitp',
+                    buttons: [
+                        //{ extend: 'excel', title: 'ExampleFile' },
+                        //{ extend: 'pdf', title: 'ExampleFile' },
+                    ]
+
+                });
+
+                /* Init DataTables */
+                var oTable = $('#editable').dataTable();
+
+                /* Apply the jEditable handlers to the table */
+                oTable.$('td').editable( '../example_ajax.php', {
+                    "callback": function( sValue, y ) {
+                        var aPos = oTable.fnGetPosition( this );
+                        oTable.fnUpdate( sValue, aPos[0], aPos[1] );
+                    },
+                    "submitdata": function ( value, settings ) {
+                        return {
+                            "row_id": this.parentNode.getAttribute('id'),
+                            "column": oTable.fnGetPosition( this )[2]
+                        };
+                    },
+
+                    "width": "90%",
+                    "height": "100%"
+                } );
+
+
+            });
+
+            function fnClickAddRow() {
+                $('#editable').dataTable().fnAddData( [
+                    "Custom row",
+                    "New row",
+                    "New row",
+                    "New row",
+                    "New row" ] );
+
+            }
+
+
+    </script>
+    <script type="text/javascript">
+            $(document).ready(function () {
+
+                $('.i-checks').iCheck({
+                    checkboxClass: 'icheckbox_square-green',
+                    radioClass: 'iradio_square-green',
+                });
+
+            });
+    </script>
+}
+
+
+
+
+
+
+
+

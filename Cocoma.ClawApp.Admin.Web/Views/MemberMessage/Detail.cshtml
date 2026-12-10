@@ -1,0 +1,145 @@
+﻿@using Cocoma.ClawApp.Business.CoreBusiness.MemberMessageBusiness.ViewModels
+@model MemberMessageDetailViewModel
+@{
+    ViewBag.Title = "站內信詳細資料";
+}
+
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-10">
+        <h2>最新消息</h2>
+        <ol class="breadcrumb">
+            <li>
+                <a href="@Url.Action("Index", "Home")">首頁</a>
+            </li>
+            <li>
+                <a href="@Url.Action("Index", "MemberMessage")">站內信管理</a>
+            </li>
+            <li class="active">
+                <strong>站內信詳細資料</strong>
+            </li>
+        </ol>
+    </div>
+</div>
+
+<div class="wrapper wrapper-content animated fadeInRight">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>站內信詳細資料</h5>
+                </div>
+                <div class="ibox-content">
+
+                    <div class="table-responsive">
+                        <table class="table table-striped dataTables-message" style="table-layout:fixed">
+                            <thead>
+                                <tr>
+                                    <th class="col-sm-1">欄位名稱</th>
+                                    <th class="col-sm-11">內容</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>編號</td>
+                                    <td>@Model.Id</td>
+                                </tr>
+                                <tr>
+                                    <td>會員帳號</td>
+                                    <td>@Model.Account</td>
+                                </tr>
+                                <tr>
+                                    <td>標題</td>
+                                    <td>@Model.Title</td>
+                                </tr>
+                                <tr>
+                                    <td>內容</td>
+                                    <td>@Model.Content</td>
+                                </tr>
+                                <tr>
+                                    <td>連結</td>
+                                    <td>@Model.Url</td>
+                                </tr>
+                                <tr>
+                                    <td>發送獎品</td>
+                                    <td>@Model.ActivityPrizeTitle</td>
+                                </tr>
+                                <tr>
+                                    <td>是否開啟</td>
+                                    <td>@(Model.IsRead == true ? "已開啟" : "未開啟")</td>
+                                </tr>
+                                <tr>
+                                    <td>是否刪除</td>
+                                    <td>@(Model.IsHidden == true ? "已刪除" : "未刪除")</td>
+                                </tr>
+                                <tr>
+                                    <td>建立時間</td>
+                                    <td>@Model.CreateDateTime</td>
+                                </tr>
+                                <tr>
+                                    <td>更新時間</td>
+                                    <td>@Model.UpdateDateTime</td>
+                                </tr>
+                                <tr>
+                                    <td>獎品圖片</td>
+                                    <td>
+                                        @foreach (var item in Model.Photos)
+                                        {
+                                            <div class="thumb" style="display: inline-block">
+                                                <a href="#modal-form-image-@item.Id" data-toggle="modal"><img src=@item.Src height="100" onerror="this.style.display='none'"></a>
+                                            </div>
+                                        }
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="ibox-footer agile-detail">
+                    <a class="btn btn-warning" href="@Url.Action("Index")">
+                        <i class="fa fa-undo"></i>&nbsp;回列表頁
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@foreach (var item in Model.Photos)
+{
+
+    <div id="modal-form-image-@item.Id" class="modal fade" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <div class="row">
+                        <div>
+                            <div class="ibox-content">
+                                <form class="form-horizontal">
+                                    <img alt="image" class="img-responsive" src=@item.Src style="display:block; margin:auto;">
+                                </form>
+                            </div>
+                            <div class="text-center">
+                                <button class="btn btn-w-m btn-primary" type="submit" data-dismiss="modal"><strong>關閉</strong></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+}
+
+@section Styles {
+    @Styles.Render("~/Content/plugins/dataTables/dataTablesStyles")
+}
+
+@section Scripts {
+    @Scripts.Render("~/plugins/dataTables")
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+
+        });
+    </script>
+}

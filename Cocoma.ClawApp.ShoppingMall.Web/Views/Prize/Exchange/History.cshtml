@@ -1,0 +1,41 @@
+﻿@using Cocoma.ClawApp.ShoppingMall.Web.ViewModels.Prize;
+@using Cocoma.ClawApp.Business.Models.Mall;
+@using Cocoma.ClawApp.Business.Models;
+@using Cocoma.ClawApp.Business.ViewModels.Mall;
+
+@{
+    ViewBag.Title = "History";
+
+    List<PrizeOrderRecordList> records = Model.Records;
+}
+
+<h2>History</h2>
+@Html.ActionLink("^Prize^", "List", "Prize", new { }, new { })
+@Html.ActionLink("^Bag^", "List", "PrizeExchange", new { }, new { })
+<hr />
+
+<ul>
+    @foreach (var record in records)
+    {
+        <li>
+            <table>
+                <tbody>
+                    <tr>
+                        <td>@record.PrizeName<input type="hidden" value="@record.Id" /></td>
+                        <td>@(((ExchangeStatusEnum)record.Status).ToDescription())</td>
+                        <td>@(((ReceivingWayEnum)record.ReceivingWay).ToDescription())</td>
+                        @if ((ReceivingWayEnum)record.ReceivingWay == ReceivingWayEnum.SelfPickUp)
+                        {
+                            <td>@Html.ActionLink("Detail", "SelfPickUp", new { recordId = record.Id })</td>
+                        }
+                        else if ((ReceivingWayEnum)record.ReceivingWay == ReceivingWayEnum.Shipping)
+                        {
+                            <td>@Html.ActionLink("Detail", "Shipping", new { recordId = record.Id })</td>
+                        }
+                    </tr>
+                </tbody>
+            </table>
+        </li>
+    }
+</ul>
+

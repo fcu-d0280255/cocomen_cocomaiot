@@ -1,0 +1,182 @@
+﻿@using Cocoma.ClawApp.Business.Models.Mall;
+@using Cocoma.ClawApp.Business.CoreBusiness.PrizeBusiness.ViewModel;
+@using Cocoma.ClawApp.Admin.Web.ViewModels.ShoppingMall.Prize;
+@{
+    ViewBag.Title = "Detail";
+
+    List<MallCatalog> prize_catalogs = Model != null ? Model.PrizeCatalogs : new List<MallCatalog>();
+    PrizeDetail detail = Model != null ? Model.PrizeDetail : null;
+    List<Photo> photos = detail != null ?
+                         detail.Photos.Select(m => new Photo
+                         {
+                             Id = Convert.ToInt64(m.Id),
+                             FileName = m.FileName,
+                             Src = Url.Action("Details", "Photo", new { filename = m.FileName, folder = "Prize" })
+                         })
+                                      .ToList() :
+                         new List<Photo>();
+}
+
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-10">
+        <h2>商品詳細資料</h2>
+        <ol class="breadcrumb">
+            <li>
+                <a href="@Url.Action("Index", "Home")">首頁</a>
+            </li>
+            <li>
+                <a href="@Url.Action("List")">晶幣商城-商品管理</a>
+            </li>
+            <li>
+                <strong>商品詳細資料</strong>
+            </li>
+        </ol>
+    </div>
+    <div class="col-lg-2">
+
+    </div>
+</div>
+
+<div class="wrapper wrapper-content animated fadeInRight">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>商品詳細資料</h5>
+                </div>
+                <div class="ibox-content">
+                    <div class="row">
+                        <div class="col-sm-5 m-b-xs">
+                            <a class="btn btn-primary" href="@Url.Action("Edit",new { Id = detail.Id })">
+                                <i class="fa fa-pencil"></i>&nbsp;編輯
+                            </a>
+                        </div>
+                    </div>
+                    <div class="hr-line-dashed"></div>
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div class="table-responsive">
+                                <table class="table table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th>欄位名稱</th>
+                                            <th>內容</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>分類:</td>
+                                            <td>
+                                                <ul>
+                                                    @foreach (var catalog in prize_catalogs)
+                {
+                                    @catalog.NameCache
+}
+                                                </ul>
+                                            </td>
+                                        </tr>
+
+                                        <tr>
+                                            <td>Id:</td>
+                                            <td>@detail.Id</td>
+                                        </tr>
+
+                                        <tr>
+                                            <td>商品名稱</td>
+                                            <td>@detail.Name</td>
+                                        </tr>
+                                        <tr>
+                                            <td>描述</td>
+                                            <td>@detail.Description</td>
+                                        </tr>
+                                        <tr>
+                                            <td>庫存數量</td>
+                                            <td>@detail.Inventory</td>
+                                        </tr>
+                                        <tr>
+                                            <td>IsVoucher:</td>
+                                            <td>@detail.IsVoucher</td>
+                                        </tr>
+                                        <tr>
+                                            <td>特約商名稱:</td>
+                                            <td>@detail.ClientName</td>
+                                        </tr>
+                                        <tr>
+                                            <td>上下架</td>
+                                            <td>@detail.IsPublic</td>
+                                        </tr>
+                                        <tr>
+                                            <td>價格</td>
+                                            <td>@detail.Price</td>
+                                        </tr>
+                                        <tr>
+                                            <td>額外費用</td>
+                                            <td>
+                                                晶幣運費: @detail.ExtraFee<br />
+                                                次數運費: @detail.ShippingDepositFee<br />
+                                                晶幣服務費: @detail.CoinServiceCharge<br />
+                                                次數服務費: @detail.DepositServiceCharge
+                                            </td>
+                                        </tr>
+
+                                        <tr>
+                                            <td>寄送方式</td>
+                                            <td>@detail.RestrictedReceivingWayString</td>
+                                        </tr>
+                                        <tr>
+                                            <td>規格</td>
+                                            <td>@detail.Specification</td>
+                                        </tr>
+
+                                        <tr>
+                                            <td>獎品圖片</td>
+                                            <td>
+                                                @foreach (var photo in photos)
+            {
+                                    <div class="thumb" style="display: inline-block">
+                                        <a href="#modal-form-image-@photo.Id" data-toggle="modal"><img src=@photo.Src height="100" onerror="this.style.display='none'"></a>
+                                    </div>
+}
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ibox-footer agile-detail">
+                        <a class="btn btn-warning" href="@Url.Action("List")">
+                            <i class="fa fa-undo"></i>&nbsp;回列表頁
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+@foreach (var photo in photos)
+{
+
+    <div id="modal-form-image-@photo.Id" class="modal fade" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <div class="row">
+                        <div>
+                            <div class="ibox-content">
+                                <form class="form-horizontal">
+                                    <img alt="image" class="img-responsive" src=@photo.Src style="display:block; margin:auto;">
+                                </form>
+                            </div>
+                            <div class="text-center">
+                                <button class="btn btn-w-m btn-primary" type="submit" data-dismiss="modal"><strong>關閉</strong></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}

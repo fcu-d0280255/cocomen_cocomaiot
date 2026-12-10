@@ -1,0 +1,1119 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="BINODATA_IOT_COCOMAModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="__RefactorLog">
+          <Key>
+            <PropertyRef Name="OperationKey" />
+          </Key>
+          <Property Name="OperationKey" Type="uniqueidentifier" Nullable="false" />
+        </EntityType>
+        <EntityType Name="AccountStatus">
+          <Key>
+            <PropertyRef Name="AccountStatusId" />
+          </Key>
+          <Property Name="AccountStatusId" Type="int" Nullable="false" />
+          <Property Name="AccountStatusName" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="AccountType">
+          <Key>
+            <PropertyRef Name="AccountTypeId" />
+          </Key>
+          <Property Name="AccountTypeId" Type="int" Nullable="false" />
+          <Property Name="AccountTypeName" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="AreaCode">
+          <Key>
+            <PropertyRef Name="AreaCode" />
+          </Key>
+          <Property Name="AreaCode" Type="int" Nullable="false" />
+          <Property Name="AreaCodeName" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="CityCode">
+          <Key>
+            <PropertyRef Name="CityCode" />
+          </Key>
+          <Property Name="CityCode" Type="int" Nullable="false" />
+          <Property Name="CityCodeName" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="ClientRentSetting">
+          <Key>
+            <PropertyRef Name="ClientId" />
+          </Key>
+          <Property Name="ClientId" Type="bigint" Nullable="false" />
+          <Property Name="FinalMonthlyPayDay" Type="int" Nullable="false" />
+          <Property Name="PayTWD" Type="int" Nullable="false" />
+          <Property Name="PayType" Type="int" />
+          <Property Name="CreateDateTime" Type="datetime" Nullable="false" />
+          <Property Name="UpdateDateTime" Type="datetime" />
+        </EntityType>
+        <EntityType Name="ClientRentTransactionRecord">
+          <Key>
+            <PropertyRef Name="TransactionId" />
+          </Key>
+          <Property Name="TransactionId" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ClientId" Type="bigint" Nullable="false" />
+          <Property Name="Price" Type="int" Nullable="false" />
+          <Property Name="FinalMonthlyPayDay" Type="int" Nullable="false" />
+          <Property Name="PayMonth" Type="int" />
+          <Property Name="PayDay" Type="int" />
+          <Property Name="PayYear" Type="int" />
+          <Property Name="CreateDateTime" Type="datetime" Nullable="false" />
+          <Property Name="UpdateDateTime" Type="datetime" />
+          <Property Name="PayStatus" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Clients">
+          <Key>
+            <PropertyRef Name="ClientId" />
+          </Key>
+          <Property Name="ClientId" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ClientGUID" Type="uniqueidentifier" />
+          <Property Name="TaxId" Type="nvarchar" MaxLength="50" />
+          <Property Name="ClientAliasesName" Type="nvarchar" MaxLength="50" />
+          <Property Name="Telephone" Type="nvarchar" MaxLength="15" />
+          <Property Name="Fax" Type="nvarchar" MaxLength="15" />
+          <Property Name="Name" Type="nvarchar" MaxLength="50" />
+          <Property Name="Layer" Type="int" Nullable="false" />
+          <Property Name="ClientType" Type="nvarchar" MaxLength="30" />
+          <Property Name="Memo" Type="nvarchar" MaxLength="200" />
+          <Property Name="ParentClientId" Type="bigint" />
+          <Property Name="Creator" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="CreateDateTime" Type="datetime" Nullable="false" />
+          <Property Name="Updator" Type="nvarchar" MaxLength="50" />
+          <Property Name="UpdateDateTime" Type="datetime" />
+        </EntityType>
+        <EntityType Name="Devices">
+          <Key>
+            <PropertyRef Name="DeviceId" />
+          </Key>
+          <Property Name="DeviceId" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="DeviceGUID" Type="uniqueidentifier" />
+          <Property Name="DeviceContractNumber" Type="nvarchar" MaxLength="50" />
+          <Property Name="DeviceMacAddress" Type="nvarchar" MaxLength="50" />
+          <Property Name="DeviceTypeId" Type="int" />
+          <Property Name="Memo" Type="nvarchar" MaxLength="200" />
+          <Property Name="ActivateStatus" Type="bit" Nullable="false" />
+          <Property Name="UseStatusId" Type="int" />
+          <Property Name="SoftwareUpdateVersionId" Type="nvarchar" MaxLength="50" />
+          <Property Name="Creator" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="CreateDateTime" Type="datetime" Nullable="false" />
+          <Property Name="Updator" Type="nvarchar" MaxLength="50" />
+          <Property Name="UpdateDateTime" Type="datetime" />
+          <Property Name="LocationId" Type="bigint" />
+        </EntityType>
+        <EntityType Name="DevicesClientsRegister">
+          <Key>
+            <PropertyRef Name="RClientId" />
+            <PropertyRef Name="RDeviceId" />
+          </Key>
+          <Property Name="RClientId" Type="bigint" Nullable="false" />
+          <Property Name="RDeviceId" Type="bigint" Nullable="false" />
+        </EntityType>
+        <EntityType Name="DeviceTransaction">
+          <Key>
+            <PropertyRef Name="TransactionId" />
+          </Key>
+          <Property Name="TransactionId" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="DeviceId" Type="bigint" Nullable="false" />
+          <Property Name="DeviceMacAddress" Type="nvarchar" MaxLength="50" />
+          <Property Name="TransactionType" Type="int" Nullable="false" />
+          <Property Name="TransactionYear" Type="int" Nullable="false" />
+          <Property Name="TransactionMonth" Type="int" Nullable="false" />
+          <Property Name="TransactionDay" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="DeviceType">
+          <Key>
+            <PropertyRef Name="DeviceIdType" />
+          </Key>
+          <Property Name="DeviceIdType" Type="int" Nullable="false" />
+          <Property Name="DeviceTypeName" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="ManagementStatus">
+          <Key>
+            <PropertyRef Name="ManagementStatusId" />
+          </Key>
+          <Property Name="ManagementStatusId" Type="int" Nullable="false" />
+          <Property Name="StatusDescription" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="Managers">
+          <Key>
+            <PropertyRef Name="ManagerId" />
+          </Key>
+          <Property Name="ManagerId" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ManagerGUID" Type="uniqueidentifier" />
+          <Property Name="ClientId" Type="bigint" />
+          <Property Name="Account" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Mail" Type="nvarchar" MaxLength="50" />
+          <Property Name="Name" Type="nvarchar" MaxLength="20" />
+          <Property Name="NickName" Type="nvarchar" MaxLength="20" />
+          <Property Name="CellPhoneNumber" Type="nvarchar" MaxLength="20" />
+          <Property Name="AccountType" Type="int" Nullable="false" />
+          <Property Name="AccountStatus" Type="int" Nullable="false" />
+          <Property Name="Role" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="Creator" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="CreateDateTime" Type="datetime" />
+          <Property Name="Updator" Type="nvarchar" MaxLength="50" />
+          <Property Name="UpdateDateTime" Type="datetime" />
+        </EntityType>
+        <EntityType Name="ManagersLocations">
+          <Key>
+            <PropertyRef Name="RManagerId" />
+            <PropertyRef Name="RLocationId" />
+          </Key>
+          <Property Name="RManagerId" Type="bigint" Nullable="false" />
+          <Property Name="RLocationId" Type="bigint" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Picture">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="LocationId" Type="bigint" />
+          <Property Name="FileName" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="CreateDateTime" Type="datetime" Nullable="false" />
+        </EntityType>
+        <EntityType Name="StoreLocations">
+          <Key>
+            <PropertyRef Name="LocationId" />
+          </Key>
+          <Property Name="LocationId" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="LocationGUID" Type="uniqueidentifier" />
+          <Property Name="LocationCode" Type="nvarchar" MaxLength="50" />
+          <Property Name="City" Type="nvarchar" MaxLength="10" />
+          <Property Name="Town" Type="nvarchar" MaxLength="10" />
+          <Property Name="BusinessHours" Type="nvarchar" MaxLength="50" />
+          <Property Name="LocationAddress" Type="nvarchar" MaxLength="100" />
+          <Property Name="Longitude" Type="float" />
+          <Property Name="Latitude" Type="float" />
+          <Property Name="Memo" Type="nvarchar" MaxLength="500" />
+          <Property Name="ConfigDiagramURL" Type="nvarchar" MaxLength="200" />
+          <Property Name="IsBinding" Type="bit" Nullable="false" />
+          <Property Name="Creator" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="CreateDateTime" Type="datetime" />
+          <Property Name="Updator" Type="nvarchar" MaxLength="50" />
+          <Property Name="UpdateDateTime" Type="datetime" />
+          <Property Name="Telephone" Type="nvarchar" MaxLength="15" />
+          <Property Name="LocationTypeId" Type="int" />
+          <Property Name="CityCode" Type="int" />
+          <Property Name="AreaCode" Type="int" />
+        </EntityType>
+        <EntityType Name="StoreLocationType">
+          <Key>
+            <PropertyRef Name="LocationType" />
+          </Key>
+          <Property Name="LocationType" Type="int" Nullable="false" />
+          <Property Name="LocationTypeName" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="TaskLogs">
+          <Key>
+            <PropertyRef Name="TaskId" />
+          </Key>
+          <Property Name="TaskId" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="TaskType" Type="int" Nullable="false" />
+          <Property Name="LogContent" Type="nvarchar" MaxLength="200" />
+          <Property Name="DeviceId" Type="bigint" />
+          <Property Name="DeviceMacAddress" Type="nvarchar" MaxLength="50" />
+          <Property Name="MemberAccount" Type="nvarchar" MaxLength="50" />
+          <Property Name="TaskStatusCode" Type="nvarchar" MaxLength="10" />
+          <Property Name="CreateDateTime" Type="nchar" MaxLength="10" />
+        </EntityType>
+        <EntityType Name="UseStatusType">
+          <Key>
+            <PropertyRef Name="UseStatusId" />
+          </Key>
+          <Property Name="UseStatusId" Type="int" Nullable="false" />
+          <Property Name="UseStatusDescription" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <Association Name="FK_ClientRentSetting_ClientId">
+          <End Role="Clients" Type="Self.Clients" Multiplicity="1" />
+          <End Role="ClientRentSetting" Type="Self.ClientRentSetting" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="Clients">
+              <PropertyRef Name="ClientId" />
+            </Principal>
+            <Dependent Role="ClientRentSetting">
+              <PropertyRef Name="ClientId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Clients_Clients1">
+          <End Role="Clients" Type="Self.Clients" Multiplicity="0..1" />
+          <End Role="Clients1" Type="Self.Clients" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Clients">
+              <PropertyRef Name="ClientId" />
+            </Principal>
+            <Dependent Role="Clients1">
+              <PropertyRef Name="ParentClientId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Devices_LocationId">
+          <End Role="StoreLocations" Type="Self.StoreLocations" Multiplicity="0..1" />
+          <End Role="Devices" Type="Self.Devices" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="StoreLocations">
+              <PropertyRef Name="LocationId" />
+            </Principal>
+            <Dependent Role="Devices">
+              <PropertyRef Name="LocationId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_DevicesClientsRegister_Clients">
+          <End Role="Clients" Type="Self.Clients" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="DevicesClientsRegister" Type="Self.DevicesClientsRegister" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Clients">
+              <PropertyRef Name="ClientId" />
+            </Principal>
+            <Dependent Role="DevicesClientsRegister">
+              <PropertyRef Name="RClientId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_DevicesClientsRegister_Devices">
+          <End Role="Devices" Type="Self.Devices" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="DevicesClientsRegister" Type="Self.DevicesClientsRegister" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Devices">
+              <PropertyRef Name="DeviceId" />
+            </Principal>
+            <Dependent Role="DevicesClientsRegister">
+              <PropertyRef Name="RDeviceId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Managers_ClientId">
+          <End Role="Clients" Type="Self.Clients" Multiplicity="0..1" />
+          <End Role="Managers" Type="Self.Managers" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Clients">
+              <PropertyRef Name="ClientId" />
+            </Principal>
+            <Dependent Role="Managers">
+              <PropertyRef Name="ClientId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ManagersLocations_LocationId">
+          <End Role="StoreLocations" Type="Self.StoreLocations" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="ManagersLocations" Type="Self.ManagersLocations" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="StoreLocations">
+              <PropertyRef Name="LocationId" />
+            </Principal>
+            <Dependent Role="ManagersLocations">
+              <PropertyRef Name="RLocationId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ManagersLocations_ManagerId">
+          <End Role="Managers" Type="Self.Managers" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="ManagersLocations" Type="Self.ManagersLocations" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Managers">
+              <PropertyRef Name="ManagerId" />
+            </Principal>
+            <Dependent Role="ManagersLocations">
+              <PropertyRef Name="RManagerId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_StoreLocations_LocationId">
+          <End Role="StoreLocations" Type="Self.StoreLocations" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="Picture" Type="Self.Picture" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="StoreLocations">
+              <PropertyRef Name="LocationId" />
+            </Principal>
+            <Dependent Role="Picture">
+              <PropertyRef Name="LocationId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_StroeLocations_AreaCode">
+          <End Role="AreaCode" Type="Self.AreaCode" Multiplicity="0..1" />
+          <End Role="StoreLocations" Type="Self.StoreLocations" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AreaCode">
+              <PropertyRef Name="AreaCode" />
+            </Principal>
+            <Dependent Role="StoreLocations">
+              <PropertyRef Name="AreaCode" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_StroeLocations_CityCode">
+          <End Role="CityCode" Type="Self.CityCode" Multiplicity="0..1" />
+          <End Role="StoreLocations" Type="Self.StoreLocations" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CityCode">
+              <PropertyRef Name="CityCode" />
+            </Principal>
+            <Dependent Role="StoreLocations">
+              <PropertyRef Name="CityCode" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_StroeLocations_LocationTypeId">
+          <End Role="StoreLocationType" Type="Self.StoreLocationType" Multiplicity="0..1" />
+          <End Role="StoreLocations" Type="Self.StoreLocations" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="StoreLocationType">
+              <PropertyRef Name="LocationType" />
+            </Principal>
+            <Dependent Role="StoreLocations">
+              <PropertyRef Name="LocationTypeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="BINODATA_IOT_COCOMAModelStoreContainer">
+          <EntitySet Name="__RefactorLog" EntityType="Self.__RefactorLog" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="AccountStatus" EntityType="Self.AccountStatus" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="AccountType" EntityType="Self.AccountType" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="AreaCode" EntityType="Self.AreaCode" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="CityCode" EntityType="Self.CityCode" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ClientRentSetting" EntityType="Self.ClientRentSetting" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ClientRentTransactionRecord" EntityType="Self.ClientRentTransactionRecord" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Clients" EntityType="Self.Clients" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Devices" EntityType="Self.Devices" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="DevicesClientsRegister" EntityType="Self.DevicesClientsRegister" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="DeviceTransaction" EntityType="Self.DeviceTransaction" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="DeviceType" EntityType="Self.DeviceType" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ManagementStatus" EntityType="Self.ManagementStatus" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Managers" EntityType="Self.Managers" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ManagersLocations" EntityType="Self.ManagersLocations" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Picture" EntityType="Self.Picture" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="StoreLocations" EntityType="Self.StoreLocations" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="StoreLocationType" EntityType="Self.StoreLocationType" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TaskLogs" EntityType="Self.TaskLogs" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="UseStatusType" EntityType="Self.UseStatusType" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_ClientRentSetting_ClientId" Association="Self.FK_ClientRentSetting_ClientId">
+            <End Role="Clients" EntitySet="Clients" />
+            <End Role="ClientRentSetting" EntitySet="ClientRentSetting" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Clients_Clients1" Association="Self.FK_Clients_Clients1">
+            <End Role="Clients" EntitySet="Clients" />
+            <End Role="Clients1" EntitySet="Clients" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Devices_LocationId" Association="Self.FK_Devices_LocationId">
+            <End Role="StoreLocations" EntitySet="StoreLocations" />
+            <End Role="Devices" EntitySet="Devices" />
+          </AssociationSet>
+          <AssociationSet Name="FK_DevicesClientsRegister_Clients" Association="Self.FK_DevicesClientsRegister_Clients">
+            <End Role="Clients" EntitySet="Clients" />
+            <End Role="DevicesClientsRegister" EntitySet="DevicesClientsRegister" />
+          </AssociationSet>
+          <AssociationSet Name="FK_DevicesClientsRegister_Devices" Association="Self.FK_DevicesClientsRegister_Devices">
+            <End Role="Devices" EntitySet="Devices" />
+            <End Role="DevicesClientsRegister" EntitySet="DevicesClientsRegister" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Managers_ClientId" Association="Self.FK_Managers_ClientId">
+            <End Role="Clients" EntitySet="Clients" />
+            <End Role="Managers" EntitySet="Managers" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ManagersLocations_LocationId" Association="Self.FK_ManagersLocations_LocationId">
+            <End Role="StoreLocations" EntitySet="StoreLocations" />
+            <End Role="ManagersLocations" EntitySet="ManagersLocations" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ManagersLocations_ManagerId" Association="Self.FK_ManagersLocations_ManagerId">
+            <End Role="Managers" EntitySet="Managers" />
+            <End Role="ManagersLocations" EntitySet="ManagersLocations" />
+          </AssociationSet>
+          <AssociationSet Name="FK_StoreLocations_LocationId" Association="Self.FK_StoreLocations_LocationId">
+            <End Role="StoreLocations" EntitySet="StoreLocations" />
+            <End Role="Picture" EntitySet="Picture" />
+          </AssociationSet>
+          <AssociationSet Name="FK_StroeLocations_AreaCode" Association="Self.FK_StroeLocations_AreaCode">
+            <End Role="AreaCode" EntitySet="AreaCode" />
+            <End Role="StoreLocations" EntitySet="StoreLocations" />
+          </AssociationSet>
+          <AssociationSet Name="FK_StroeLocations_CityCode" Association="Self.FK_StroeLocations_CityCode">
+            <End Role="CityCode" EntitySet="CityCode" />
+            <End Role="StoreLocations" EntitySet="StoreLocations" />
+          </AssociationSet>
+          <AssociationSet Name="FK_StroeLocations_LocationTypeId" Association="Self.FK_StroeLocations_LocationTypeId">
+            <End Role="StoreLocationType" EntitySet="StoreLocationType" />
+            <End Role="StoreLocations" EntitySet="StoreLocations" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="BINODATA_IOT_COCOMAModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="C__RefactorLog">
+          <Key>
+            <PropertyRef Name="OperationKey" />
+          </Key>
+          <Property Name="OperationKey" Type="Guid" Nullable="false" />
+        </EntityType>
+        <EntityType Name="AccountStatus">
+          <Key>
+            <PropertyRef Name="AccountStatusId" />
+          </Key>
+          <Property Name="AccountStatusId" Type="Int32" Nullable="false" />
+          <Property Name="AccountStatusName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="Clients">
+          <Key>
+            <PropertyRef Name="ClientId" />
+          </Key>
+          <Property Name="ClientId" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ClientGUID" Type="Guid" />
+          <Property Name="TaxId" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ClientAliasesName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Telephone" Type="String" MaxLength="15" FixedLength="false" Unicode="true" />
+          <Property Name="Fax" Type="String" MaxLength="15" FixedLength="false" Unicode="true" />
+          <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Layer" Type="Int32" Nullable="false" />
+          <Property Name="ClientType" Type="String" MaxLength="30" FixedLength="false" Unicode="true" />
+          <Property Name="Memo" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="ParentClientId" Type="Int64" />
+          <Property Name="Creator" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="CreateDateTime" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="Updator" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="UpdateDateTime" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="Clients1" Relationship="Self.FK_Clients_Clients1" FromRole="Clients" ToRole="Clients1" />
+          <NavigationProperty Name="Clients2" Relationship="Self.FK_Clients_Clients1" FromRole="Clients1" ToRole="Clients" />
+          <NavigationProperty Name="Managers" Relationship="Self.FK_Managers_ClientId" FromRole="Clients" ToRole="Managers" />
+          <NavigationProperty Name="Devices" Relationship="Self.DevicesClientsRegister" FromRole="Clients" ToRole="Devices" />
+          <NavigationProperty Name="ClientRentSetting" Relationship="BINODATA_IOT_COCOMAModel.FK_ClientRentSetting_ClientId" FromRole="Clients" ToRole="ClientRentSetting" />
+        </EntityType>
+        <EntityType Name="Devices">
+          <Key>
+            <PropertyRef Name="DeviceId" />
+          </Key>
+          <Property Name="DeviceId" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="DeviceGUID" Type="Guid" />
+          <Property Name="DeviceContractNumber" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="DeviceMacAddress" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="DeviceTypeId" Type="Int32" />
+          <Property Name="Memo" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="ActivateStatus" Type="Boolean" Nullable="false" />
+          <Property Name="UseStatusId" Type="Int32" />
+          <Property Name="SoftwareUpdateVersionId" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Creator" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="CreateDateTime" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="Updator" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="UpdateDateTime" Type="DateTime" Precision="3" />
+          <Property Name="LocationId" Type="Int64" />
+          <NavigationProperty Name="Clients" Relationship="Self.DevicesClientsRegister" FromRole="Devices" ToRole="Clients" />
+          <NavigationProperty Name="StoreLocations" Relationship="BINODATA_IOT_COCOMAModel.FK_Devices_LocationId" FromRole="Devices" ToRole="StoreLocations" />
+        </EntityType>
+        <EntityType Name="DeviceTransaction">
+          <Key>
+            <PropertyRef Name="TransactionId" />
+          </Key>
+          <Property Name="TransactionId" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="DeviceId" Type="Int64" Nullable="false" />
+          <Property Name="DeviceMacAddress" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="TransactionType" Type="Int32" Nullable="false" />
+          <Property Name="TransactionYear" Type="Int32" Nullable="false" />
+          <Property Name="TransactionMonth" Type="Int32" Nullable="false" />
+          <Property Name="TransactionDay" Type="Int32" Nullable="false" />
+        </EntityType>
+        <EntityType Name="DeviceType">
+          <Key>
+            <PropertyRef Name="DeviceIdType" />
+          </Key>
+          <Property Name="DeviceIdType" Type="Int32" Nullable="false" />
+          <Property Name="DeviceTypeName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+        </EntityType>
+        <EntityType Name="ManagementStatus">
+          <Key>
+            <PropertyRef Name="ManagementStatusId" />
+          </Key>
+          <Property Name="ManagementStatusId" Type="Int32" Nullable="false" />
+          <Property Name="StatusDescription" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="Managers">
+          <Key>
+            <PropertyRef Name="ManagerId" />
+          </Key>
+          <Property Name="ManagerId" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ManagerGUID" Type="Guid" />
+          <Property Name="ClientId" Type="Int64" />
+          <Property Name="Account" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Mail" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Name" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="NickName" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="CellPhoneNumber" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="AccountType" Type="Int32" Nullable="false" />
+          <Property Name="AccountStatus" Type="Int32" Nullable="false" />
+          <Property Name="Role" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Creator" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="CreateDateTime" Type="DateTime" Precision="3" />
+          <Property Name="Updator" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="UpdateDateTime" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="Clients" Relationship="Self.FK_Managers_ClientId" FromRole="Managers" ToRole="Clients" />
+          <NavigationProperty Name="StoreLocations" Relationship="BINODATA_IOT_COCOMAModel.ManagersLocations" FromRole="Managers" ToRole="StoreLocations" />
+        </EntityType>
+        <EntityType Name="TaskLogs">
+          <Key>
+            <PropertyRef Name="TaskId" />
+          </Key>
+          <Property Name="TaskId" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="TaskType" Type="Int32" Nullable="false" />
+          <Property Name="LogContent" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="DeviceId" Type="Int64" />
+          <Property Name="DeviceMacAddress" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="MemberAccount" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="TaskStatusCode" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="CreateDateTime" Type="String" MaxLength="10" FixedLength="true" Unicode="true" />
+        </EntityType>
+        <EntityType Name="UseStatusType">
+          <Key>
+            <PropertyRef Name="UseStatusId" />
+          </Key>
+          <Property Name="UseStatusId" Type="Int32" Nullable="false" />
+          <Property Name="UseStatusDescription" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+        </EntityType>
+        <Association Name="FK_Clients_Clients1">
+          <End Role="Clients" Type="Self.Clients" Multiplicity="0..1" />
+          <End Role="Clients1" Type="Self.Clients" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Clients">
+              <PropertyRef Name="ClientId" />
+            </Principal>
+            <Dependent Role="Clients1">
+              <PropertyRef Name="ParentClientId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Managers_ClientId">
+          <End Role="Clients" Type="Self.Clients" Multiplicity="0..1" />
+          <End Role="Managers" Type="Self.Managers" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Clients">
+              <PropertyRef Name="ClientId" />
+            </Principal>
+            <Dependent Role="Managers">
+              <PropertyRef Name="ClientId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="DevicesClientsRegister">
+          <End Role="Clients" Type="Self.Clients" Multiplicity="*" />
+          <End Role="Devices" Type="Self.Devices" Multiplicity="*" />
+        </Association>
+        <EntityContainer Name="BINODATA_IOT_COCOMAEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="C__RefactorLog" EntityType="Self.C__RefactorLog" />
+          <EntitySet Name="AccountStatus" EntityType="Self.AccountStatus" />
+          <EntitySet Name="Clients" EntityType="Self.Clients" />
+          <EntitySet Name="Devices" EntityType="Self.Devices" />
+          <EntitySet Name="DeviceTransaction" EntityType="Self.DeviceTransaction" />
+          <EntitySet Name="DeviceType" EntityType="Self.DeviceType" />
+          <EntitySet Name="ManagementStatus" EntityType="Self.ManagementStatus" />
+          <EntitySet Name="Managers" EntityType="Self.Managers" />
+          <EntitySet Name="TaskLogs" EntityType="Self.TaskLogs" />
+          <EntitySet Name="UseStatusType" EntityType="Self.UseStatusType" />
+          <AssociationSet Name="FK_Clients_Clients1" Association="Self.FK_Clients_Clients1">
+            <End Role="Clients" EntitySet="Clients" />
+            <End Role="Clients1" EntitySet="Clients" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Managers_ClientId" Association="Self.FK_Managers_ClientId">
+            <End Role="Clients" EntitySet="Clients" />
+            <End Role="Managers" EntitySet="Managers" />
+          </AssociationSet>
+          <AssociationSet Name="DevicesClientsRegister" Association="Self.DevicesClientsRegister">
+            <End Role="Clients" EntitySet="Clients" />
+            <End Role="Devices" EntitySet="Devices" />
+          </AssociationSet>
+          <EntitySet Name="ClientRentTransactionRecord" EntityType="BINODATA_IOT_COCOMAModel.ClientRentTransactionRecord" />
+          <EntitySet Name="ClientRentSetting" EntityType="BINODATA_IOT_COCOMAModel.ClientRentSetting" />
+          <AssociationSet Name="FK_ClientRentSetting_ClientId" Association="BINODATA_IOT_COCOMAModel.FK_ClientRentSetting_ClientId">
+            <End Role="Clients" EntitySet="Clients" />
+            <End Role="ClientRentSetting" EntitySet="ClientRentSetting" />
+          </AssociationSet>
+          <EntitySet Name="Picture" EntityType="BINODATA_IOT_COCOMAModel.Picture" />
+          <EntitySet Name="StoreLocationType" EntityType="BINODATA_IOT_COCOMAModel.StoreLocationType" />
+          <EntitySet Name="AreaCode" EntityType="BINODATA_IOT_COCOMAModel.AreaCode" />
+          <EntitySet Name="CityCode" EntityType="BINODATA_IOT_COCOMAModel.CityCode" />
+          <EntitySet Name="AccountType" EntityType="BINODATA_IOT_COCOMAModel.AccountType" />
+          <EntitySet Name="StoreLocations" EntityType="BINODATA_IOT_COCOMAModel.StoreLocations" />
+          <AssociationSet Name="FK_StroeLocations_AreaCode" Association="BINODATA_IOT_COCOMAModel.FK_StroeLocations_AreaCode">
+            <End Role="AreaCode" EntitySet="AreaCode" />
+            <End Role="StoreLocations" EntitySet="StoreLocations" />
+          </AssociationSet>
+          <AssociationSet Name="FK_StroeLocations_CityCode" Association="BINODATA_IOT_COCOMAModel.FK_StroeLocations_CityCode">
+            <End Role="CityCode" EntitySet="CityCode" />
+            <End Role="StoreLocations" EntitySet="StoreLocations" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Devices_LocationId" Association="BINODATA_IOT_COCOMAModel.FK_Devices_LocationId">
+            <End Role="StoreLocations" EntitySet="StoreLocations" />
+            <End Role="Devices" EntitySet="Devices" />
+          </AssociationSet>
+          <AssociationSet Name="FK_StoreLocations_LocationId" Association="BINODATA_IOT_COCOMAModel.FK_StoreLocations_LocationId">
+            <End Role="StoreLocations" EntitySet="StoreLocations" />
+            <End Role="Picture" EntitySet="Picture" />
+          </AssociationSet>
+          <AssociationSet Name="FK_StroeLocations_LocationTypeId" Association="BINODATA_IOT_COCOMAModel.FK_StroeLocations_LocationTypeId">
+            <End Role="StoreLocationType" EntitySet="StoreLocationType" />
+            <End Role="StoreLocations" EntitySet="StoreLocations" />
+          </AssociationSet>
+          <AssociationSet Name="ManagersLocations" Association="BINODATA_IOT_COCOMAModel.ManagersLocations">
+            <End Role="StoreLocations" EntitySet="StoreLocations" />
+            <End Role="Managers" EntitySet="Managers" />
+          </AssociationSet>
+          </EntityContainer>
+        <EntityType Name="ClientRentTransactionRecord">
+          <Key>
+            <PropertyRef Name="TransactionId" />
+          </Key>
+          <Property Name="TransactionId" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ClientId" Type="Int64" Nullable="false" />
+          <Property Name="Price" Type="Int32" Nullable="false" />
+          <Property Name="FinalMonthlyPayDay" Type="Int32" Nullable="false" />
+          <Property Name="PayMonth" Type="Int32" />
+          <Property Name="PayDay" Type="Int32" />
+          <Property Name="PayYear" Type="Int32" />
+          <Property Name="CreateDateTime" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="UpdateDateTime" Type="DateTime" Precision="3" />
+          <Property Name="PayStatus" Type="Int32" Nullable="false" />
+        </EntityType>
+        <EntityType Name="ClientRentSetting">
+          <Key>
+            <PropertyRef Name="ClientId" />
+          </Key>
+          <Property Name="ClientId" Type="Int64" Nullable="false" />
+          <Property Name="FinalMonthlyPayDay" Type="Int32" Nullable="false" />
+          <Property Name="PayTWD" Type="Int32" Nullable="false" />
+          <Property Name="PayType" Type="Int32" />
+          <Property Name="CreateDateTime" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="UpdateDateTime" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="Clients" Relationship="BINODATA_IOT_COCOMAModel.FK_ClientRentSetting_ClientId" FromRole="ClientRentSetting" ToRole="Clients" />
+        </EntityType>
+        <Association Name="FK_ClientRentSetting_ClientId">
+          <End Type="BINODATA_IOT_COCOMAModel.Clients" Role="Clients" Multiplicity="1" />
+          <End Type="BINODATA_IOT_COCOMAModel.ClientRentSetting" Role="ClientRentSetting" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="Clients">
+              <PropertyRef Name="ClientId" />
+            </Principal>
+            <Dependent Role="ClientRentSetting">
+              <PropertyRef Name="ClientId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="Picture">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="LocationId" Type="Int64" />
+          <Property Name="FileName" Type="String" Nullable="false" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="CreateDateTime" Type="DateTime" Nullable="false" Precision="3" />
+          <NavigationProperty Name="StoreLocations" Relationship="BINODATA_IOT_COCOMAModel.FK_StoreLocations_LocationId" FromRole="Picture" ToRole="StoreLocations" />
+        </EntityType>
+        <EntityType Name="StoreLocationType">
+          <Key>
+            <PropertyRef Name="LocationType" />
+          </Key>
+          <Property Name="LocationType" Type="Int32" Nullable="false" />
+          <Property Name="LocationTypeName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="StoreLocations" Relationship="BINODATA_IOT_COCOMAModel.FK_StroeLocations_LocationTypeId" FromRole="StoreLocationType" ToRole="StoreLocations" />
+        </EntityType>
+        <EntityType Name="AreaCode">
+          <Key>
+            <PropertyRef Name="AreaCode1" />
+          </Key>
+          <Property Name="AreaCode1" Type="Int32" Nullable="false" />
+          <Property Name="AreaCodeName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="StoreLocations" Relationship="BINODATA_IOT_COCOMAModel.FK_StroeLocations_AreaCode" FromRole="AreaCode" ToRole="StoreLocations" />
+        </EntityType>
+        <EntityType Name="CityCode">
+          <Key>
+            <PropertyRef Name="CityCode1" />
+          </Key>
+          <Property Name="CityCode1" Type="Int32" Nullable="false" />
+          <Property Name="CityCodeName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="StoreLocations" Relationship="BINODATA_IOT_COCOMAModel.FK_StroeLocations_CityCode" FromRole="CityCode" ToRole="StoreLocations" />
+        </EntityType>
+        <EntityType Name="AccountType">
+          <Key>
+            <PropertyRef Name="AccountTypeId" />
+          </Key>
+          <Property Name="AccountTypeId" Type="Int32" Nullable="false" />
+          <Property Name="AccountTypeName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="StoreLocations">
+          <Key>
+            <PropertyRef Name="LocationId" />
+          </Key>
+          <Property Name="LocationId" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="LocationGUID" Type="Guid" />
+          <Property Name="LocationCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="City" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="Town" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="BusinessHours" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="LocationAddress" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Longitude" Type="Double" />
+          <Property Name="Latitude" Type="Double" />
+          <Property Name="Memo" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="ConfigDiagramURL" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="IsBinding" Type="Boolean" Nullable="false" />
+          <Property Name="Creator" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="CreateDateTime" Type="DateTime" Precision="3" />
+          <Property Name="Updator" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="UpdateDateTime" Type="DateTime" Precision="3" />
+          <Property Name="Telephone" Type="String" MaxLength="15" FixedLength="false" Unicode="true" />
+          <Property Name="LocationTypeId" Type="Int32" />
+          <Property Name="CityCode" Type="Int32" />
+          <Property Name="AreaCode" Type="Int32" />
+          <NavigationProperty Name="AreaCode1" Relationship="BINODATA_IOT_COCOMAModel.FK_StroeLocations_AreaCode" FromRole="StoreLocations" ToRole="AreaCode" />
+          <NavigationProperty Name="CityCode1" Relationship="BINODATA_IOT_COCOMAModel.FK_StroeLocations_CityCode" FromRole="StoreLocations" ToRole="CityCode" />
+          <NavigationProperty Name="Devices" Relationship="BINODATA_IOT_COCOMAModel.FK_Devices_LocationId" FromRole="StoreLocations" ToRole="Devices" />
+          <NavigationProperty Name="Picture" Relationship="BINODATA_IOT_COCOMAModel.FK_StoreLocations_LocationId" FromRole="StoreLocations" ToRole="Picture" />
+          <NavigationProperty Name="StoreLocationType" Relationship="BINODATA_IOT_COCOMAModel.FK_StroeLocations_LocationTypeId" FromRole="StoreLocations" ToRole="StoreLocationType" />
+          <NavigationProperty Name="Managers" Relationship="BINODATA_IOT_COCOMAModel.ManagersLocations" FromRole="StoreLocations" ToRole="Managers" />
+        </EntityType>
+        <Association Name="FK_StroeLocations_AreaCode">
+          <End Type="BINODATA_IOT_COCOMAModel.AreaCode" Role="AreaCode" Multiplicity="0..1" />
+          <End Type="BINODATA_IOT_COCOMAModel.StoreLocations" Role="StoreLocations" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AreaCode">
+              <PropertyRef Name="AreaCode1" />
+            </Principal>
+            <Dependent Role="StoreLocations">
+              <PropertyRef Name="AreaCode" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_StroeLocations_CityCode">
+          <End Type="BINODATA_IOT_COCOMAModel.CityCode" Role="CityCode" Multiplicity="0..1" />
+          <End Type="BINODATA_IOT_COCOMAModel.StoreLocations" Role="StoreLocations" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CityCode">
+              <PropertyRef Name="CityCode1" />
+            </Principal>
+            <Dependent Role="StoreLocations">
+              <PropertyRef Name="CityCode" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Devices_LocationId">
+          <End Type="BINODATA_IOT_COCOMAModel.StoreLocations" Role="StoreLocations" Multiplicity="0..1" />
+          <End Type="BINODATA_IOT_COCOMAModel.Devices" Role="Devices" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="StoreLocations">
+              <PropertyRef Name="LocationId" />
+            </Principal>
+            <Dependent Role="Devices">
+              <PropertyRef Name="LocationId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_StoreLocations_LocationId">
+          <End Type="BINODATA_IOT_COCOMAModel.StoreLocations" Role="StoreLocations" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="BINODATA_IOT_COCOMAModel.Picture" Role="Picture" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="StoreLocations">
+              <PropertyRef Name="LocationId" />
+            </Principal>
+            <Dependent Role="Picture">
+              <PropertyRef Name="LocationId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_StroeLocations_LocationTypeId">
+          <End Type="BINODATA_IOT_COCOMAModel.StoreLocationType" Role="StoreLocationType" Multiplicity="0..1" />
+          <End Type="BINODATA_IOT_COCOMAModel.StoreLocations" Role="StoreLocations" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="StoreLocationType">
+              <PropertyRef Name="LocationType" />
+            </Principal>
+            <Dependent Role="StoreLocations">
+              <PropertyRef Name="LocationTypeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="ManagersLocations">
+          <End Type="BINODATA_IOT_COCOMAModel.StoreLocations" Role="StoreLocations" Multiplicity="*" />
+          <End Type="BINODATA_IOT_COCOMAModel.Managers" Role="Managers" Multiplicity="*" />
+        </Association>
+        </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="BINODATA_IOT_COCOMAModelStoreContainer" CdmEntityContainer="BINODATA_IOT_COCOMAEntities">
+          <EntitySetMapping Name="C__RefactorLog">
+            <EntityTypeMapping TypeName="BINODATA_IOT_COCOMAModel.C__RefactorLog">
+              <MappingFragment StoreEntitySet="__RefactorLog">
+                <ScalarProperty Name="OperationKey" ColumnName="OperationKey" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="AccountStatus">
+            <EntityTypeMapping TypeName="BINODATA_IOT_COCOMAModel.AccountStatus">
+              <MappingFragment StoreEntitySet="AccountStatus">
+                <ScalarProperty Name="AccountStatusId" ColumnName="AccountStatusId" />
+                <ScalarProperty Name="AccountStatusName" ColumnName="AccountStatusName" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Clients">
+            <EntityTypeMapping TypeName="BINODATA_IOT_COCOMAModel.Clients">
+              <MappingFragment StoreEntitySet="Clients">
+                <ScalarProperty Name="ClientId" ColumnName="ClientId" />
+                <ScalarProperty Name="ClientGUID" ColumnName="ClientGUID" />
+                <ScalarProperty Name="TaxId" ColumnName="TaxId" />
+                <ScalarProperty Name="ClientAliasesName" ColumnName="ClientAliasesName" />
+                <ScalarProperty Name="Telephone" ColumnName="Telephone" />
+                <ScalarProperty Name="Fax" ColumnName="Fax" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Layer" ColumnName="Layer" />
+                <ScalarProperty Name="ClientType" ColumnName="ClientType" />
+                <ScalarProperty Name="Memo" ColumnName="Memo" />
+                <ScalarProperty Name="ParentClientId" ColumnName="ParentClientId" />
+                <ScalarProperty Name="Creator" ColumnName="Creator" />
+                <ScalarProperty Name="CreateDateTime" ColumnName="CreateDateTime" />
+                <ScalarProperty Name="Updator" ColumnName="Updator" />
+                <ScalarProperty Name="UpdateDateTime" ColumnName="UpdateDateTime" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Devices">
+            <EntityTypeMapping TypeName="BINODATA_IOT_COCOMAModel.Devices">
+              <MappingFragment StoreEntitySet="Devices">
+                <ScalarProperty Name="DeviceId" ColumnName="DeviceId" />
+                <ScalarProperty Name="DeviceGUID" ColumnName="DeviceGUID" />
+                <ScalarProperty Name="DeviceContractNumber" ColumnName="DeviceContractNumber" />
+                <ScalarProperty Name="DeviceMacAddress" ColumnName="DeviceMacAddress" />
+                <ScalarProperty Name="DeviceTypeId" ColumnName="DeviceTypeId" />
+                <ScalarProperty Name="Memo" ColumnName="Memo" />
+                <ScalarProperty Name="ActivateStatus" ColumnName="ActivateStatus" />
+                <ScalarProperty Name="UseStatusId" ColumnName="UseStatusId" />
+                <ScalarProperty Name="SoftwareUpdateVersionId" ColumnName="SoftwareUpdateVersionId" />
+                <ScalarProperty Name="Creator" ColumnName="Creator" />
+                <ScalarProperty Name="CreateDateTime" ColumnName="CreateDateTime" />
+                <ScalarProperty Name="Updator" ColumnName="Updator" />
+                <ScalarProperty Name="UpdateDateTime" ColumnName="UpdateDateTime" />
+                <ScalarProperty Name="LocationId" ColumnName="LocationId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="DeviceTransaction">
+            <EntityTypeMapping TypeName="BINODATA_IOT_COCOMAModel.DeviceTransaction">
+              <MappingFragment StoreEntitySet="DeviceTransaction">
+                <ScalarProperty Name="TransactionId" ColumnName="TransactionId" />
+                <ScalarProperty Name="DeviceId" ColumnName="DeviceId" />
+                <ScalarProperty Name="DeviceMacAddress" ColumnName="DeviceMacAddress" />
+                <ScalarProperty Name="TransactionType" ColumnName="TransactionType" />
+                <ScalarProperty Name="TransactionYear" ColumnName="TransactionYear" />
+                <ScalarProperty Name="TransactionMonth" ColumnName="TransactionMonth" />
+                <ScalarProperty Name="TransactionDay" ColumnName="TransactionDay" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="DeviceType">
+            <EntityTypeMapping TypeName="BINODATA_IOT_COCOMAModel.DeviceType">
+              <MappingFragment StoreEntitySet="DeviceType">
+                <ScalarProperty Name="DeviceIdType" ColumnName="DeviceIdType" />
+                <ScalarProperty Name="DeviceTypeName" ColumnName="DeviceTypeName" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ManagementStatus">
+            <EntityTypeMapping TypeName="BINODATA_IOT_COCOMAModel.ManagementStatus">
+              <MappingFragment StoreEntitySet="ManagementStatus">
+                <ScalarProperty Name="ManagementStatusId" ColumnName="ManagementStatusId" />
+                <ScalarProperty Name="StatusDescription" ColumnName="StatusDescription" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Managers">
+            <EntityTypeMapping TypeName="BINODATA_IOT_COCOMAModel.Managers">
+              <MappingFragment StoreEntitySet="Managers">
+                <ScalarProperty Name="ManagerId" ColumnName="ManagerId" />
+                <ScalarProperty Name="ManagerGUID" ColumnName="ManagerGUID" />
+                <ScalarProperty Name="ClientId" ColumnName="ClientId" />
+                <ScalarProperty Name="Account" ColumnName="Account" />
+                <ScalarProperty Name="Mail" ColumnName="Mail" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="NickName" ColumnName="NickName" />
+                <ScalarProperty Name="CellPhoneNumber" ColumnName="CellPhoneNumber" />
+                <ScalarProperty Name="AccountType" ColumnName="AccountType" />
+                <ScalarProperty Name="AccountStatus" ColumnName="AccountStatus" />
+                <ScalarProperty Name="Role" ColumnName="Role" />
+                <ScalarProperty Name="Creator" ColumnName="Creator" />
+                <ScalarProperty Name="CreateDateTime" ColumnName="CreateDateTime" />
+                <ScalarProperty Name="Updator" ColumnName="Updator" />
+                <ScalarProperty Name="UpdateDateTime" ColumnName="UpdateDateTime" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TaskLogs">
+            <EntityTypeMapping TypeName="BINODATA_IOT_COCOMAModel.TaskLogs">
+              <MappingFragment StoreEntitySet="TaskLogs">
+                <ScalarProperty Name="TaskId" ColumnName="TaskId" />
+                <ScalarProperty Name="TaskType" ColumnName="TaskType" />
+                <ScalarProperty Name="LogContent" ColumnName="LogContent" />
+                <ScalarProperty Name="DeviceId" ColumnName="DeviceId" />
+                <ScalarProperty Name="DeviceMacAddress" ColumnName="DeviceMacAddress" />
+                <ScalarProperty Name="MemberAccount" ColumnName="MemberAccount" />
+                <ScalarProperty Name="TaskStatusCode" ColumnName="TaskStatusCode" />
+                <ScalarProperty Name="CreateDateTime" ColumnName="CreateDateTime" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="UseStatusType">
+            <EntityTypeMapping TypeName="BINODATA_IOT_COCOMAModel.UseStatusType">
+              <MappingFragment StoreEntitySet="UseStatusType">
+                <ScalarProperty Name="UseStatusId" ColumnName="UseStatusId" />
+                <ScalarProperty Name="UseStatusDescription" ColumnName="UseStatusDescription" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <AssociationSetMapping Name="DevicesClientsRegister" TypeName="BINODATA_IOT_COCOMAModel.DevicesClientsRegister" StoreEntitySet="DevicesClientsRegister">
+            <EndProperty Name="Clients">
+              <ScalarProperty Name="ClientId" ColumnName="RClientId" />
+            </EndProperty>
+            <EndProperty Name="Devices">
+              <ScalarProperty Name="DeviceId" ColumnName="RDeviceId" />
+            </EndProperty>
+          </AssociationSetMapping>
+          <EntitySetMapping Name="ClientRentTransactionRecord">
+            <EntityTypeMapping TypeName="BINODATA_IOT_COCOMAModel.ClientRentTransactionRecord">
+              <MappingFragment StoreEntitySet="ClientRentTransactionRecord">
+                <ScalarProperty Name="PayStatus" ColumnName="PayStatus" />
+                <ScalarProperty Name="UpdateDateTime" ColumnName="UpdateDateTime" />
+                <ScalarProperty Name="CreateDateTime" ColumnName="CreateDateTime" />
+                <ScalarProperty Name="PayYear" ColumnName="PayYear" />
+                <ScalarProperty Name="PayDay" ColumnName="PayDay" />
+                <ScalarProperty Name="PayMonth" ColumnName="PayMonth" />
+                <ScalarProperty Name="FinalMonthlyPayDay" ColumnName="FinalMonthlyPayDay" />
+                <ScalarProperty Name="Price" ColumnName="Price" />
+                <ScalarProperty Name="ClientId" ColumnName="ClientId" />
+                <ScalarProperty Name="TransactionId" ColumnName="TransactionId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ClientRentSetting">
+            <EntityTypeMapping TypeName="BINODATA_IOT_COCOMAModel.ClientRentSetting">
+              <MappingFragment StoreEntitySet="ClientRentSetting">
+                <ScalarProperty Name="UpdateDateTime" ColumnName="UpdateDateTime" />
+                <ScalarProperty Name="CreateDateTime" ColumnName="CreateDateTime" />
+                <ScalarProperty Name="PayType" ColumnName="PayType" />
+                <ScalarProperty Name="PayTWD" ColumnName="PayTWD" />
+                <ScalarProperty Name="FinalMonthlyPayDay" ColumnName="FinalMonthlyPayDay" />
+                <ScalarProperty Name="ClientId" ColumnName="ClientId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Picture">
+            <EntityTypeMapping TypeName="BINODATA_IOT_COCOMAModel.Picture">
+              <MappingFragment StoreEntitySet="Picture">
+                <ScalarProperty Name="CreateDateTime" ColumnName="CreateDateTime" />
+                <ScalarProperty Name="FileName" ColumnName="FileName" />
+                <ScalarProperty Name="LocationId" ColumnName="LocationId" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="StoreLocationType">
+            <EntityTypeMapping TypeName="BINODATA_IOT_COCOMAModel.StoreLocationType">
+              <MappingFragment StoreEntitySet="StoreLocationType">
+                <ScalarProperty Name="LocationTypeName" ColumnName="LocationTypeName" />
+                <ScalarProperty Name="LocationType" ColumnName="LocationType" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="AreaCode">
+            <EntityTypeMapping TypeName="BINODATA_IOT_COCOMAModel.AreaCode">
+              <MappingFragment StoreEntitySet="AreaCode">
+                <ScalarProperty Name="AreaCodeName" ColumnName="AreaCodeName" />
+                <ScalarProperty Name="AreaCode1" ColumnName="AreaCode" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CityCode">
+            <EntityTypeMapping TypeName="BINODATA_IOT_COCOMAModel.CityCode">
+              <MappingFragment StoreEntitySet="CityCode">
+                <ScalarProperty Name="CityCodeName" ColumnName="CityCodeName" />
+                <ScalarProperty Name="CityCode1" ColumnName="CityCode" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="AccountType">
+            <EntityTypeMapping TypeName="BINODATA_IOT_COCOMAModel.AccountType">
+              <MappingFragment StoreEntitySet="AccountType">
+                <ScalarProperty Name="AccountTypeName" ColumnName="AccountTypeName" />
+                <ScalarProperty Name="AccountTypeId" ColumnName="AccountTypeId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="StoreLocations">
+            <EntityTypeMapping TypeName="BINODATA_IOT_COCOMAModel.StoreLocations">
+              <MappingFragment StoreEntitySet="StoreLocations">
+                <ScalarProperty Name="AreaCode" ColumnName="AreaCode" />
+                <ScalarProperty Name="CityCode" ColumnName="CityCode" />
+                <ScalarProperty Name="LocationTypeId" ColumnName="LocationTypeId" />
+                <ScalarProperty Name="Telephone" ColumnName="Telephone" />
+                <ScalarProperty Name="UpdateDateTime" ColumnName="UpdateDateTime" />
+                <ScalarProperty Name="Updator" ColumnName="Updator" />
+                <ScalarProperty Name="CreateDateTime" ColumnName="CreateDateTime" />
+                <ScalarProperty Name="Creator" ColumnName="Creator" />
+                <ScalarProperty Name="IsBinding" ColumnName="IsBinding" />
+                <ScalarProperty Name="ConfigDiagramURL" ColumnName="ConfigDiagramURL" />
+                <ScalarProperty Name="Memo" ColumnName="Memo" />
+                <ScalarProperty Name="Latitude" ColumnName="Latitude" />
+                <ScalarProperty Name="Longitude" ColumnName="Longitude" />
+                <ScalarProperty Name="LocationAddress" ColumnName="LocationAddress" />
+                <ScalarProperty Name="BusinessHours" ColumnName="BusinessHours" />
+                <ScalarProperty Name="Town" ColumnName="Town" />
+                <ScalarProperty Name="City" ColumnName="City" />
+                <ScalarProperty Name="LocationCode" ColumnName="LocationCode" />
+                <ScalarProperty Name="LocationGUID" ColumnName="LocationGUID" />
+                <ScalarProperty Name="LocationId" ColumnName="LocationId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <AssociationSetMapping Name="ManagersLocations" TypeName="BINODATA_IOT_COCOMAModel.ManagersLocations" StoreEntitySet="ManagersLocations">
+            <EndProperty Name="Managers">
+              <ScalarProperty Name="ManagerId" ColumnName="RManagerId" />
+            </EndProperty>
+            <EndProperty Name="StoreLocations">
+              <ScalarProperty Name="LocationId" ColumnName="RLocationId" />
+            </EndProperty>
+          </AssociationSetMapping>
+          </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

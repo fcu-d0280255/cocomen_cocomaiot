@@ -1,0 +1,85 @@
+﻿@using Cocoma.ClawApp.Business.Models.Mall;
+@using Cocoma.ClawApp.Business.CoreBusiness.PrizeBusiness.ViewModel;
+@using Cocoma.ClawApp.ShoppingMall.Web.ViewModels.Prize;
+
+@{
+    ViewBag.Title = "Detail";
+
+    List<MallCatalog> prize_catalogs = Model != null ? Model.PrizeCatalogs : new List<MallCatalog>();
+    PrizeDetail detail = Model != null ? Model.PrizeDetail : null;
+    List<Photo> photos = detail != null ?
+                         detail.Photos.Select(m => new Photo
+                         {
+                             Id = Convert.ToInt64(m.Id),
+                             FileName = m.FileName,
+                             Src = Url.Action("Details", "Photo", new { filename = m.FileName, folder = "Prize" })
+                         })
+                                      .ToList() :
+                         new List<Photo>();
+}
+
+<h2>Detail</h2>
+@Html.ActionLink("<<", "List")<br />
+
+@if (detail == null)
+{
+    <label>Empty</label>
+}
+else
+{
+    <div>
+        <label>Catalog: </label><br />
+        <ul id="catalogs">
+            @foreach (var catalog in prize_catalogs)
+            {
+                <li id="@catalog.Id">
+                    <label>@catalog.NameCache</label>
+                </li>
+            }
+        </ul>
+    </div>
+    <hr />
+    <label>Id:</label><label>@detail.Id</label><br />
+    <label>Name:</label><label>@detail.Name</label><br />
+    <label>Description:</label><label>@detail.Description</label><br />
+    <label>Inventory:</label><label>@detail.Inventory</label><br />
+    <label>IsVoucher:</label><label>@detail.IsVoucher</label><br />
+    <label>IsPublic:</label><label>@detail.IsPublic</label><br />
+    <label>Price:</label><label>@detail.Price</label><br />
+    <label>ExtraFee:</label><label>@detail.ExtraFee</label><br />
+    <label>Specification:</label><label>@detail.Specification</label><br />
+    foreach (var photo in photos)
+    {
+        <div class="thumb" style="display: inline-block">
+            <a href="#modal-form-image-@photo.Id" data-toggle="modal"><img src=@photo.Src height="100" onerror="this.style.display='none'"></a>
+        </div>
+    }
+    foreach (var photo in photos)
+    {
+
+        <div id="modal-form-image-@photo.Id" class="modal fade" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-body">
+                        <div class="row">
+                            <div>
+                                <div class="ibox-content">
+                                    <form class="form-horizontal">
+                                        <img alt="image" class="img-responsive" src=@photo.Src style="display:block; margin:auto;">
+                                    </form>
+                                </div>
+                                <div class="text-center">
+                                    <button class="btn btn-w-m btn-primary" type="submit" data-dismiss="modal"><strong>關閉</strong></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <br />
+    }
+    <a href="@Url.Action("Edit", new { Id = @detail.Id })">
+        <input type="button" value="Edit" />
+    </a>
+}

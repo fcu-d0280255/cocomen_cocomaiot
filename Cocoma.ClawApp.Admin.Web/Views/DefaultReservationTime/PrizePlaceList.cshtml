@@ -1,0 +1,169 @@
+﻿@using Cocoma.ClawApp.Business.CoreBusiness.ReservationTimeBusiness.ViewModels
+
+@model List<PrizePlaceListViewModel>
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-10">
+        <h2>商品自取地點設定</h2>
+        <ol class="breadcrumb">
+            <li>
+                <a href="@Url.Action("Index", "Home")">首頁</a>
+            </li>
+            <li>
+                <a>商品自取地點設定</a>
+            </li>
+        </ol>
+    </div>
+</div>
+
+
+
+<div class="wrapper wrapper-content animated fadeInRight">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>商品自取地點設定</h5>
+                </div>
+                <div class="ibox-content">
+                    <div class="row">
+                        <div class="col-sm-1 m-b-xs">
+                            <button class="btn btn-primary" onclick="location.href='@Url.Action("PrizePlaceCreate")'"><i class="fa fa-plus"></i>&nbsp;新增</button>
+                        </div>
+                    </div>
+                    <div class="hr-line-dashed"></div>
+                    <table class="table table-striped table-bordered table-hover PrizePlaceDataTable">
+                        <thead>
+                            <tr>
+                                <th>編號</th>
+                                <th>商品獎項</th>
+                                <th>商品名稱</th>
+                                <th>兌換類型</th>
+                                <th>地點</th>
+                                <th>上下架</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>@item.Id</td>
+                                    <td>@item.PrizeTitle</td>
+                                    <td>@item.PrizeName</td>
+                                    <td>@item.PrizeRule</td>
+                                    <td>@item.PlaceName</td>
+                                    <td>@item.IsPulishString</td>
+
+                                    @if (item.IsPulish)
+                                    {
+                                        <td>
+                                            <a class="btn btn-block btn-circle" href="#modal-form-down-@item.Id" data-toggle="modal" title="下架">
+                                                <i class="fa fa-chevron-down"></i>
+                                            </a>
+                                        </td>
+                                    }
+                                    else
+                                    {
+                                        <td>
+                                            <a class="btn btn-block btn-circle" href="#modal-form-publish-@item.Id" data-toggle="modal" title="上架">
+                                                <i class="fa fa-chevron-up"></i>
+                                            </a>
+                                        </td>
+                                    }
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@foreach (var item in Model)
+{
+    if (item.IsPulish)
+    {
+        @DownDialog(item.Id)
+    }
+    else
+    {
+        @PublishDialog(item.Id)
+    }
+}
+
+@helper PublishDialog(long Id)
+{
+    <div id="modal-form-publish-@Id" class="modal fade" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <div class="row">
+                        <div>
+                            <h3 class="m-t-none m-b">是否上架?</h3>
+
+                            <form method="POST" action="@Url.Action("PrizeTooglePulish")" style="display:inline-block;">
+                                <input type="hidden" name="id" value="@Id">
+                                <button class="btn btn-sm btn-danger" type="submit"><strong>Yes</strong></button>
+                            </form>
+                            <button class="btn btn-sm btn-primary" type="submit" data-dismiss="modal"><strong>No</strong></button>
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+@helper DownDialog(long Id)
+{
+    <div id="modal-form-down-@Id" class="modal fade" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <div class="row">
+                        <div>
+                            <h3 class="m-t-none m-b">是否下架?</h3>
+
+                            <form method="POST" action="@Url.Action("PrizeTooglePulish")" style="display:inline-block;">
+                                <input type="hidden" name="id" value="@Id">
+                                <button class="btn btn-sm btn-danger" type="submit"><strong>Yes</strong></button>
+                            </form>
+                            <button class="btn btn-sm btn-primary" type="submit" data-dismiss="modal"><strong>No</strong></button>
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+@section Styles {
+    @Styles.Render("~/Content/plugins/dataTables/dataTablesStyles")
+}
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    @Scripts.Render("~/plugins/dataTables")
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $('.PrizePlaceDataTable').DataTable({
+                "pageLength": 50,
+                "order": [[1, "desc"]],
+            });
+        });
+    </script>
+}
+
+
+

@@ -1,0 +1,81 @@
+﻿@using Cocoma.ClawApp.Business.CoreBusiness.SharedRewardBusiness.ViewModels
+@model List<SharedRewardListViewModel>
+
+@{
+    ViewBag.Title = "分潤管理";
+}
+
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-10">
+        <h2>分潤管理</h2>
+        <ol class="breadcrumb">
+            <li>
+                <a href="@Url.Action("Index", "Home")">首頁</a>
+            </li>
+            <li class="active">
+                <strong>分潤管理</strong>
+            </li>
+        </ol>
+    </div>
+</div>
+
+
+<div class="wrapper wrapper-content animated fadeInRight">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>購買點數商品</h5>
+                </div>
+                <div class="ibox-content">
+                    
+                    <table class="table table-striped table-bordered table-hover dataTables-PocketPro">
+                        <thead>
+                            <tr>
+                                <th>經銷商層數</th>
+                                <th>經銷商分潤百分比</th>
+                                <th>上層經銷商分潤百分比</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                          @foreach (var item in Model)
+                            {
+                            <tr>
+                                <td>@item.TypeName</td>
+                                <td>@item.LayerSR</td>
+                                <td>@item.UpperLayerSR</td>
+                                <td>
+                                    <a class="btn btn-warning btn-circle" href="@Url.Action("Update", new { id = item.Id })"
+                                       data-toggle="tooltip" data-placement="bottom" title="修改資料">
+                                        <i class="fa fa-key"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                            }
+                        </tbody>
+                    </table>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    @Styles.Render("~/Content/plugins/dataTables/dataTablesStyles")
+}
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    @Scripts.Render("~/plugins/jeditable")
+    @Scripts.Render("~/plugins/dataTables")
+
+    <script type="text/javascript">
+        function writeLog(t) { try { console.log(t); } catch (e) { } }
+
+        $(document).ready(function () {
+            $('.dataTables-PocketPro').DataTable();
+        });
+    </script>
+}

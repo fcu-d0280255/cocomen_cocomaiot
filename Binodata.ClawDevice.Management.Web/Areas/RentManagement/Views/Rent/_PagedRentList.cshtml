@@ -1,0 +1,42 @@
+﻿@using Binodata.ClawDevice.Management.Business.CoreBusiness.RentBusiness.ViewModel
+@using PagedList
+@using PagedList.Mvc
+@model IPagedList<RentViewModel>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>@*<input type="checkbox" name="HeaderCheckbox" id="HeaderCheckbox">*@</th>
+            <th>全名</th>
+            <th>簡稱</th>
+            <th>系統收租</th>
+            <th>租金(元)</th>
+            <th>收租日</th>
+            <th>本期狀態</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (RentViewModel cModel in Model)
+        {
+            <tr>
+                <td>@*<input type="checkbox" name="checkboxs" value="">*@</td>
+                <td>@cModel.Name</td>
+                <td>@cModel.NickName</td>
+                <td>@(cModel.PayType == 1 ? "是" : "否")</td>
+                <td>@cModel.PayTWD</td>
+                <td>@cModel.FinalMonthlyPayDay</td>
+                <td>已收租</td>
+                <td>
+                    <a class="btn btn-primary btn-circle" href="@Url.Action("Detail", "Rent", new { Area = "RentManagement", Guid = cModel.Guid.ToString() })"
+                       data-toggle="tooltip" data-placement="bottom" title="詳細資料">
+                        <i class="fa fa-list"></i>
+                    </a>
+                </td>
+            </tr>
+        }
+        
+    </tbody>
+</table>
+
+@Html.PagedListPager(Model, page => Url.Action("RentListPartial", "Rent", new { page }))

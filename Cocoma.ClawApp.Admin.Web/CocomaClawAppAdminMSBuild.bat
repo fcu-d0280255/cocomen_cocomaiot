@@ -1,0 +1,1 @@
+msbuild "Cocoma.ClawApp.Admin.Web.csproj" /p:Configuration=Release /p:PublishProfile=CocomaAppAdmin /p:DeployOnBuild=True

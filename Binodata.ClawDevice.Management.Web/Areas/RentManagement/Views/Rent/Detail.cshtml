@@ -1,0 +1,125 @@
+﻿@model Binodata.ClawDevice.Management.Business.CoreBusiness.RentBusiness.ViewModel.DetailRentViewModel
+@{
+    ViewBag.Title = "Detail";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-10">
+        <h2>收租詳細資料</h2>
+        <ol class="breadcrumb">
+            <li>
+                <a href="@Url.Action("Dashboard_1", "Dashboards")">首頁</a>
+            </li>
+            <li>
+                <a>收租</a>
+            </li>
+            <li>
+                <a>收租詳細資料</a>
+            </li>
+        </ol>
+    </div>
+</div>
+
+<div class="wrapper wrapper-content animated fadeInRight">
+    <div class="ibox float-e-margins">
+        <div class="ibox-title">
+            <h5>收租詳細資料</h5>
+            <div class="ibox-tools">
+                <a class="collapse-link">
+                    <i class="fa fa-chevron-up"></i>
+                </a>
+            </div>
+        </div>
+        <div class="ibox-content">
+            <div class="row" style="@Html.Action("Enable", "Roles", new { roles = "管理者", Area = "ManagersManagement"})">
+                <div class="col-sm-5 m-b-xs">
+                    <a class="btn btn-primary" href="@Url.Action("Update", "Rent", new { Area = "RentManagement", Guid = Model.Guid.ToString()})">
+                        <i class="fa fa-pencil"></i>&nbsp;編輯
+                    </a>
+                </div>
+            </div>
+            <div class="hr-line-dashed" style="@Html.Action("Enable", "Roles", new { roles = "管理者", Area = "ManagersManagement"})"></div>
+            <div class="table-responsive">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>欄位名稱</th>
+                            <th>內容</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>全名</td>
+                            <td>@Model.Name</td>
+                        </tr>
+                        <tr>
+                            <td>簡稱</td>
+                            <td>@Model.NickName</td>
+                        </tr>
+                        <tr>
+                            <td>系統收租</td>
+                            <td>@(Model.PayType == 1 ? "是" : "否")</td>
+                        </tr>
+                        <tr>
+                            <td>租金(元)</td>
+                            <td>@Model.PayTWD</td>
+                        </tr>
+                        <tr>
+                            <td>收租日</td>
+                            <td>@Model.FinalMonthlyPayDay</td>
+                        </tr>
+                        <tr>
+                            <td>本期狀態</td>
+                            <td>已收租</td>
+                        </tr>
+                        <tr>
+                            <td>更新時間</td>
+                            <td>@Model.UpdateDateTime</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="ibox float-e-margins">
+        <div class="ibox-title">
+            <h5>繳款紀錄</h5>
+            <div class="ibox-tools">
+                <a class="collapse-link">
+                    <i class="fa fa-chevron-up"></i>
+                </a>
+            </div>
+        </div>
+        <div class="ibox-content">
+            <div class="table-responsive">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>繳款時間</th>
+                            <th>租金(元)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>2016/11/5</td>
+                            <td>10000</td>
+                        </tr>
+                        <tr>
+                            <td>2016/10/5</td>
+                            <td>10000</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="ibox-footer agile-detail">
+                <a class="btn btn-warning" href="@Url.Action("RentList", "Rent", new { Area = "RentManagement"})">
+                    <i class="fa fa-undo"></i>&nbsp;回列表頁
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+

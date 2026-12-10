@@ -1,0 +1,117 @@
+﻿@using Cocoma.ClawApp.Business.CoreBusiness.ExchangeRecordBusiness.ViewModel
+@model ExchangeUpdateStatusViewModel
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-10">
+        <h2>出貨狀態修改</h2>
+        <ol class="breadcrumb">
+            <li>
+                <a href="@Url.Action("Index", "Home")">首頁</a>
+            </li>
+            <li>
+                <a href="@Url.Action("Index", "ExchangeRecord")">兌獎紀錄</a>
+            </li>
+            <li class="active">
+                <strong>出貨狀態修改</strong>
+            </li>
+        </ol>
+    </div>
+</div>
+
+<div class="wrapper wrapper-content animated fadeInRight">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>出貨狀態修改</h5>
+                </div>
+                <div class="ibox-content">
+
+
+                    <form method="post" role="form" id="update_form" action="@Url.Action("UpdateExchangeStatus")" class="form-horizontal">
+                        @Html.AntiForgeryToken()
+
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label required">從</label>
+                            <div class="col-sm-10">
+                                @Html.TextBoxFor(m => m.LowerId, new { @class = "form-control", placeholder = "" })
+                                @Html.ValidationMessageFor(m => m.LowerId, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label required">到</label>
+                            <div class="col-sm-10">
+                                @Html.TextBoxFor(m => m.UpperId, new { @class = "form-control", placeholder = "" })
+                                @Html.ValidationMessageFor(m => m.UpperId, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label required">出貨狀態</label>
+                            <div class="col-sm-10">
+                                <select class="form-control m-b" name="Status">
+                                    @foreach (var status in ViewBag.StatusList)
+                                    {
+                                        <option value="@status.Value">@status.Key</option>
+                                    }
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label required">排除資料</label>
+                            <div class="col-sm-10">
+                                @*@Html.TextBoxFor(m => m.Condition, new { @class = "form-control", placeholder = "" })
+                                    @Html.ValidationMessageFor(m => m.Condition, "", new { @class = "text-danger" })*@
+                                <div class="checkbox-inline i-checks"><label>@Html.RadioButtonFor(model => model.Condition, 0) <i></i> 無</label></div>
+                                <div class="checkbox-inline i-checks"><label>@Html.RadioButtonFor(model => model.Condition, 1) <i></i> 僅修改準備中的宅配訂單</label></div>
+                                <div class="checkbox-inline i-checks"><label>@Html.RadioButtonFor(model => model.Condition, 2) <i></i> 僅修改出貨中的宅配訂單</label></div>
+                                <div class="checkbox-inline i-checks"><label>@Html.RadioButtonFor(model => model.Condition, 3) <i></i> 排除(核定取消、已經出貨、逾時未領)</label></div>
+
+                            </div>
+                        </div>
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+                            <label class="col-sm-12 control-label required">必填欄位</label>
+                            <div class="col-sm-4 col-sm-offset-2">
+                                <button class="btn btn-primary" type="submit" id="submitbtn">確定</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="ibox-footer agile-detail">
+                    <a class="btn btn-warning" href="@Url.Action("Index")">
+                        <i class="fa fa-undo"></i>&nbsp;回列表頁
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/jqueryval")
+    @Scripts.Render("~/plugins/vue")
+    <script>
+
+        (function ($) {
+
+            $('form').submit(function () {
+
+                var isvalidate = $("#update_form").valid();
+
+                if (isvalidate) {
+                    $("#submitbtn").text('請稍候...');
+                    $("#submitbtn").prop('disabled', true);
+                }
+            });
+
+        })(jQuery);
+
+    </script>
+}

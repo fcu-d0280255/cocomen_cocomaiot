@@ -1,0 +1,17 @@
+﻿CREATE TABLE [dbo].[MemberMessage]
+(
+	[Id] BIGINT IDENTITY(1,1) NOT NULL PRIMARY KEY, 
+	[GUID]	UNIQUEIDENTIFIER		NOT NULL,
+    [Account] NVARCHAR(50) NOT NULL, 
+    [Title] NVARCHAR(50) NOT NULL, 
+    [Content] NVARCHAR(MAX) NULL, 
+	[Url] NVARCHAR(MAX) NULL, 
+    [Creator] NVARCHAR(50) NOT NULL, 
+    [IsRead] BIT NOT NULL , 
+    [IsHidden] BIT NOT NULL ,
+	[CreateDateTime] DATETIME NOT NULL, 
+	[UpdateDateTime] DATETIME NULL, 
+    [ActivityPrizeGUID] UNIQUEIDENTIFIER NULL, 
+    [Single] BIT NOT NULL DEFAULT 0
+
+)

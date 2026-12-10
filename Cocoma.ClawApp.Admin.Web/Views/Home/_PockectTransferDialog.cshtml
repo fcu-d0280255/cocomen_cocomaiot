@@ -1,0 +1,64 @@
+﻿@using Cocoma.ClawApp.Business.CoreBusiness.HomeBusiness.ViewModels
+@model TransferViewModel
+
+<div id="modal-form-PockectTransferDialog" class="modal fade" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-body">
+                <div class="row">
+
+                    <div class="">
+                        <h3>轉移次數</h3>
+                    </div>
+                    <div class="ibox-content">
+
+                        <form method="post" action="@Url.Action("PockectTransfer", "Home")" class="form-horizontal">
+                            @Html.AntiForgeryToken()
+                            <div class="form-group">
+                                <div class="col-lg-2" id="transfer">
+                                    @Html.DropDownListFor(m => m.TransactionId, (List<SelectListItem>)ViewBag.TransferList)
+                                </div>
+                                @*@foreach (var item in Model.ClientPoc)
+                                    {
+                                        <label class="col-lg-4 control-label" id=@string.Format("ClientPoc-{0}",item.TypeId.ToString())>@string.Format("現有次數:{0} 次", item.Amount) </label>
+                                    }*@
+                            </div>
+
+                            <div class="form-group">
+                                <label class="col-lg-2 control-label">帳號</label>
+                                <div class="col-lg-10">
+                                    @Html.TextBoxFor(m => m.Account, new { @class = "form-control", placeholder = "帳號" })
+                                    @Html.ValidationMessageFor(m => m.Account, "", new { @class = "text-danger" })
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="col-lg-2 control-label">轉移次數</label>
+                                <div class="col-lg-10">
+                                    @Html.TextBoxFor(m => m.PockectAmount, new { @class = "form-control", placeholder = "轉移次數" })
+                                    @Html.ValidationMessageFor(m => m.PockectAmount, "", new { @class = "text-danger" })
+                                </div>
+                            </div>
+                            <button id="transferbtn" class="btn btn-sm btn-danger" type="submit"><strong>確定</strong></button>
+                            <button class="btn btn-sm btn-primary" data-dismiss="modal"><strong>取消</strong></button>
+
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@{
+    @Scripts.Render("~/bundles/jquery")
+    <script>
+        $(document).ready(function () {
+            $('form').submit(function () {
+                $("#transferbtn").text('請稍候...');
+                $("#transferbtn").prop('disabled', true);
+            });
+        });
+    </script>
+
+}

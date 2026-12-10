@@ -1,0 +1,98 @@
+﻿@using Cocoma.ClawApp.Business.SpGateway.Models
+@model OrderInfo
+
+@{
+    ViewBag.Title = "訂單資訊";
+}
+
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-10">
+        <h2>訂單資訊</h2>
+        <ol class="breadcrumb">
+            <li>
+                <a href="@Url.Action("Index", "Home")">首頁</a>
+            </li>
+            <li class="active">
+                <strong>訂單資訊</strong>
+            </li>
+        </ol>
+    </div>
+</div>
+
+
+<div class="wrapper wrapper-content animated fadeInRight">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>訂單資訊</h5>
+                </div>
+                <div class="ibox-content">
+                    <div class="hr-line-dashed"></div>
+                    <div class="table-responsive">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>欄位名稱</th>
+                                    <th>內容</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>訂單編號</td>
+                                    <td>@Model.MerchantOrderNo</td>
+                                </tr>
+                                <tr>
+                                    <td>創建時間</td>
+                                    <td>@Model.OrderDatetime</td>
+                                </tr>
+                                <tr>
+                                    <td>商品名稱</td>
+                                    <td>@Model.ProductName</td>
+                                </tr>
+                                <tr>
+                                    <td>金額</td>
+                                    <td>@Model.Amt</td>
+                                </tr>
+
+                            </tbody>
+                        </table>
+                    </div>
+                    <form name='Spgateway' method='post' action='https://core.spgateway.com/MPG/mpg_gateway'>
+                        <input type='hidden' name='MerchantID' id="MerchantID" value=@Model.SpGatewayRequest.MerchantId><br>
+                        <input type='hidden' name='TradeInfo' id="TradeInfo" value=@Model.SpGatewayRequest.TradeInfo><br>
+                        <input type='hidden' name='TradeSha' id="TradeSha" value=@Model.SpGatewayRequest.TradeSha><br>
+                        <input type='hidden' name='Version' id="Version" value=@Model.SpGatewayRequest.Version><br>
+
+                        <input type='hidden' name='RespondType' id="RespondType" value=@Model.TradeInfo.RespondType><br>
+                        <input type='hidden' name='TimeStamp' id="TimeStamp" value=@Model.TradeInfo.TimeStamp><br>
+                        <input type='hidden' name='MerchantOrderNo' id="MerchantOrderNo" value=@Model.TradeInfo.MerchantOrderNo><br>
+                        <input type='hidden' name='Amt' id="Amt" value=@Model.TradeInfo.Amt><br>
+                        <input type='hidden' name='ItemDesc' id="ItemDesc" value=@Model.TradeInfo.ItemDesc><br>
+                        <input type='hidden' name='Email' id="Email" value=@Model.TradeInfo.Email><br>
+                        <input type='hidden' name='LoginType' id="LoginType" value=@Model.TradeInfo.LoginType><br>
+                        <input type='hidden' name='EmailModify' id="EmailModify" value=@Model.TradeInfo.EmailModify><br>
+
+                        <button class="btn btn-primary" type="submit">導頁至智付通</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    @Styles.Render("~/Content/plugins/dataTables/dataTablesStyles")
+}
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    @Scripts.Render("~/plugins/jeditable")
+    @Scripts.Render("~/plugins/dataTables")
+
+    <script type="text/javascript">
+        function writeLog(t) { try { console.log(t); } catch (e) { } }
+
+
+    </script>
+}

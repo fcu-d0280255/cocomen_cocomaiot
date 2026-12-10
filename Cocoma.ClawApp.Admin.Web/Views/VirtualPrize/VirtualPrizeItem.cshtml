@@ -1,0 +1,67 @@
+﻿@using Cocoma.ClawApp.Business.CoreBusiness.VirtualPrizeBusiness.ViewModels
+@model VirtualCategorySelectViewModel
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-10">
+        <h2>特約商兌獎紀錄</h2>
+        <ol class="breadcrumb">
+            <li>
+                <a href="@Url.Action("Index", "Home")">首頁</a>
+            </li>
+            <li>
+                <a>特約商兌獎紀錄</a>
+            </li>
+        </ol>
+    </div>
+</div>
+
+<div class="wrapper wrapper-content animated fadeInRight">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>特約商兌獎紀錄</h5>
+                </div>
+                <form method="post" action="@Url.Action("CheckedList")">
+                    <div class="ibox-content">
+
+                        @foreach (var item in Model.Prize)
+                        {
+                            <div>
+                                <input type="checkbox" value="@item.Value" name="PrizeGuid" id="@item.Text" class="custom-control-input" />
+                                <label class="custom-control-label" for="@item.Text">@item.Text</label>
+                            </div>
+
+                        }
+                        <div class="hr-line-dashed"></div>
+                        @foreach (var item in Model.Status)
+                        {
+                            <div>
+                                <input type="checkbox" value="@item.Value" name="Status" id="@item.Key" class="custom-control-input" />
+                                <label class="custom-control-label" for="@item.Key">@item.Key</label>
+                            </div>
+                        }
+
+                        <div class="hr-line-dashed"></div>
+                        @foreach (var item in Model.InnerStatus)
+                        {
+                            <div>
+                                <input type="checkbox" value="@item.Value" name="InnerStatus" id="@item.Key" class="custom-control-input" />
+                                <label class="custom-control-label" for="@item.Key">@item.Key</label>
+                            </div>
+                        }
+                        <div class="hr-line-dashed"></div>
+                        <input type="checkbox" value="true" name="SpaceCancel" class="custom-control-input" >
+                        <label class="custom-control-label">省略未填</label>
+                        <button class="btn btn-primary" type="submit" value="Create">搜尋</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

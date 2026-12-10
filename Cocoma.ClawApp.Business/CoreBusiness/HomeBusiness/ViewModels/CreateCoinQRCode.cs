@@ -1,0 +1,28 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.ComponentModel.DataAnnotations;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Web.Mvc;
+
+namespace Cocoma.ClawApp.Business.CoreBusiness.HomeBusiness.ViewModels
+{
+    public class CreateCoinQRCode
+    {
+        [Required]
+        [DisplayName("充值次數")]
+        [Remote("CoinError", "Home")]
+        public int Deposit { get; set; }
+
+        public int Currency { get; set; }
+
+        public int Batch { get; set; }
+
+        public CreateCoinQRCode()
+        {
+            Batch = 1;
+        }
+    }
+}

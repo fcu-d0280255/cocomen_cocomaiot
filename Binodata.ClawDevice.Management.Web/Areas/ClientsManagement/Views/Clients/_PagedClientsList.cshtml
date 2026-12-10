@@ -1,0 +1,56 @@
+﻿@using Binodata.ClawDevice.Management.Business.CoreBusiness.ViewModels
+@using PagedList
+@using PagedList.Mvc
+@model IPagedList<ClientViewModel>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th><input type="checkbox" name="HeaderCheckbox" id="HeaderCheckbox"></th>
+            <th>全名</th>
+            <th>簡稱</th>
+            <th>類型</th>
+            <th>電話</th>
+            <th>上層單位</th>
+            <th></th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (ClientViewModel cModel in Model)
+        {
+            <tr>
+                <td><input type="checkbox" name="checkboxs" value="@cModel.ClientGuid.ToString()"></td>
+                <td>@cModel.Name</td>
+                <td>@cModel.ClientAliasesName</td>
+                <td>@cModel.ClientType</td>
+                <td>@cModel.Telephone</td>
+                <td>@cModel.ParentClientName</td>
+                <td>
+                    <a class="btn btn-primary btn-circle" href="@Url.Action("Detail", "Clients", new { Area = "ClientsManagement", Guid = cModel.ClientGuid.ToString()})"
+                       data-toggle="tooltip" data-placement="bottom" title="詳細資料">
+                        <i class="fa fa-list"></i>
+                    </a>
+                </td>
+                <td>
+                    <a class="btn btn-danger btn-circle btn-delete" href="#modal-form-delete"
+                       data-toggle="modal" title="刪除單筆資料"
+                       data-action="@Url.Action("Delete", "Clients", new { Area = "ClientsManagement", guid = cModel.ClientGuid.ToString() })">
+                        <i class="fa fa-trash-o"></i>
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+
+@Html.PagedListPager(Model, page => Url.Action("ClientListPartial", "Clients", new { page}))
+
+
+
+
+
+
+
+

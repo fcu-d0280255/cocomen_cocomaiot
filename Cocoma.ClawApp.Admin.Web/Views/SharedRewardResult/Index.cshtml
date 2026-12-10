@@ -1,0 +1,103 @@
+﻿@using Cocoma.ClawApp.Business.CoreBusiness.SharedRewardBusiness.ViewModels
+@model SharedRewardRecordInfoViewModel
+
+@{
+    ViewBag.Title = "分潤結果管理";
+}
+
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-10">
+        <h2>分潤結果管理</h2>
+        <ol class="breadcrumb">
+            <li>
+                <a href="@Url.Action("Index", "Home")">首頁</a>
+            </li>
+            <li>
+                分潤結果管理
+            </li>
+        </ol>
+    </div>
+</div>
+
+<div class="wrapper wrapper-content animated fadeInRight">
+
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>分潤結果管理</h5>
+                </div>
+                <div class="ibox-content">
+
+
+
+                    <div><span class="text-navy fa-2x text-center"><i class="fa fa-asterisk"></i> &nbsp;@Model.ClientName 目前已累積 @Model.TotalMoney 元</span>&nbsp;(尚有 @Model.UnTransferMoney 元還未入帳)</div>
+                   <br/>
+                    @if (ViewBag.UserLayer == 0)
+                    {
+                        <div class="row">
+                            <div class="col-sm-1 m-b-xs">
+                                <button class="btn btn-primary" onclick="location.href='@Url.Action("DownloadSharedFile", "SharedRewardResult")'" title="匯出年度分潤紀錄"><i class="fa fa-plus"></i>&nbsp;匯出年度分潤紀錄</button>
+                            </div>
+                        </div>
+                    }
+
+                    <div class="hr-line-dashed"></div>
+                    <div class="table-responsive">
+
+                        <table class="table table-striped table-bordered table-hover dataTables-order">
+                            <thead>
+                                <tr>
+                                    <th>時間區間</th>
+                                    <th>分潤單數量</th>
+                                    <th>分潤單金額</th>
+                                    <th>分潤單詳細</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+
+                                @foreach (var item in Model.RecordList)
+                                {
+                                    <tr>
+                                        <td>@item.Interval</td>
+                                        <td>@item.SharedNumber</td>
+                                        <td>@item.SharedAmount</td>
+                                        <td>
+                                            <a class="btn btn-primary btn-circle" href="@Url.Action("Detail","SharedRewardResult", new {ClientId = Model.ClientId,Interval=item.Interval})"
+                                               data-toggle="tooltip" data-placement="bottom" title="詳細資料">
+                                                <i class="fa fa-list"></i>
+                                            </a>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+
+
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+@section Styles {
+    @Styles.Render("~/Content/plugins/dataTables/dataTablesStyles")
+}
+
+@section Scripts{
+    @Scripts.Render("~/plugins/jeditable")
+    @Scripts.Render("~/plugins/dataTables")
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $('.dataTables-order').DataTable();
+        });
+    </script>
+
+}
+
+
+
+

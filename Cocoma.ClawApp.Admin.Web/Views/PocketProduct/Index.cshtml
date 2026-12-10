@@ -1,0 +1,100 @@
+﻿@using Cocoma.ClawApp.Business.CoreBusiness.ProductBusiness.ViewModel
+@model List<PocketProductListViewModel>
+
+@{
+    ViewBag.Title = "點數產品管理";
+}
+
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-10">
+        <h2>點數產品管理</h2>
+        <ol class="breadcrumb">
+            <li>
+                <a href="@Url.Action("Index", "Home")">首頁</a>
+            </li>
+            <li class="active">
+                <strong>點數產品管理</strong>
+            </li>
+        </ol>
+    </div>
+</div>
+
+
+<div class="wrapper wrapper-content animated fadeInRight">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>點數產品管理</h5>
+                </div>
+                <div class="ibox-content">
+                    <div class="row">
+                        <div class="col-sm-5 m-b-xs">
+                            <button class="btn btn-primary" onclick="location.href='@Url.Action("Create","PocketProduct")'" id="btnCreate"><i class="fa fa-plus"></i>&nbsp;新增</button>
+                        </div>
+                    </div>
+                    <div class="hr-line-dashed"></div>
+                    <table class="table table-striped table-bordered table-hover dataTables-PocketPro">
+                        <thead>
+                            <tr>
+                                <th>產品名稱</th>
+                                <th>點數次數</th>
+                                <th>金額</th>
+                                <th>到期日期</th>
+                                <th></th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                          @foreach (var item in Model)
+                          {
+                            <tr>
+                                <td>@item.Name</td>
+                                <td>@item.PocketPoint</td>
+                                <td>@item.Amount</td>
+                                <td>@item.ExpireDateTime</td>
+                                <td>
+                                    <a class="btn btn-warning btn-circle" href="@Url.Action("Update",new { id=item.Id})"
+                                       data-toggle="tooltip" data-placement="bottom" title="詳細資料">
+                                        <i class="fa fa-key"></i>
+                                    </a>
+                                </td>
+                                <td>
+                                    @if(item.DeleteFlag){
+                                    <a class="btn btn-danger btn-circle" href="#modal-form-delete-ManagerGUID"
+                                       data-toggle="modal" title="刪除產品資料">
+                                        <i class="fa fa-trash-o"></i>
+                                    </a>
+                                    }
+                                </td>
+                               
+                            </tr>
+                           }
+                        </tbody>
+
+                    </table>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    @Styles.Render("~/Content/plugins/dataTables/dataTablesStyles")
+}
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    @Scripts.Render("~/plugins/jeditable")
+    @Scripts.Render("~/plugins/dataTables")
+
+    <script type="text/javascript">
+        function writeLog(t) { try { console.log(t); } catch (e) { } }
+
+        $(document).ready(function () {
+            $('.dataTables-PocketPro').DataTable();
+
+        });
+    </script>
+}

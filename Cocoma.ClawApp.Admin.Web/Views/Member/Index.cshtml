@@ -1,0 +1,172 @@
+﻿@using Cocoma.ClawApp.Business.CoreBusiness.ProfileBusiness.ViewModel
+@model SearchViewModel
+
+@{
+    /**/
+
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-10">
+        <h2>會員管理</h2>
+        <ol class="breadcrumb">
+            <li>
+                <a href="@Url.Action("Index", "Home")">首頁</a>
+            </li>
+            <li class="active">
+                <strong>會員管理</strong>
+            </li>
+        </ol>
+    </div>
+    <div class="col-lg-2">
+
+    </div>
+</div>
+
+<div class="wrapper wrapper-content animated fadeInRight">
+
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>會員管理</h5>
+                </div>
+
+                <div class="ibox-content">
+                    <form class="form-horizontal" onclick="return false">
+
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">Search</label>
+                            <div class="col-sm-10">
+                                @Html.TextBoxFor(m => m.Inf, new { placeholder = "帳號/名字" })
+                            </div>
+                        </div>
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">ID</label>
+                            <div class="col-sm-10">
+                                @Html.TextBoxFor(m => m.MemberId, new { placeholder = "ID" })
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="col-sm-4 col-sm-offset-2">
+                                <button class="btn btn-primary" id="submitbtn">收尋</button><h3 style="color:red; display:none" id="searchnodata">查無資訊</h3><h3 style="color:grey; display:none" id="searching">搜尋中...稍等一下...</h3>
+                            </div>
+                        </div>
+                    </form>
+
+
+                </div>
+                <div id="searchedbox" class="ibox-content" style="display:none">
+                    <div class="table-responsive">
+                        <table class="table table-striped table-bordered table-hover dataTables-MemberIndex">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>帳號</th>
+                                    <th>姓名</th>
+                                    @*<th>性別</th>*@
+                                    @*<th>生日</th>*@
+                                    <th>等級</th>
+                                    @*<th>球次數上限</th>*@
+                                    <th>每日次數</th>
+                                    <th>購買次數</th>
+                                    <th>晶幣次數</th>
+                                    <th>累積次數</th>
+                                    <th>創建日期</th>
+                                    <th>更新日期</th>
+                                    <th>身分</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody class="memberlist"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+@section Styles {
+    @Styles.Render("~/Content/plugins/dataTables/dataTablesStyles")
+}
+
+@section Scripts{
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/jqueryval")
+    @Scripts.Render("~/plugins/jeditable")
+    @Scripts.Render("~/plugins/dataTables")
+
+    <script type="text/javascript">
+
+        $(document).ready(function () {
+            $("#submitbtn").on("click", function () {
+                var inf = document.getElementById('Inf').value;
+                var memberid = document.getElementById('MemberId').value;
+                $("#searching").show();
+                search_action(inf, memberid);
+            });
+        });
+
+        function search_action(inf, memberid) {
+            $.ajax({
+                url: '@Url.Action("Search", "Member")',
+                type: 'Post',
+                data: {
+                    Inf: inf,
+                    MemberId: memberid
+                },
+                success: function (Data) {
+                    $("#searchedbox").show();
+                    var count = Data.length;
+                    if (count <= 0) {
+                        $("#searchnodata").show();
+                        $("#searching").hide();
+                    }
+                    else {
+                        $("#searchnodata").hide();
+                    }
+                    for (var i = 0; i < count; i++) {
+                        $(".memberlist").append(
+                            "<tr>"+
+                                "<td>" + Data[i]["MemberId"] + "</td>" +
+                                "<td>" + Data[i]["Account"] + "</td>" +
+                                "<td>" + Data[i]["Name"] + "</td>" +
+                                "<td>" + Data[i]["Lvl"] + "</td>" +
+                                "<td>" + Data[i]["SystemPoint"] + "</td>" +
+                                "<td>" + Data[i]["PurchasePoint"] + "</td>" +
+                                "<td>" + Data[i]["CoinPoint"] + "</td>" +
+                                "<td>" + Data[i]["CumNum"] + "</td>" +
+                                "<td>" + convertToJavaScriptDate(Data[i]["CreateDateTime"]) + "</td>" +
+                                "<td>" + convertToJavaScriptDate(Data[i]["UpdateDateTime"]) + "</td>" +
+                                "<td>" + Data[i]["StatusName"] + "</td>" +
+                                "<td>" +
+                                    '<a class="btn btn-primary btn-circle" href="/Member/Details?guid=' + Data[i]["MemberGuid"] +
+                                        '" data-toggle="tooltip" data-placement="bottom" title="詳細資料">' +
+                                        '<i class="fa fa-list"></i>' +
+                                    '</a>' +
+                                ' </td>'+
+                            " </tr>"
+                        );
+                        $("#searching").hide();
+                    }
+                },
+
+            });
+        }
+
+        function convertToJavaScriptDate(value) {
+            var pattern = /Date\(([^)]+)\)/;
+            var results = pattern.exec(value);
+            var dt = new Date(parseFloat(results[1]));
+            return (dt.getMonth() + 1) + "/" + dt.getDate() + "/" + dt.getFullYear() + " " + dt.getHours() + ":" + dt.getMinutes() + ":" + dt.getSeconds();
+        }
+
+    </script>
+
+}

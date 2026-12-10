@@ -1,0 +1,46 @@
+﻿@using Cocoma.ClawApp.Business.CoreBusiness.HomeBusiness.ViewModels
+@model PurchaseViewModel
+
+<div id="modal-form-PockectPurchaseDialog" class="modal fade" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-body">
+                <div class="row">
+                    <div>
+                        <h3 class="m-t-none m-b">購買次數</h3>
+                        <div class="ibox-content">
+                            <form id="purchase001" method="post" action="@Url.Action("PockectPurchase", "Home")" class="form-horizontal">
+                                @Html.AntiForgeryToken()
+                                <div class="form-group">
+                                    <label class="col-lg-2 control-label">次數</label>
+                                    <div class="col-lg-10">
+                                        @Html.TextBoxFor(m => m.PockectAmount, new { @class = "form-control", placeholder = "例200;限1以上的數字" })
+                                        @Html.ValidationMessageFor(m => m.PockectAmount, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+
+                                <div class="text-center">
+                                    <button id="purchasebtn" class="btn btn-w-m btn-danger" type="submit"><strong>確定</strong></button>
+                                    <button class="btn btn-w-m btn-primary" type="submit" data-dismiss="modal"><strong>取消</strong></button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@{
+    @Scripts.Render("~/bundles/jquery")
+    <script>
+        $(document).ready(function () {
+            $('form').submit(function () {
+                $("#purchasebtn").text('請稍候...');
+                $("#purchasebtn").prop('disabled', true);
+            });
+        });
+    </script>
+
+}

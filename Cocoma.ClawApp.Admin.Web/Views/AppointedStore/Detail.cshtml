@@ -1,0 +1,239 @@
+﻿@using Cocoma.ClawApp.Business.CoreBusiness.AppointedStoreBusiness.ViewModels
+@model AppointedStoreDetailViewModel
+
+@{
+    ViewBag.Title = "特約商詳細資料";
+}
+
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-10">
+        <h2>特約商詳細資料</h2>
+        <ol class="breadcrumb">
+            <li>
+                <a href="@Url.Action("Index", "Home")">首頁</a>
+            </li>
+            <li>
+                <a href="@Url.Action("Index")">特約商</a>
+            </li>
+            <li class="active">
+                <strong>特約商詳細資料</strong>
+            </li>
+        </ol>
+    </div>
+</div>
+
+
+<div class="wrapper wrapper-content animated fadeInRight">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>特約商詳細資料</h5>
+                </div>
+                <div class="ibox-content">
+                    <div class="row">
+                        @*<div class="col-sm-5 m-b-xs">
+                                <button class="btn btn-primary" onclick="location.href='@Url.Action("Update","AppointedStore")'" title="編輯資料"><i class="fa fa-pencil"></i>&nbsp;編輯</button>
+                            </div>*@
+                    </div>
+                    <div class="hr-line-dashed"></div>
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div class="table-responsive">
+                                <table class="table table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th>欄位名稱</th>
+                                            <th>內容</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>名稱</td>
+                                            <td>@Model.Name</td>
+                                        </tr>
+                                        <tr>
+                                            <td>簡稱</td>
+                                            <td>@Model.ClientAliasesName</td>
+                                        </tr>
+                                        <tr>
+                                            <td>地址</td>
+                                            <td>@Model.City@Model.Town@Model.LocationAddress</td>
+                                        </tr>
+                                        <tr>
+                                            <td>經度</td>
+                                            <td>@Model.Longitude</td>
+                                        </tr>
+                                        <tr>
+                                            <td>緯度</td>
+                                            <td>@Model.Latitude</td>
+                                        </tr>
+                                        <tr>
+                                            <td>次數帳號</td>
+                                            <td>@Model.Account</td>
+                                        </tr>
+                                        <tr>
+                                            <td>系統贈送點數</td>
+                                            <td>@Model.SystemPoint</td>
+                                        </tr>
+                                        <tr>
+                                            <td>購買取得點數</td>
+                                            <td>@Model.PurchasePoint</td>
+                                        </tr>
+                                        <tr>
+                                            <td>電話</td>
+                                            <td>@Model.Telephone</td>
+                                        </tr>
+                                        <tr>
+                                            <td>傳真</td>
+                                            <td>@Model.Fax</td>
+                                        </tr>
+                                        <tr>
+                                            <td>統一編號</td>
+                                            <td>@Model.TaxId</td>
+                                        </tr>
+                                        <tr>
+                                            <td>營業時間</td>
+                                            <td>@Model.BusinessHours</td>
+                                        </tr>
+                                        <tr>
+                                            <td>店家資訊</td>
+                                            <td>@Model.Memo</td>
+                                        </tr>
+                                        <tr>
+                                            <td>上層單位</td>
+                                            <td>@Model.ParentClientName</td>
+                                        </tr>
+                                        <tr>
+                                            <td>狀態</td>
+                                            <td>@Model.ClientStatusName</td>
+                                        </tr>
+                                        <tr>
+                                            <td>建立者</td>
+                                            <td>@Model.Creator</td>
+                                        </tr>
+                                        <tr>
+                                            <td>創建日期</td>
+                                            <td>@Model.CreateDateTime</td>
+                                        </tr>
+                                        <tr>
+                                            <td>更新日期</td>
+                                            <td>@Model.UpdateDateTime</td>
+                                        </tr>
+                                        <tr>
+                                            <td>店家照片</td>
+                                            <td>
+                                                @foreach (var item in Model.Photos)
+            {
+                                    <div class="thumb" style="display: inline-block">
+                                        <a href="#modal-form-image-@item.Id" data-toggle="modal"><img src=@item.Src height="100"></a>
+                                    </div>
+}
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>後台帳號</h5>
+                    <div class="ibox-tools">
+                        <a class="collapse-link">
+                            <i class="fa fa-chevron-up"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="ibox-content">
+                    <table class="table table-striped table-bordered table-hover dataTables-example">
+                        <thead>
+                            <tr>
+                                <th>帳號</th>
+                                <th>姓名</th>
+                                <th>手機</th>
+                                <th>信箱</th>
+                                <th>創建日期</th>
+                                <th>更新日期</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model.AppointedStoreDetailManager)
+                            {
+                                <tr class="gradeX">
+                                    <td>@item.Account</td>
+                                    <td>@item.Name</td>
+                                    <td>@item.CellPhoneNumber</td>
+                                    <td>@item.Mail</td>
+                                    <td>@item.CreateDateTime</td>
+                                    <td>@item.UpdateDateTime</td>
+                                </tr>
+                            }
+
+                        </tbody>
+                    </table>
+                </div>
+                <div class="ibox-footer agile-detail">
+                    <button class="btn btn-warning" onclick="location.href='@Url.Action("Index","AppointedStore")'">
+                        <i class="fa fa-undo"></i>&nbsp;回列表頁
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@foreach (var item in Model.Photos)
+{
+
+    <div id="modal-form-image-@item.Id" class="modal fade" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <div class="row">
+                        <div>
+                            <div class="ibox-content">
+                                <form class="form-horizontal">
+                                    <img alt="image" class="img-responsive" src=@item.Src style="display:block; margin:auto;">
+                                </form>
+                            </div>
+                            <div class="text-center">
+                                <button class="btn btn-w-m btn-primary" type="submit" data-dismiss="modal"><strong>關閉</strong></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+}
+
+
+
+@section Styles {
+    @Styles.Render("~/Content/plugins/dataTables/dataTablesStyles")
+}
+
+@section Scripts {
+    @Scripts.Render("~/plugins/dataTables")
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+
+            $('.dataTables-example').DataTable({
+
+            });
+        });
+
+    </script>
+}
+
+
+
+
+

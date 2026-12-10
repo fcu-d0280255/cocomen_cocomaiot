@@ -1,0 +1,70 @@
+﻿@using Cocoma.ClawApp.Business.CoreBusiness.VirtualPrizeBusiness.ViewModels
+@model ChartPrizeResultViewModel
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-10">
+        <h2>圖表</h2>
+        <ol class="breadcrumb">
+            <li>
+                <a href="@Url.Action("Index", "Home")">首頁</a>
+            </li>
+            <li>
+                <a>圖表</a>
+            </li>
+        </ol>
+    </div>
+</div>
+
+<div class="wrapper wrapper-content animated fadeInRight">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>圖表</h5>
+                </div>
+                <div id="chart_div" style="width:800; height:600"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+<script type="text/javascript">
+
+    // Load the Visualization API and the piechart package.
+    google.charts.load('current', { 'packages': ['corechart'] });
+
+    // Set a callback to run when the Google Visualization API is loaded.
+    google.charts.setOnLoadCallback(drawChart);
+
+    // Callback that creates and populates a data table,
+    // instantiates the pie chart, passes in the data and
+    // draws it.
+    function drawChart() {
+        var dataarray = [];
+        dataarray.push(['Element', '數量', { role: 'style' }]);
+        @foreach (var r in Model.List)
+        {
+            @:dataarray.push([ '@r.Time', @r.Amount,'silver' ]);
+        }
+
+
+        // Create the data table.
+        var data = google.visualization.arrayToDataTable(dataarray);
+
+        // Set chart options
+        var options = {
+            'title': '@Model.Name 總數: @Model.TotalAmount',
+            'width': 800,
+            'height': 600
+        };
+
+        // Instantiate and draw our chart, passing in some options.
+        var chart = new google.visualization.ColumnChart(document.getElementById('chart_div'));
+        chart.draw(data, options);
+    }
+</script>

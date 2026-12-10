@@ -1,0 +1,136 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{3B371671-5D7E-4219-A865-594DD71907F2}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Cocoma.ClawApp.Services</RootNamespace>
+    <AssemblyName>Cocoma.ClawApp.Services</AssemblyName>
+    <TargetFrameworkVersion>v4.5.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <Deterministic>true</Deterministic>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'ReleaseAlphaTest|AnyCPU'">
+    <OutputPath>bin\ReleaseAlphaTest\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'DebugAlphaTest|AnyCPU'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\DebugAlphaTest\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.1.3\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.1.3\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="NLog, Version=4.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c, processorArchitecture=MSIL">
+      <HintPath>..\packages\NLog.4.5.11\lib\net45\NLog.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Transactions" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="AdminWeb\BeaconService.cs" />
+    <Compile Include="AdminWeb\ClientService.cs" />
+    <Compile Include="AdminWeb\MascotDayService.cs" />
+    <Compile Include="AdminWeb\GiftRateService.cs" />
+    <Compile Include="AdminWeb\MascotGiftPrizeService.cs" />
+    <Compile Include="AdminWeb\MascotInteractLogService.cs" />
+    <Compile Include="AdminWeb\MascotProductLogService.cs" />
+    <Compile Include="AdminWeb\MascotProductService.cs" />
+    <Compile Include="AdminWeb\MascotService.cs" />
+    <Compile Include="AdminWeb\PrizeService.cs" />
+    <Compile Include="AdminWeb\PropStoreLogService.cs" />
+    <Compile Include="AdminWeb\PropStoreService.cs" />
+    <Compile Include="AdminWeb\StoreLocationService.cs" />
+    <Compile Include="AdminWeb\MascotPhotoService.cs" />
+    <Compile Include="Common\BaseService.cs" />
+    <Compile Include="Common\DateTimeHelper.cs" />
+    <Compile Include="Common\PageResult.cs" />
+    <Compile Include="Common\QueryHelper.cs" />
+    <Compile Include="Common\Result.cs" />
+    <Compile Include="Contracts\AdminWeb\IBeaconService.cs" />
+    <Compile Include="Contracts\AdminWeb\IClientService.cs" />
+    <Compile Include="Contracts\AdminWeb\IMascotDayService.cs" />
+    <Compile Include="Contracts\AdminWeb\IGiftRateService.cs" />
+    <Compile Include="Contracts\AdminWeb\IMascotGiftPrizeService.cs" />
+    <Compile Include="Contracts\AdminWeb\IMascotInteractLogService.cs" />
+    <Compile Include="Contracts\AdminWeb\IMascotProductLogService.cs" />
+    <Compile Include="Contracts\AdminWeb\IMascotProductService.cs" />
+    <Compile Include="Contracts\AdminWeb\IMascotService.cs" />
+    <Compile Include="Contracts\AdminWeb\IPrizeService.cs" />
+    <Compile Include="Contracts\AdminWeb\IPropStoreLogService.cs" />
+    <Compile Include="Contracts\AdminWeb\IPropStoreService.cs" />
+    <Compile Include="Contracts\AdminWeb\IStoreLocationService.cs" />
+    <Compile Include="Contracts\AdminWeb\IMascotPhotoService.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Binodata.IoT.Cocoma.Entities\Binodata.IoT.Cocoma.Entities.csproj">
+      <Project>{4fca1a45-acf3-4f41-8a0e-351e8f932750}</Project>
+      <Name>Binodata.IoT.Cocoma.Entities</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Cocoma.ClawApp.Business\Cocoma.ClawApp.Business.csproj">
+      <Project>{3c82d47c-a8ea-4461-b7ea-1a04e738af0c}</Project>
+      <Name>Cocoma.ClawApp.Business</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Cocoma.Member.Entities\Cocoma.Member.Entities.csproj">
+      <Project>{a6616014-c4d7-4d50-8d04-09acab9e7e3a}</Project>
+      <Name>Cocoma.Member.Entities</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Connected Services\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+    <None Include="packages.config" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

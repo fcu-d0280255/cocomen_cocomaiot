@@ -1,0 +1,166 @@
+﻿@using Binodata.ClawDevice.Management.Business.CoreBusiness.ManagersBusiness.Models
+@model IEnumerable<IndexViewModel>
+
+@{
+    ViewBag.Title = "總部帳號";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-10">
+        <h2>總部帳號</h2>
+        <ol class="breadcrumb">
+            <li>
+                <a href="@Url.Action("Dashboard_1", "Dashboards")">首頁</a>
+            </li>
+            <li>
+                <a>總部帳號</a>
+            </li>
+        </ol>
+    </div>
+</div>
+
+<div class="wrapper wrapper-content animated fadeInRight">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>搜尋</h5>
+                    <div class="ibox-tools">
+                        <a class="collapse-link">
+                            <i class="fa fa-chevron-up"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="ibox-content">
+                    <div class="input-group">
+                        <input type="text" placeholder="Keywords" name="search" class="form-control input-lg">
+                        <div class="input-group-btn">
+                            <button class="btn btn-lg btn-primary" type="submit">
+                                Search
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>總部帳號</h5>
+                </div>
+                <div class="ibox-content">
+                    <div class="row">
+                        <div class="col-sm-5 m-b-xs">
+                            <button class="btn btn-primary" onclick="location.href='@Url.Action("Add", "Managers", new { Area = "ManagersManagement"})'"><i class="fa fa-plus"></i>&nbsp;新增</button>
+                        </div>
+                    </div>
+                    <div class="hr-line-dashed"></div>
+                    <div class="table-responsive">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+
+                                    <th></th>
+                                    <th>帳號</th>
+                                    <th>姓名</th>
+                                    <th>暱稱</th>
+                                    <th>角色</th>
+                                    <th>手機</th>
+                                    <th>信箱</th>
+                                    <th></th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+
+                                @foreach (var item in @Model)
+                                {
+                                    <tr>
+                                        <td></td>
+                                        <td>@item.Account</td>
+                                        <td>@item.Name</td>
+                                        <td>@item.NickName</td>
+                                        <td>@item.Role</td>
+                                        <td>@item.CellPhoneNumber</td>
+                                        <td>@item.Mail</td>
+                                        <td>
+                                            <a class="btn btn-primary btn-circle" href="#modal-form-resendpassord-@item.ManagerGUID"
+                                               data-toggle="modal" title="重送密碼">
+                                                <i class="fa fa-key"></i>
+                                            </a>
+                                        </td>
+                                        <td>
+                                            <a class="btn btn-primary btn-circle" href="@Url.Action("Detail", new { guid = item.ManagerGUID })"
+                                               data-toggle="tooltip" data-placement="bottom" title="詳細資料">
+                                                <i class="fa fa-list"></i>
+                                            </a>
+                                        </td>
+                                        <td>
+                                            <a class="btn btn-danger btn-circle" href="#modal-form-delete-@item.ManagerGUID"
+                                               data-toggle="modal" title="刪除單筆資料">
+                                                <i class="fa fa-trash-o"></i>
+                                            </a>
+                                        </td>
+                                    </tr>
+                                }
+
+
+
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@foreach(var item in Model)
+{
+    @RenderDeleteDialog( item.ManagerGUID )
+}
+
+@foreach (var item in Model)
+{
+    @Html.Partial("_ResetPasswordDialog", new ResetPasswordViewModel { ManagerGUID = item.ManagerGUID, Account = item.Account })
+}
+
+
+@helper RenderDeleteDialog(Guid? guid)
+{
+    <div id="modal-form-delete-@guid" class="modal fade" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <div class="row">
+                        <div>
+                            <h3 class="m-t-none m-b">是否要刪除此資料?</h3>
+
+                            <p>刪除資料後，資料無法回復，請確認刪除。</p>
+
+                            <form method="POST" action="@Url.Action("Delete", new { guid = guid })" style="display:inline-block;">
+                                @Html.AntiForgeryToken()
+                                <button class="btn btn-sm btn-danger" type="submit"><strong>Yes</strong></button>
+                            </form>
+                             
+                            <button class="btn btn-sm btn-primary" type="submit" data-dismiss="modal"><strong>No</strong></button>
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+@section Scripts {
+
+    @Scripts.Render("~/bundles/jqueryval")
+}
+
+
+

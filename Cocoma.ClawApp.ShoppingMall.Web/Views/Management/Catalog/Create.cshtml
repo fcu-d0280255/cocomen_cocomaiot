@@ -1,0 +1,28 @@
+﻿@using Cocoma.ClawApp.Business.Models.Mall;
+
+@model Cocoma.ClawApp.ShoppingMall.Web.ViewModels.Page.Management.CatalogCreateView
+@{
+    ViewBag.Title = "Create";
+
+    MallCatalog catalog = Model != null ? Model.NewCatalog : null;
+}
+
+<h2>Create</h2>
+@Html.ActionLink("<<", "List", "CatalogManagement", new { }, new { })
+<hr />
+
+@if (catalog == null)
+{
+    <form method="post" action="@Url.Action("Create")">
+        @Html.Label("ParentId", "Catalog: ")@Html.DropDownList("ParentId", Model.CatalogItems, Model.DefaultCatalog)<br />
+        @Html.Label("Name", "Name: ")@Html.TextBox("Name")<br />
+        <input type="submit" value="Create" /><br />
+    </form>
+}
+else
+{
+    <label>Path: </label><label>@catalog.NameCache</label><br />
+    <label>Name: </label><label>@catalog.Name</label>
+}
+
+

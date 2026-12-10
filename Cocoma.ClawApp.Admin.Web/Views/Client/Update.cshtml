@@ -1,0 +1,189 @@
+﻿@using Cocoma.ClawApp.Business.CoreBusiness.ClientBusiness.ViewModels
+@model UpdateViewModel
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-10">
+        <h2>更新經銷商</h2>
+        <ol class="breadcrumb">
+            <li>
+                <a href="@Url.Action("Index", "Home")">首頁</a>
+            </li>
+            <li>
+                <a href="@Url.Action("Index")"> 經銷商</a>
+            </li>
+            <li class="active">
+                <strong>更新經銷商</strong>
+            </li>
+        </ol>
+    </div>
+    <div class="col-lg-2">
+
+    </div>
+</div>
+
+<div class="wrapper wrapper-content animated fadeInRight">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>更新經銷商</h5>
+                </div>
+                <div class="ibox-content">
+
+                    <form method="POST" action="@Url.Action("Update")" class="form-horizontal" role="form" id="create_form">
+
+                        @Html.AntiForgeryToken()
+
+                        @Html.HiddenFor( m => m.ClientGUID )
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label required">名稱</label>
+                            <div class="col-sm-10">
+                                @Html.TextBoxFor(m => m.Name, new { @class = "form-control", placeholder = "名稱" })
+                                @Html.ValidationMessageFor(m => m.Name, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+                            @Html.LabelFor(m => m.ClientAliasesName, new { @class = "col-sm-2 control-label" })
+                            <div class="col-sm-10">
+                                @Html.TextBoxFor(m => m.ClientAliasesName, new { @class = "form-control", placeholder = Html.DisplayFor(m => m.ClientAliasesName) })
+                                @Html.ValidationMessageFor(m => m.ClientAliasesName, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">地址</label>
+                            <div class="col-sm-2">
+                                <select class="form-control m-b" name="City" id="Citys"></select>
+                            </div>
+                            <div class="col-sm-2">
+                                <select class="form-control m-b" name="Town" id="Towns"></select>
+                            </div>
+                            <div class="col-sm-6">
+                                @Html.TextBoxFor(m => m.LocationAddress, new { @class = "form-control", placeholder = "地址" })
+                                @Html.ValidationMessageFor(m => m.LocationAddress, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+
+                            <label class="col-sm-2 control-label">經度</label>
+                            <div class="col-sm-10">
+                                @Html.TextBoxFor(m => m.Longitude, new { @class = "form-control", placeholder = "東經：0 ~ 180, 西經：-180 ~ 0", type = "number", step = "any", max = 180, min = -180 })
+                                @Html.ValidationMessageFor(m => m.Longitude, "", new { @class = "text-danger" })
+                            </div>
+
+                        </div>
+
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+
+                            <label class="col-sm-2 control-label">緯度</label>
+                            <div class="col-sm-10">
+                                @Html.TextBoxFor(m => m.Latitude, new { @class = "form-control", placeholder = "北緯：0 ~ 90, 南緯：-90 ~ 0", type = "number", step = "any", max=90 , min=-90 })
+                                @Html.ValidationMessageFor(m => m.Latitude, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                     
+
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">營業時間</label>
+                            <div class="col-sm-10">
+                                @Html.TextAreaFor(m => m.BusinessHours, new { @class = "form-control", placeholder = "營業時間" })
+                                @Html.ValidationMessageFor(m => m.BusinessHours, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+
+
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+                            <label class="col-sm-12 control-label required">必填欄位</label>
+                            <div class="col-sm-4 col-sm-offset-2">
+                                <button class="btn btn-primary" type="submit" id="submitbtn">確定</button>
+                            </div>
+                        </div>
+                    </form>
+
+
+                </div>
+                <div class="ibox-footer agile-detail">
+                    <a class="btn btn-warning" href="@Url.Action("Details",new { guid = ViewBag.ClientGuid})">
+                        <i class="fa fa-undo"></i>&nbsp;回列表頁
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+
+    @Scripts.Render("~/bundles/jqueryval")
+    @Scripts.Render("~/PrivateScripts")
+
+    <script>
+
+        (function($){
+
+            $('form').submit(function () {
+
+                var isvalidate = $("#create_form").valid();
+
+                if (isvalidate) {
+                    $("#submitbtn").text('請稍候...');
+                    $("#submitbtn").prop('disabled', true);
+                }
+            });
+
+            //城鎮互動式選單,前兩個參數為select元件id,第三個為資料源(json格式),後面兩個為初始值(可為空)
+            $.cityPicker("#Citys", "#Towns", @ViewBag.Address, "@Model.Town", "@Model.City");
+
+            // 經度驗證
+            $.addValidator("longitude", function(value){
+                return value >= -180 && value <= 180;
+            });
+
+            // 緯度驗證
+            $.addValidator("latitude", function(value){
+                return value >= -90 && value <= 90;
+            });
+
+            // 地址自動轉換經緯度
+           $("#LocationAddress").change(function () {
+
+            var citys =$('#Citys').val();
+            var towns= $('#Towns').val();
+            var locationAddress=$('#LocationAddress').val();
+            var address = citys+towns+locationAddress;
+            var url='@Url.Action("GetLatLng", "Account")';
+            var totalurl = url+"?address="+address;
+
+            $.ajax({
+                method: "GET",
+                dataType: "json",
+                url: totalurl,
+                success: function (data) {
+                    $('#Latitude').val(data.Latitude);
+                    $('#Longitude').val(data.Longitude);
+                }
+            });
+        });
+
+
+        })(jQuery);
+    </script>
+
+}
+
+

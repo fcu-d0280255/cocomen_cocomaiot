@@ -1,0 +1,45 @@
+﻿
+@{
+    ViewBag.Title = "List";
+}
+
+<h2>List</h2>
+@Html.ActionLink("<<", "Index", "Management", new { }, new { })
+<hr />
+
+@Html.ActionLink("Create", "Create")
+
+<table>
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Name</th>
+            <th>Price</th>
+            <th>Is Voucher</th>
+            <th>Is Public</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var prize in Model)
+        {
+            <tr>
+                <td>@prize.Id</td>
+                <td>@prize.Name</td>
+                <td>@prize.Price</td>
+                <td>@prize.IsVoucher</td>
+                <td>@prize.IsPublic</td>
+                <td>
+                    <a href="@Url.Action("Edit", new { Id = prize.Id })">
+                        <input type="button" value="Edit" />
+                    </a>
+                </td>
+                <td>
+                    <a href="@Url.Action("Detail", new { Id = prize.Id })">
+                        <input type="button" value="Detail" />
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+

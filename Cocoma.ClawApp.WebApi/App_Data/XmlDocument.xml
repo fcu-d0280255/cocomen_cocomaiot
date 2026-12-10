@@ -1,0 +1,410 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Cocoma.ClawApp.WebApi</name>
+    </assembly>
+    <members>
+        <member name="M:Cocoma.ClawApp.WebApi.Attribute.ApiExceptionAttribute.visit(System.Data.Entity.Validation.DbEntityValidationException)">
+            <summary>
+             TODO: 因為app會直接列印錯誤訊息
+             所以不能把直接錯誤訊息直接往app丟,所以必須寫log
+            </summary>
+        </member>
+        <member name="M:Cocoma.ClawApp.WebApi.Controllers.ClientController.Account(Cocoma.ClawApp.Business.CoreBusiness.ClientBusiness.ViewModels.ClientLoginViewModel)">
+            <summary>
+            特約商登入
+            </summary>
+            <param name="value"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Cocoma.ClawApp.WebApi.Controllers.ClientController.DepositCheck(Cocoma.ClawApp.Business.CoreBusiness.MemberBusiness.ViewModels.DepositCheckVIewModel)">
+            <summary>
+            確認 特約商APP審核 送出次數 或 取消次數
+            </summary>
+            <param name="value"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Cocoma.ClawApp.WebApi.Controllers.ClientController.DepositRecord">
+            <summary>
+            特約商APP審核Log 列表
+            </summary>
+            <param name="value"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Cocoma.ClawApp.WebApi.Controllers.ClientController.VirtualExchangeRecordList">
+            <summary>
+            特約商APP虛擬兌換券發送紀錄
+            </summary>
+            <param name="value"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Cocoma.ClawApp.WebApi.Controllers.ClientController.SetToken(Cocoma.ClawApp.WebApi.Controllers.ClientSetTokenViewModel)">
+            <summary>
+            setToken
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="T:Cocoma.ClawApp.WebApi.Controllers.ParameterViewModel">
+            <summary>
+             { "Mac": "00:1c:ac:01:00:00", "WhichPage": "10", "PageSize": "5" }
+            </summary>
+        </member>
+        <member name="P:Cocoma.ClawApp.WebApi.Controllers.ParameterViewModel.WhichPage">
+            <summary>
+            機器是從第零頁開始,人不是...
+            </summary>
+        </member>
+        <member name="T:Cocoma.ClawApp.WebApi.Controllers.EncodeController.ParameterViewModel">
+            <summary>
+             { "Mac": "00:1c:ac:01:00:00" }
+            </summary>
+        </member>
+        <member name="M:Cocoma.ClawApp.WebApi.Controllers.ExchangeRecordController.UseVirtualPrizeQR(Cocoma.ClawApp.Business.CoreBusiness.VirtualExchangeRecordBusiness.ViewModels.VirtualExchangeQRApiViewModel)">
+            <summary>
+            消費者APP 獲得充值點數
+            </summary>
+            <param name="value"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Cocoma.ClawApp.WebApi.Controllers.ExchangeRecordController.RecycleBackMoney(Cocoma.ClawApp.Business.CoreBusiness.ExchangeRecordBusiness.ViewModel.RecycleBackMoneyRequestViewModel)">
+            <summary>
+            消費者APP 獲得充值點數
+            </summary>
+            <param name="value"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Cocoma.ClawApp.WebApi.Controllers.ExchangeRecordController.ScanVirtualPrizeQR(Cocoma.ClawApp.Business.CoreBusiness.VirtualExchangeRecordBusiness.ViewModels.VirtualExchangeQRApiViewModel)">
+            <summary>
+            消費者APP 獲得QRCode獎品
+            </summary>
+            <param name="value"></param>
+            <returns></returns>
+        </member>
+        <member name="T:Cocoma.ClawApp.WebApi.Controllers.MascotController">
+            <summary>
+            吉祥物管理
+            </summary>
+        </member>
+        <member name="M:Cocoma.ClawApp.WebApi.Controllers.MascotController.Beacon">
+            <summary>
+            Beacon列表
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Cocoma.ClawApp.WebApi.Controllers.MascotController.TestLog(Cocoma.ClawApp.WebApi.Controllers.TestLogUnit)">
+            <summary>
+            開發測試用 Log
+            </summary>
+        </member>
+        <member name="M:Cocoma.ClawApp.WebApi.Controllers.MascotController.Detail(Cocoma.ClawApp.WebApi.Controllers.BeaconUnit)">
+            <summary>
+            取得吉祥物資料
+            </summary>
+        </member>
+        <member name="M:Cocoma.ClawApp.WebApi.Controllers.MascotController.Feed(Cocoma.ClawApp.Business.CoreBusiness.Mascot.FeedItem)">
+            <summary>
+            餵食吉祥物
+            </summary>
+            <param name="item">餵食種類</param>
+            <returns>餵食後回傳資訊</returns>
+        </member>
+        <member name="M:Cocoma.ClawApp.WebApi.Controllers.MascotController.GradeList">
+            <summary>
+            吉祥物升級所需表
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Cocoma.ClawApp.WebApi.Controllers.MascotController.FeedLog(System.Guid,Cocoma.ClawApp.Business.ViewModels.Web.QueryVm)">
+            <summary>
+            餵食手札
+            </summary>
+            <param name="id">吉祥物-編號</param>
+            <param name="query">分頁參數</param>
+            <returns></returns>
+        </member>
+        <member name="T:Cocoma.ClawApp.WebApi.Controllers.BeaconUnit">
+            <summary>
+            取得 Beancon 給的查詢內容
+            </summary>
+        </member>
+        <member name="T:Cocoma.ClawApp.WebApi.Controllers.MascotProductController">
+            <summary>
+            吉祥物內購項目
+            </summary>
+        </member>
+        <member name="M:Cocoma.ClawApp.WebApi.Controllers.MascotProductController.Index">
+            <summary>
+            列表
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="T:Cocoma.ClawApp.WebApi.Controllers.MascotProductLogController">
+            <summary>
+            內購項目紀錄管理
+            </summary>
+        </member>
+        <member name="M:Cocoma.ClawApp.WebApi.Controllers.MascotProductLogController.Member(Cocoma.ClawApp.Business.ViewModels.Web.QueryVm)">
+            <summary>
+            內購記錄-列表
+            </summary>
+            <param name="query">分頁參數</param>
+            <returns></returns>
+        </member>
+        <member name="M:Cocoma.ClawApp.WebApi.Controllers.MascotProductLogController.IsConsumptionPurchaseSuccess(Cocoma.ClawApp.Business.CoreBusiness.MascotProductLog.ViewModels.MascotProductLogConsumPurchaseQueryVm)">
+            <summary>
+            內購項目記錄-取得未確認訂單列表
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Cocoma.ClawApp.WebApi.Controllers.MascotProductLogController.Create(Cocoma.ClawApp.Business.CoreBusiness.MascotProductLog.ViewModels.MascotProductLogCreateVm)">
+            <summary>
+            建立訂單
+            </summary>
+            <param name="item">訂單資訊</param>
+            <returns>成立訂單後，回傳訂單紀錄編號LogId</returns>
+        </member>
+        <member name="M:Cocoma.ClawApp.WebApi.Controllers.MascotProductLogController.ConsumptionPurchase(Cocoma.ClawApp.Business.CoreBusiness.MascotProductLog.ViewModels.MascotProductLogEditVm)">
+            <summary>
+            更新付款確認狀態
+            </summary>
+            <param name="item">訂單紀錄</param>
+            <returns></returns>
+        </member>
+        <member name="T:Cocoma.ClawApp.WebApi.Controllers.PropStoreController">
+            <summary>
+            商城道具管理(雞腿列表)
+            </summary>
+        </member>
+        <member name="M:Cocoma.ClawApp.WebApi.Controllers.PropStoreController.List">
+            <summary>
+            取得商城道具清單
+            </summary>
+        </member>
+        <member name="M:Cocoma.ClawApp.WebApi.Controllers.PropStoreController.LogList(Cocoma.ClawApp.Business.ViewModels.Web.QueryVm)">
+            <summary>
+            取得會員購買商城道具清單的記錄列表
+            </summary>
+            <param name="query">分頁參數</param>
+            <returns></returns>
+        </member>
+        <member name="M:Cocoma.ClawApp.WebApi.Controllers.PropStoreController.Member">
+            <summary>
+            取得會員商城道具清單
+            </summary>
+            <returns></returns>        
+        </member>
+        <member name="M:Cocoma.ClawApp.WebApi.Controllers.PropStoreController.Create(Cocoma.ClawApp.Business.CoreBusiness.PropStore.ViewModels.PropStoreCreateVm)">
+            <summary>
+            建立商城道具訂單
+            </summary>
+            <param name="item">商城道具訂單資訊</param>
+            <returns>成立商城道具訂單後，回傳商城道具訂單紀錄編號LogId</returns>
+        </member>
+        <member name="M:Cocoma.ClawApp.WebApi.Controllers.TaskController.List">
+            <summary>
+            未完成的任務列表
+            </summary>
+            <param name="value"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Cocoma.ClawApp.WebApi.Controllers.TaskController.Exchange(Cocoma.ClawApp.Business.CoreBusiness.TaskBusiness.ViewModels.TaskExchangeViewModel)">
+            <summary>
+            領取任務獎勵
+            </summary>
+            <param name="value"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Cocoma.ClawApp.WebApi.Controllers.NewsTickerController.Post(Cocoma.ClawApp.Business.CoreBusiness.NewsTickerBusiness.ViewModels.NewsTickerApiViewModel)">
+            <summary>
+            APP推播
+            </summary>
+        </member>
+        <member name="M:Cocoma.ClawApp.WebApi.Controllers.IssueTicketController.CreateIssue(Cocoma.ClawApp.Business.CoreBusiness.IssueTicketBusiness.ViewModels.IssueTicketCreateViewModel)">
+            <summary>
+            消費者APP 問題回報提交
+            </summary>
+            <param name="value"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Cocoma.ClawApp.WebApi.Controllers.LeaderboardController.List">
+            <summary>
+            當期排行榜列表
+            </summary>
+            <param name="value"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Cocoma.ClawApp.WebApi.Controllers.LeaderboardController.Search(Cocoma.ClawApp.Business.CoreBusiness.LeaderboardBusiness.ViewModels.LeaderboardApiViewModel)">
+            <summary>
+            搜尋該期排行榜
+            </summary>
+            <param name="value"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Cocoma.ClawApp.WebApi.Controllers.LeaderboardController.DetailMemberInfo">
+            <summary>
+            搜尋該期排行榜
+            </summary>
+            <param name="value"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Cocoma.ClawApp.WebApi.Controllers.MemberController.StoreQRCode(Cocoma.ClawApp.Business.CoreBusiness.MemberBusiness.ViewModels.StoreQRCodeViewModel)">
+            <summary>
+            消費者APP 特約商的QRCode提交
+            </summary>
+            <param name="value"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Cocoma.ClawApp.WebApi.Controllers.MemberController.DepositSub(Cocoma.ClawApp.Business.CoreBusiness.MemberBusiness.ViewModels.DepositSubViewModel)">
+            <summary>
+            消費者APP 消費金額 次數 提交
+            </summary>
+            <param name="value"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Cocoma.ClawApp.WebApi.Controllers.MemberController.PreDepositSub(Cocoma.ClawApp.Business.CoreBusiness.MemberBusiness.ViewModels.PreDepositSubViewModel)">
+            <summary>
+            消費者APP 獲得充值點數
+            </summary>
+            <param name="value"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Cocoma.ClawApp.WebApi.Controllers.MemberController.DepositDel(Cocoma.ClawApp.Business.CoreBusiness.MemberBusiness.ViewModels.DepositDelViewModel)">
+            <summary>
+            消費者APP 消費金額 次數 提交 取消
+            </summary>
+            <param name="value"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Cocoma.ClawApp.WebApi.Controllers.MemberController.Country">
+            <summary>
+            消費者APP 市區鄉鎮列表
+            </summary>
+            <param name="value"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Cocoma.ClawApp.WebApi.Controllers.MemberController.Category">
+            <summary>
+            消費者APP 分類列表
+            </summary>
+            <param name="value"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Cocoma.ClawApp.WebApi.Controllers.MemberController.CooperationSiteList(Cocoma.ClawApp.Business.CoreBusiness.ClientBusiness.ViewModels.GetCooperationSiteViewModel)">
+            <summary>
+            消費者APP 特約商列表
+            </summary>
+            <param name="value"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Cocoma.ClawApp.WebApi.Controllers.MemberController.CooperationSite(System.String)">
+            <summary>
+            消費者APP 特約商細節
+            </summary>
+            <param name="value"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Cocoma.ClawApp.WebApi.Controllers.MemberController.AddAddress(Cocoma.ClawApp.Business.CoreBusiness.MemberBusiness.ViewModels.MemberCreateAddressViewModel)">
+            <summary>
+            新增會員-收件
+            </summary>
+            <param name="value"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Cocoma.ClawApp.WebApi.Controllers.MemberController.DelAddress(Cocoma.ClawApp.Business.CoreBusiness.MemberBusiness.ViewModels.MemberDeleteAddressViewModel)">
+            <summary>
+            新增會員-收件
+            </summary>
+            <param name="value"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Cocoma.ClawApp.WebApi.Controllers.MemberController.ListAddress">
+            <summary>
+            列表收件地址
+            </summary>
+            <param name="value"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Cocoma.ClawApp.WebApi.Controllers.MemberController.UpdateAddress(Cocoma.ClawApp.Business.CoreBusiness.MemberBusiness.ViewModels.MemberUpdateAddressViewModel)">
+            <summary>
+            列表收件地址
+            </summary>
+            <param name="value"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Cocoma.ClawApp.WebApi.Controllers.MemberController.SetToken(Cocoma.ClawApp.WebApi.Controllers.MemberController.MemberSetTokenViewModel)">
+            <summary>
+            setToken
+            </summary>
+            <param name="value"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Cocoma.ClawApp.WebApi.Controllers.MemberController.Coin">
+            <summary>
+            晶幣口袋
+            </summary>
+            <param name="value"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Cocoma.ClawApp.WebApi.Controllers.MemberController.CoinExchange">
+            <summary>
+            晶幣兌獎
+            </summary>
+            <param name="value"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Cocoma.ClawApp.WebApi.Controllers.MemberController.GetPurchasePoint">
+            <summary>
+            消費者APP 直接獲得一次遊戲次數
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Cocoma.ClawApp.WebApi.Controllers.APPVersionController.APPVersion(Cocoma.ClawApp.Business.CoreBusiness.APPVersionBusiness.ViewModels.APPOSViewModel)">
+            <summary>
+            取得當前APP最新版本
+            </summary>
+            <param name="value"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Cocoma.ClawApp.WebApi.Controllers.NewsController.List">
+            <summary>
+            最新消息列表
+            </summary>
+            <param name="value"></param>
+            <returns></returns>
+        </member>
+        <member name="T:Cocoma.ClawApp.WebApi.Controllers.OTPLoginController">
+            <summary>
+            TODO: 舊用戶換新手機,必須提供新舊手機號碼
+            </summary>
+        </member>
+        <member name="T:Cocoma.ClawApp.WebApi.Controllers.ProbabilityTypeListController">
+            <summary>
+            機率型GameType == 1
+            </summary>
+        </member>
+        <member name="M:Cocoma.ClawApp.WebApi.Controllers.MemberProfileController.Level">
+            <summary>
+            回傳當下會員等級
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Cocoma.ClawApp.WebApi.Controllers.MemberProfileController.GetVip">
+            <summary>
+            回傳VIP狀態
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Cocoma.ClawApp.WebApi.Controllers.MemberProfileController.GetVipRemain">
+            <summary>
+            回傳VIP剩餘天數
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Cocoma.ClawApp.WebApi.Controllers.MemberProfileController.GetFreeDeposit">
+            <summary>
+            內購每日領取
+            </summary>
+            <returns></returns>
+        </member>
+    </members>
+</doc>

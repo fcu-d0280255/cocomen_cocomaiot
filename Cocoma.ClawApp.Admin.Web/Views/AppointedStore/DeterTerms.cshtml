@@ -1,0 +1,65 @@
+﻿@using Cocoma.ClawApp.Business.CoreBusiness.ClientBusiness.ViewModels;
+@model ClientAccountViewModel
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cocoma | 加入特約商</title>
+
+    <link href="~/Content/bootstrap.min.css" rel="stylesheet">
+    <link href="~/Fonts/font-awesome/css/font-awesome.css" rel="stylesheet">
+
+    <link href="~/Content/animate.css" rel="stylesheet">
+    <link href="~/Content/style.css" rel="stylesheet">
+
+</head>
+
+<body class="gray-bg">
+
+    <div class="middle-box animated fadeInRight">
+
+        <div class="ibox float-e-margins">
+            <div class="ibox-title">
+                <img style="width:30%;float:right; vertical-align:middle;" src="http://www.cocomen-iot.com/assets/img/cocomen-img/logo-new.jpg" alt="">
+                <h2><b>歡迎加入珂珂瑪特約商</b></h2>
+            </div>
+            <div class="ibox-content">
+                <p>您好，請先詳細填寫公司基本資料並申請後台帳號，愈能詳細完善資料，將能愈快查核您的資料完成審核程序。</p>
+                <p>當您通過審核，您即可從後台新增APP帳號，開始享有服務。</p>
+
+                <p class="text-danger font-bold">公司戶加入過程中將需要提供公司(設立)證明文件圖檔(營利事業登記證)；</p>
+                <p class="text-danger font-bold">個人戶則需提供負責人身分證正反面圖檔；</p>
+
+                <p>請務必詳閱《COCOMEN特約商條款》，遵守其內容條款，若有疑慮可撥打客服電話諮詢，感謝您的配合！</p>
+
+                <p>客服電話：(04) 2312-2991</p>
+                <p>客服信箱： service@cocomen-iot.com</p>
+                <form method="get" action="@Url.Action("Register", "AppointedStore", new { id =  Model.Account })">
+                    <div class="text-danger font-bold"><label> <input type="checkbox" required name="terms" id="terms"><i>　</i>已閱讀過並同意<a target="_blank" href="http://www.cocomen-iot.com/Terms/ASTerms">《COCOMEN特約商條款》</a> </label></div>
+                    </br>
+                    <div class="row">
+
+                        <div class="col-md-12">
+                            <button type="submit" class="btn btn-primary block full-width">申請加入</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+    </script>
+
+</body>
+
+</html>
+

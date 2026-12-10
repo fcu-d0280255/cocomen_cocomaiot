@@ -1,0 +1,101 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Operations Version="1.0" xmlns="http://schemas.microsoft.com/sqlserver/dac/Serialization/2012/02">
+  <Operation Name="Rename Refactor" Key="5b170c9f-696f-4dbb-bafb-879992333e6e" ChangeDateTime="12/12/2016 07:06:49">
+    <Property Name="ElementName" Value="[dbo].[Managers].[AccountType]" />
+    <Property Name="ElementType" Value="SqlSimpleColumn" />
+    <Property Name="ParentElementName" Value="[dbo].[Managers]" />
+    <Property Name="ParentElementType" Value="SqlTable" />
+    <Property Name="NewName" Value="Role" />
+  </Operation>
+  <Operation Name="Rename Refactor" Key="cbf7e26d-c4f9-4627-bd61-10a74de0d1f8" ChangeDateTime="12/12/2016 07:07:06">
+    <Property Name="ElementName" Value="[dbo].[Managers].[AccountStatus]" />
+    <Property Name="ElementType" Value="SqlSimpleColumn" />
+    <Property Name="ParentElementName" Value="[dbo].[Managers]" />
+    <Property Name="ParentElementType" Value="SqlTable" />
+    <Property Name="NewName" Value="RoleStatus" />
+  </Operation>
+  <Operation Name="Rename Refactor" Key="9070ebe5-d43b-4a4c-8aff-1cd9a8d38b8d" ChangeDateTime="12/12/2016 07:07:36">
+    <Property Name="ElementName" Value="[dbo].[Managers].[RoleStatus]" />
+    <Property Name="ElementType" Value="SqlSimpleColumn" />
+    <Property Name="ParentElementName" Value="[dbo].[Managers]" />
+    <Property Name="ParentElementType" Value="SqlTable" />
+    <Property Name="NewName" Value="Status" />
+  </Operation>
+  <Operation Name="Rename Refactor" Key="abc48273-a60e-426c-b28a-df1b0dfcef34" ChangeDateTime="12/12/2016 07:07:47">
+    <Property Name="ElementName" Value="[dbo].[Managers].[Status]" />
+    <Property Name="ElementType" Value="SqlSimpleColumn" />
+    <Property Name="ParentElementName" Value="[dbo].[Managers]" />
+    <Property Name="ParentElementType" Value="SqlTable" />
+    <Property Name="NewName" Value="AccountStatus" />
+  </Operation>
+  <Operation Name="Rename Refactor" Key="06e5ffdb-232c-4f4e-9613-39c8d25b1b6e" ChangeDateTime="12/12/2016 07:41:41">
+    <Property Name="ElementName" Value="[dbo].[Managers].[Role]" />
+    <Property Name="ElementType" Value="SqlSimpleColumn" />
+    <Property Name="ParentElementName" Value="[dbo].[Managers]" />
+    <Property Name="ParentElementType" Value="SqlTable" />
+    <Property Name="NewName" Value="AccountType" />
+  </Operation>
+  <Operation Name="Rename Refactor" Key="f16bb3bd-ca84-49dc-bded-7148153ecfa1" ChangeDateTime="12/13/2016 05:32:28">
+    <Property Name="ElementName" Value="[dbo].[Managers].[FirstName]" />
+    <Property Name="ElementType" Value="SqlSimpleColumn" />
+    <Property Name="ParentElementName" Value="[dbo].[Managers]" />
+    <Property Name="ParentElementType" Value="SqlTable" />
+    <Property Name="NewName" Value="Name" />
+  </Operation>
+  <Operation Name="Rename Refactor" Key="1b3febb7-31d2-478c-b904-6ffe20bce974" ChangeDateTime="12/13/2016 05:32:36">
+    <Property Name="ElementName" Value="[dbo].[Managers].[LastName]" />
+    <Property Name="ElementType" Value="SqlSimpleColumn" />
+    <Property Name="ParentElementName" Value="[dbo].[Managers]" />
+    <Property Name="ParentElementType" Value="SqlTable" />
+    <Property Name="NewName" Value="NickName" />
+  </Operation>
+  <Operation Name="Rename Refactor" Key="a94bfa2a-7d75-4586-8d13-45ea60fd1caf" ChangeDateTime="02/02/2017 08:58:44">
+    <Property Name="ElementName" Value="[dbo].[Managers].[ManagerId]" />
+    <Property Name="ElementType" Value="SqlSimpleColumn" />
+    <Property Name="ParentElementName" Value="[dbo].[Managers]" />
+    <Property Name="ParentElementType" Value="SqlTable" />
+    <Property Name="NewName" Value="Id" />
+  </Operation>
+  <Operation Name="Rename Refactor" Key="76429ba8-d93c-4126-a4b0-8e7cc3dcbbe3" ChangeDateTime="02/02/2017 08:58:55">
+    <Property Name="ElementName" Value="[dbo].[Managers].[ManagerGUID]" />
+    <Property Name="ElementType" Value="SqlSimpleColumn" />
+    <Property Name="ParentElementName" Value="[dbo].[Managers]" />
+    <Property Name="ParentElementType" Value="SqlTable" />
+    <Property Name="NewName" Value="GUID" />
+  </Operation>
+  <Operation Name="Rename Refactor" Key="46e136e9-29d3-4781-9585-8128cc9590a0" ChangeDateTime="10/18/2017 03:16:54">
+    <Property Name="ElementName" Value="[dbo].[StoreLocationType].[Id]" />
+    <Property Name="ElementType" Value="SqlSimpleColumn" />
+    <Property Name="ParentElementName" Value="[dbo].[StoreLocationType]" />
+    <Property Name="ParentElementType" Value="SqlTable" />
+    <Property Name="NewName" Value="LocationType" />
+  </Operation>
+  <Operation Name="Rename Refactor" Key="bdc73457-63eb-4d09-b75e-9c968ca02d98" ChangeDateTime="10/02/2018 09:20:09">
+    <Property Name="ElementName" Value="[dbo].[Table1].[Id]" />
+    <Property Name="ElementType" Value="SqlSimpleColumn" />
+    <Property Name="ParentElementName" Value="[dbo].[Table1]" />
+    <Property Name="ParentElementType" Value="SqlTable" />
+    <Property Name="NewName" Value="AreaCode" />
+  </Operation>
+  <Operation Name="Rename Refactor" Key="dd068889-ca96-4363-a24e-23fcaae81dee" ChangeDateTime="10/02/2018 09:21:14">
+    <Property Name="ElementName" Value="[dbo].[CityCode].[Id]" />
+    <Property Name="ElementType" Value="SqlSimpleColumn" />
+    <Property Name="ParentElementName" Value="[dbo].[CityCode]" />
+    <Property Name="ParentElementType" Value="SqlTable" />
+    <Property Name="NewName" Value="CityCodeName" />
+  </Operation>
+  <Operation Name="Rename Refactor" Key="448281f3-782d-4740-938d-fc8a368f4bc4" ChangeDateTime="10/02/2018 09:21:23">
+    <Property Name="ElementName" Value="[dbo].[CityCode].[CityCodeName]" />
+    <Property Name="ElementType" Value="SqlSimpleColumn" />
+    <Property Name="ParentElementName" Value="[dbo].[CityCode]" />
+    <Property Name="ParentElementType" Value="SqlTable" />
+    <Property Name="NewName" Value="CityCode" />
+  </Operation>
+  <Operation Name="Rename Refactor" Key="f74620c8-0adf-4cec-85b9-5bd6efe665c1" ChangeDateTime="10/02/2018 09:28:46">
+    <Property Name="ElementName" Value="[dbo].[AreaCode].[Id]" />
+    <Property Name="ElementType" Value="SqlSimpleColumn" />
+    <Property Name="ParentElementName" Value="[dbo].[AreaCode]" />
+    <Property Name="ParentElementType" Value="SqlTable" />
+    <Property Name="NewName" Value="AreaCode" />
+  </Operation>
+</Operations>

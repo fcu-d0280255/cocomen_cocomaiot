@@ -1,0 +1,60 @@
+﻿@using Binodata.ClawDevice.Management.Business.CoreBusiness.DeviceBusiness.ViewModels
+@using PagedList
+@using PagedList.Mvc
+@model IPagedList<DeviceWebViewModel>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th><input type="checkbox" name="HeaderCheckbox" id="HeaderCheckbox"></th>
+            <th>合約編號</th>
+            <th>種類</th>
+            <th>店名</th>
+            <th>主機管理者</th>
+            <th>營業者</th>
+            <th>開通狀態</th>
+            <th>機台狀態</th>
+            <th></th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (DeviceWebViewModel deviceModel in Model)
+            {
+            <tr>
+                <td>
+                    <input type="checkbox" name="checkboxs" value="@deviceModel.DeviceGUID.ToString()" />
+                </td>
+                <td>@deviceModel.DeviceContractNumber</td>
+                <td>@deviceModel.DeviceType</td>
+                <td>@deviceModel.LocationName</td>
+                <td>@deviceModel.DeviceManager</td>
+                <td>@deviceModel.Client</td>
+                <td>@deviceModel.ActivateStatusText</td>
+                <td>@deviceModel.UseStatusText</td>
+                <td>
+                    <a class="btn btn-primary btn-circle" href="@Url.Action("Detail", "Devices", new { Area = "DevicesManagement", guid = deviceModel.DeviceGUID.ToString() })"
+                       data-toggle="tooltip" data-placement="bottom" title="詳細資料">
+                        <i class="fa fa-list"></i>
+                    </a>
+                </td>
+                <td>
+                    <a style="@Html.Action("Enable", "Roles", new { roles = "管理者", Area = "ManagersManagement"})" class="btn btn-danger btn-circle btn-delete" href="#modal-form-delete"
+                       data-toggle="modal" title="刪除單筆資料"
+                       data-action="@Url.Action("Delete", "Devices", new { Area = "DevicesManagement", guid = deviceModel.DeviceGUID.ToString() })">
+                        <i class="fa fa-trash-o"></i>
+                    </a>
+                </td>
+
+            </tr>
+        }
+    </tbody>
+</table>
+<div style="@Html.Action("Enable", "Roles", new { roles = "管理者,下層單位", Area = "ManagersManagement"})">
+    <div class="hr-line-dashed"></div>
+    <div>
+        <button class="btn btn-warning" onclick="location.href='@Url.Action("Index", "Devices", new { Area = "DevicesManagement"})'"><i class="fa fa-building-o"></i>&nbsp;指定營運商</button>
+    </div>
+</div>
+
+@Html.PagedListPager(Model, page => Url.Action("IndexPartial", "Devices", new { page }))

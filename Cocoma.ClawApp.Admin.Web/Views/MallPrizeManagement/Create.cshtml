@@ -1,0 +1,245 @@
+﻿@using Cocoma.ClawApp.Business.ViewModels.Mall;
+@using Cocoma.ClawApp.Business.ViewModels.Mall.Prize;
+@using Cocoma.ClawApp.Admin.Web.ViewModels.ShoppingMall.Prize;
+@using Cocoma.ClawApp.Business.CoreBusiness.PrizeBusiness.ViewModel;
+
+@model Cocoma.ClawApp.Admin.Web.ViewModels.ShoppingMall.Page.Management.PrizeCreateView
+@{
+    ViewBag.Title = "Create";
+
+    PrizeCreateRequest prize = Model != null ? Model.Prize : null;
+    PrizeDetail detail = Model != null ? Model.PrizeDetail : null;
+    List<Photo> photos = detail != null ?
+                         detail.Photos.Select(m => new Photo
+                         {
+                             Id = Convert.ToInt64(m.Id),
+                             FileName = m.FileName,
+                             Src = Url.Action("Details", "Photo", new { filename = m.FileName, folder = "Prize" })
+                         })
+                                      .ToList() :
+                         new List<Photo>();
+}
+
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-10">
+        <h2>新增商品</h2>
+        <ol class="breadcrumb">
+            <li>
+                <a href="@Url.Action("Index", "Home")">首頁</a>
+            </li>
+            <li>
+                <a href="@Url.Action("List")">晶幣商城-商品管理</a>
+            </li>
+            <li>
+                <strong>新增商品</strong>
+            </li>
+        </ol>
+    </div>
+    <div class="col-lg-2">
+
+    </div>
+</div>
+
+<div class="wrapper wrapper-content animated fadeInRight">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>新增賓果贈品</h5>
+                </div>
+                <div class="ibox-content">
+
+                    <form method="post" id="create_form" action="@Url.Action("Create")" class="form-horizontal">
+                        @Html.AntiForgeryToken()
+
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label required">商品名稱</label>
+
+                            <div class="col-sm-10">
+                                <input class="form-control" name="Name" type="text" value="@(prize != null ? prize.Name : string.Empty)" />
+                            </div>
+                        </div>
+
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label required">描述</label>
+
+                            <div class="col-sm-10">
+                                <textarea class="form-control" name="Description" type="text" value="@(prize != null ? prize.Description : string.Empty)"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label required">庫存量</label>
+
+                            <div class="col-sm-10">
+                                <input class="form-control" name="Inventory" type="text" value="@(prize != null ? prize.Inventory : 0)" />
+                            </div>
+                        </div>
+
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">IsVoucher:</label>
+
+                            <div class="col-sm-10">
+                                <input name="IsVoucher" type="checkbox" value="True" @(prize != null && prize.IsVoucher ? "checked" : string.Empty) />
+                            </div>
+                        </div>
+
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">特約商</label>
+
+                            <div class="col-sm-10">
+                                @Html.DropDownList("ClientId", Model.ClientItems, new { @class = "form-control" })
+                            </div>
+                        </div>
+
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">上下架</label>
+                            <div class="col-sm-10">
+                                <input name="IsPublic" type="checkbox" value="True" @(prize != null && prize.IsPublic ? "checked" : string.Empty) />
+                            </div>
+                        </div>
+
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">價格(晶幣)</label>
+                            <div class="col-sm-10">
+                                <input class="form-control" name="Price" type="text" value="@(prize != null ? prize.Price : 0)" />
+                            </div>
+                        </div>
+
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label required">晶幣運費</label>
+                            <div class="col-sm-4">
+                                <input class="form-control" name="ExtraFee" type="text" value="@(prize != null ? prize.ExtraFee : 0)" />
+                            </div>
+                            <label class="col-sm-2 control-label required">次數運費</label>
+                            <div class="col-sm-4">
+                                <input class="form-control" name="ShippingDepositFee" type="text" value="@(prize != null ? prize.ShippingDepositFee : 0)" />
+                            </div>
+                            <label class="col-sm-2 control-label required">晶幣服務費</label>
+                            <div class="col-sm-4">
+                                <input class="form-control" name="CoinServiceCharge" type="text" value="@(prize != null ? prize.CoinServiceCharge : 0)" />
+                            </div>
+                            <label class="col-sm-2 control-label required">次數服務費</label>
+                            <div class="col-sm-4">
+                                <input class="form-control" name="DepositServiceCharge" type="text" value="@(prize != null ? prize.DepositServiceCharge : 0)" />
+                            </div>
+                        </div>
+
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label ">規格</label>
+                            <div class="col-sm-10">
+                                <input class="form-control" name="Specification" type="text" value="@(prize != null ? prize.Specification : string.Empty)" />
+                            </div>
+                        </div>
+
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label required">收取方式</label>
+                            <div class="col-sm-10">
+                                @Html.DropDownList("RestrictedReceivingWay", Model.RestrictedReceivingWayItems, new { @class = "form-control" })
+                            </div>
+                        </div>
+
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label required">保留天數</label>
+                            <div class="col-sm-10">
+                                <input class="form-control" name="ExpirationDays" value="@(prize != null ? prize.ExpirationDays : 0)" />
+                            </div>
+                        </div>
+
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label required">分類</label>
+                            <div class="col-sm-10">
+                                @Html.DropDownList("CatalogId", Model.CatalogItems, Model.DefaultCatalog, new { @class = "form-control" })
+                            </div>
+                        </div>
+
+                        <div class="hr-line-dashed"></div>
+                        <div id="photo_region"></div>
+
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+                            <label class="col-sm-12 control-label required">必填欄位</label>
+                            <div class="col-sm-4 col-sm-offset-2">
+                                <button class="btn btn-primary" type="submit">確定</button>
+                            </div>
+                        </div>
+                    </form>
+
+
+                </div>
+                <div class="ibox-footer agile-detail">
+                    <a class="btn btn-warning" href="@Url.Action("List")">
+                        <i class="fa fa-undo"></i>&nbsp;回列表頁
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+
+    @if (HttpContext.Current.IsDebuggingEnabled)
+    {
+        <script type="text/javascript">
+            $(document).ready(function () {
+                if ($('input[name$="Name"]').val() == '')
+                    $('input[name$="Name"]').val("123");
+                if ($('input[name$="Description"]').val() == '')
+                    $('input[name$="Description"]').val("456");
+                if ($('input[name$="Inventory"]').val() == '0')
+                    $('input[name$="Inventory"]').val("100");
+                $('input[name$="IsVoucher"]').prop('checked', true);
+                $('input[name$="IsPublic"]').prop('checked', true);
+                if ($('input[name$="Price"]').val() == '')
+                    $('input[name$="Price"]').val("321");
+                if ($('input[name$="Specification"]').val() == '')
+                    $('input[name$="Specification"]').val("aaa");
+            });
+        </script>
+    }
+
+    @Scripts.Render("~/plugins/vue");
+    @Html.Partial("_PhotoRegionTemplate")
+    <script>
+
+            (function ($) {
+
+                new $.PhotoRegion({
+
+                    el: "#photo_region",
+
+                    data: {
+
+                            images: @Html.Raw(Json.Encode(photos)),
+
+                            title: "商品圖片",
+                            photo_required: true,
+
+                            upload_action: "@Url.Action("Create", "Photo", new { folder = "Prize" })",
+                            upload_model_name: "file",
+
+                            delete_action: "@Url.Action("Delete", "Photo", new { folder = "Prize" })",
+                            delete_model_name: "Id",
+
+                            form_id: "#create_form",
+                            submit_model_name: "PhotoIds",
+                        }
+                });
+
+            })(jQuery);
+
+    </script>
+
+}

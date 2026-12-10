@@ -1,0 +1,70 @@
+﻿@using Cocoma.ClawApp.Business.Models.Mall;
+@using Cocoma.ClawApp.ShoppingMall.Web.ViewModels.Prize;
+
+@{
+    ViewBag.Title = "Index";
+    string urlstring = Request.Url.Scheme + "://" + Request.Url.Authority;
+    string catalog_path = Model.CatalogPath;
+    string catalog_id_path = Model.CatalogIdPath;
+    List<MallCatalog> catalogs = Model.Catalogs;
+    List<PrizeList> prizes = Model.Prizes;
+}
+
+@*<div class="breadcrumbs breadcrumbs-light ">
+        <div class="container">
+            <h1 class="pull-left allfont">晶幣商城</h1>
+        </div>
+    </div>*@
+@*@Html.ActionLink("Home", "Index")*@
+@*@{
+        var names = catalog_path.Split(new string[] { MallCatalog.Separator }, StringSplitOptions.RemoveEmptyEntries);
+        var ids = catalog_id_path.Split(new string[] { MallCatalog.Separator }, StringSplitOptions.RemoveEmptyEntries);
+        for (var i = 0; i < names.Length; i++)
+        {
+            <label>/</label>
+            @Html.ActionLink(names[i], "Catalog", new { CatalogId = ids[i] })
+        }
+    }*@
+
+
+
+@*<ul class="list-row">
+        @foreach (var catalog in catalogs)
+        {
+            <li>
+                @Html.ActionLink(catalog.Name, "Catalog", new { CatalogId = catalog.Id }, new { @class = "list-group-item" })
+            </li>
+        }
+    </ul>*@
+<div class="bg-color-white">
+    <div class="container content-sm">
+        @foreach (var prize in prizes)
+        {
+
+            string imgsrc = prize.Photos.Any() ? Url.Action("Details", "PublicPhoto", new { filename = prize.Photos.First().FileName, folder = "Prize" }) : String.Format("{0}/assets/img/照片準備中.jpg", urlstring);
+
+            <!-- Blog Posts -->
+            <div class="news-v3 bg-color-light margin-bottom-60">
+                <div class="row">
+                    <div class="col-lg-4 easy-block-v1">
+                        <a href="@Url.Action("Detail", new { Id = prize.Id })"><img class="img-responsive" src="@imgsrc" style="padding:2vw;"></a>
+                    </div>
+                    <div class="col-lg-8">
+                        <div class="news-v3-in">
+                            <h4 class="allfont"><a href="@Url.Action("Detail", new { Id = prize.Id })">@prize.Name</a></h4>
+                            <h4 class="allfont">
+                                @prize.Price
+                            </h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+
+            <!-- End Blog Posts -->
+        }
+    </div>
+</div>
+
+

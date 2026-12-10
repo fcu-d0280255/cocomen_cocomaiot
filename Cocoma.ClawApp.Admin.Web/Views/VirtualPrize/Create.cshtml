@@ -1,0 +1,230 @@
+﻿@using Cocoma.ClawApp.Business.CoreBusiness.VirtualPrizeBusiness.ViewModels
+@model VirtualPrizeCreateViewModel
+
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-10">
+        <h2>新增禮物兌換券</h2>
+        <ol class="breadcrumb">
+            <li>
+                <a href="@Url.Action("Index", "Home")">首頁</a>
+            </li>
+            <li>
+                <a href="@Url.Action("Index", "VirtualPrize")">禮物兌換券</a>
+            </li>
+            <li class="active">
+                <strong>新增禮物兌換券</strong>
+            </li>
+        </ol>
+    </div>
+    <div class="col-lg-2">
+
+    </div>
+</div>
+
+<div class="wrapper wrapper-content animated fadeInRight">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>新增禮物兌換券</h5>
+                </div>
+                <div class="ibox-content">
+
+                    <form method="POST" role="form" id="create_form" action="@Url.Action("Create")" class="form-horizontal">
+                        @Html.AntiForgeryToken()
+
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label required">兌獎券名稱</label>
+                            <div class="col-sm-10">
+                                @Html.TextBoxFor(m => m.Name, new { @class = "form-control", placeholder = "" })
+                                @Html.ValidationMessageFor(m => m.Name, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label required">兌獎券說明</label>
+                            <div class="col-sm-10">
+                                @Html.TextAreaFor(m => m.Description, new { @class = "form-control", placeholder = "" })
+                                @Html.ValidationMessageFor(m => m.Description, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">兌獎券額外連結</label>
+                            <div class="col-sm-10">
+                                @Html.TextBoxFor(m => m.ExURL, new { @class = "form-control", placeholder = "" })
+                                @Html.ValidationMessageFor(m => m.ExURL, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label required">兌獎券數量</label>
+                            <div class="col-sm-10">
+                                @Html.TextBoxFor(m => m.Inventory, new { @class = "form-control", placeholder = "" })
+                                @Html.ValidationMessageFor(m => m.Inventory, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div class="hr-line-dashed"></div>
+
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">取得方式</label>
+                            <div class="col-sm-10">
+                                @Html.RadioButtonFor(m => m.ShippingType, 1) 自取
+                                @Html.RadioButtonFor(m => m.ShippingType, 0) 宅配
+                                @Html.RadioButtonFor(m => m.ShippingType, 4) 都可
+                                @Html.RadioButtonFor(m => m.ShippingType, 5) 序號
+                            </div>
+                        </div>
+
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label required">保留天數</label>
+                            <div class="col-sm-10">
+                                @Html.TextBoxFor(m => m.KeepDays, new { @class = "form-control", placeholder = "天數", @Value = 30 })
+                                @Html.ValidationMessageFor(m => m.KeepDays, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label required">返回次數</label>
+                            <div class="col-sm-10">
+                                @Html.TextBoxFor(m => m.RecycleDeposit, new { @class = "form-control", Value = 0 })
+                                @Html.ValidationMessageFor(m => m.RecycleDeposit, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label required">返回晶幣數</label>
+                            <div class="col-sm-10">
+                                @Html.TextBoxFor(m => m.RecycleCoin, new { @class = "form-control", Value = 0 })
+                                @Html.ValidationMessageFor(m => m.RecycleCoin, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label required">返回貨幣狀態</label>
+                            <div class="col-sm-10">
+                                @Html.DropDownList("RecycleStatus", Model.RecycleStatusList, new { @class = "form-control" })
+
+                            </div>
+                        </div>
+
+
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">兌獎券有效期限</label>
+                            <div class="col-sm-10">
+                                @Html.TextBoxFor(m => m.DueDateTime, new { @id = "endDate", @class = "form-control", placeholder = "" })
+                                @Html.ValidationMessageFor(m => m.DueDateTime, "", new { @class = "text-danger" })
+                                @*<input type="text" id="endDate" />*@
+                            </div>
+                        </div>
+
+                        <div class="hr-line-dashed"></div>
+
+                        <div id="photo_region"></div>
+
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+                            <label class="col-sm-12 control-label required">必填欄位</label>
+                            <div class="col-sm-4 col-sm-offset-2">
+                                <button class="btn btn-primary" type="submit" id="submitbtn">確定</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="ibox-footer agile-detail">
+                    <a class="btn btn-warning" href="@Url.Action("Index")">
+                        <i class="fa fa-undo"></i>&nbsp;回列表頁
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+
+    @Styles.Render("~/plugins/datetimepickerStyles")
+
+}
+
+@section Scripts {
+
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/jqueryval")
+    @Scripts.Render("~/plugins/vue")
+    @Html.Partial("_PhotoRegionTemplate")
+    @Scripts.Render("~/plugins/datetimepicker")
+
+    <script src="@Url.Content("~/Scripts/plugins/jquery-ui/jquery-ui.min.js")"></script>
+
+    <script>
+
+        (function ($) {
+
+            $('form').submit(function () {
+
+                var isvalidate = $("#create_form").valid();
+
+                if (isvalidate) {
+                    $("#submitbtn").text('請稍候...');
+                    $("#submitbtn").prop('disabled', true);
+                }
+            });
+
+
+            new $.PhotoRegion({
+
+                el: "#photo_region",
+
+                data: {
+
+                    images: [],
+
+                    title: "上傳圖片",
+                    photo_required: false,
+
+                    upload_action: "@Url.Action("Create", "Photo",new { folder = "Prize"})",
+                    upload_model_name: "file",
+
+                    delete_action: "@Url.Action("Delete", "Photo", new { folder = "Prize"})",
+                    delete_model_name: "Id",
+
+                    form_id: "#create_form",
+                    submit_model_name: "ThumbList",
+                }
+            });
+
+            $.datepicker.regional["tw"] = {
+                dayNames: ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"],
+                dayNamesMin: ["日", "一", "二", "三", "四", "五", "六"],
+                monthNames: ["一月", "二月", "三月", "四月", "五月", "六月", "七月", "八月", "九月", "十月", "十一月", "十二月"],
+                monthNamesShort: ["一月", "二月", "三月", "四月", "五月", "六月", "七月", "八月", "九月", "十月", "十一月", "十二月"],
+                prevText: "上月",
+                nextText: "次月",
+                weekHeader: "週"
+            };
+            $.datepicker.setDefaults($.datepicker.regional["tw"]);
+
+            $('#endDate').datetimepicker({
+                format: 'Y/m/d H:i',
+                onShow: function (ct) {
+                    this.setOptions({
+                        minDate:"d" //today 
+                    })
+                },
+            });
+
+        })(jQuery);
+
+    </script>
+}

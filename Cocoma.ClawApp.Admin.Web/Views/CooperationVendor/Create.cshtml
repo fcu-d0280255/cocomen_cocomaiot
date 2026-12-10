@@ -1,0 +1,159 @@
+﻿@using Cocoma.ClawApp.Business.CoreBusiness.CooperationVendorBusiness.ViewModels
+@model CreateViewModel
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-10">
+        <h2>新增營業地點</h2>
+        <ol class="breadcrumb">
+            <li>
+                <a href="@Url.Action("Dashboard_1", "Dashboards")">首頁</a>
+            </li>
+            <li>
+                <a>營業地點</a>
+            </li>
+            <li class="active">
+                <strong>新增營業地點</strong>
+            </li>
+        </ol>
+    </div>
+    <div class="col-lg-2">
+
+    </div>
+</div>
+
+<div class="wrapper wrapper-content animated fadeInRight">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>新增營業地點</h5>
+                </div>
+                <div class="ibox-content">
+
+
+                    <form method="post" action="@Url.Action("Create")" class="form-horizontal">
+                        
+                        @Html.AntiForgeryToken()
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label required">店名</label>
+                            <div class="col-sm-10">
+                                @Html.TextBoxFor(m => m.LocationCode, new { @class = "form-control", placeholder = "店名" })
+                                @Html.ValidationMessageFor(m => m.LocationCode, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+
+                            <label class="col-sm-2 control-label required">地址</label>
+                            <div class="col-sm-2">
+                                <select class="form-control m-b" name="City" id="Citys"></select>
+                            </div>
+
+                            <div class="col-sm-2">
+                                <select class="form-control m-b" name="Town" id="Towns"></select>
+                            </div>
+
+                            <div class="col-sm-6">
+                                @Html.TextBoxFor(m => m.LocationAddress, new { @class = "form-control", placeholder = "地址" })
+                                @Html.ValidationMessageFor(m => m.LocationAddress, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+
+                            <label class="col-sm-2 control-label">經度</label>
+                            <div class="col-sm-10">
+                                @Html.TextBoxFor(m => m.Longitude, new { @class = "form-control", placeholder = "longitude", type = "number", step="any" })
+                                @Html.ValidationMessageFor(m => m.Longitude, "", new { @class = "text-danger" })
+                            </div>
+
+                        </div>
+
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+
+                            <label class="col-sm-2 control-label">緯度</label>
+                            <div class="col-sm-10">
+                                @Html.TextBoxFor(m => m.Latitude, new { @class = "form-control", placeholder = "latitude", type = "number", step = "any" })
+                                @Html.ValidationMessageFor(m => m.Latitude, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+
+                            <label class="col-sm-2 control-label">店家介紹</label>
+                            <div class="col-sm-10">
+                                @Html.TextAreaFor(m => m.Memo, new { @class = "form-control", placeholder = "店家介紹" })
+                                @Html.ValidationMessageFor(m => m.Memo, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">營業時間</label>
+                            <div class="col-sm-10">
+                                @Html.TextAreaFor(m => m.BusinessHours, new { @class = "form-control", placeholder = "營業時間" })
+                                @Html.ValidationMessageFor(m => m.BusinessHours, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                           <div class="hr-line-dashed"></div>
+
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+                            <label class="col-sm-12 control-label required">必填欄位</label>
+                            <div class="col-sm-4 col-sm-offset-2">
+                                <button class="btn btn-primary" type="submit">確定</button>
+                            </div>
+                        </div>
+                    </form>
+
+
+                </div>
+                <div class="ibox-footer agile-detail">
+                    <a class="btn btn-warning" href="@Url.Action("ClientManagerList", "ClientManager", new { Area = "ClientsManagement"})">
+                        <i class="fa fa-undo"></i>&nbsp;回列表頁
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@section Scripts {
+
+    @Scripts.Render("~/bundles/jqueryval")
+    @Scripts.Render("~/PrivateScripts")
+
+    <script>
+
+        (function($){
+
+            //城鎮互動式選單,前兩個參數為select元件id,第三個為資料源(json格式),後面兩個為初始值(可為空)
+            $.cityPicker("#Citys", "#Towns", @ViewBag.Address, "", "");
+
+            // 經度驗證
+            $.addValidator("longitude", function(value){
+                return value >= -180 && value <= 180;
+            });
+
+            // 緯度驗證
+            $.addValidator("latitude", function(value){
+                return value >= -90 && value <= 90;
+            });
+
+        })(jQuery);
+    </script>
+
+
+}
+

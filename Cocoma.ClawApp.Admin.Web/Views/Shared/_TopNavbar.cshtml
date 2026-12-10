@@ -1,0 +1,24 @@
+﻿
+<div class="row border-bottom">
+    <nav class="navbar navbar-static-top" role="navigation" style="margin-bottom: 0">
+        <div class="navbar-header">
+            <a class="navbar-minimalize minimalize-styl-2 btn btn-primary " href="#"><i class="fa fa-bars"></i> </a>
+        </div>
+        <ul class="nav navbar-top-links navbar-right">
+            <li>
+                <span class="m-r-sm text-muted welcome-message" data-i18n="topnav.welcometext">Hi @User.Identity.Name</span>
+            </li>
+            <li style="@Html.Action( "Enable", "Roles", new { roles = "管理者,經銷商,特約商,TypeA,TypeB,TypeC,TypeD" })">
+                <a href="@Url.Action("Detail", "Setting")">
+                    <i class="fa fa-cog">設定</i>
+                </a>
+            </li>
+            <li>
+                <a href="@Url.Action("LogOut", "Account")">
+                    <i class="fa fa-sign-out">登出</i>
+                </a>
+            </li>
+
+        </ul>
+    </nav>
+</div>

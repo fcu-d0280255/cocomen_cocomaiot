@@ -1,0 +1,116 @@
+﻿
+@{
+    ViewBag.Title = "Create";
+}
+
+
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-10">
+        <h2>新增經銷商帳號</h2>
+        <ol class="breadcrumb">
+            <li>
+                <a href="@Url.Action("Dashboard_1", "Dashboards")">首頁</a>
+            </li>
+            <li>
+                <a>經銷商帳號</a>
+            </li>
+            <li class="active">
+                <strong>新增經銷商帳號</strong>
+            </li>
+        </ol>
+    </div>
+    <div class="col-lg-2">
+
+    </div>
+</div>
+
+<div class="wrapper wrapper-content animated fadeInRight">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>新增經銷商帳號</h5>
+                </div>
+                <div class="ibox-content">
+
+                    <form method="post" action="@Url.Action("Create")" class="form-horizontal">
+                        @Html.AntiForgeryToken()
+
+                        <div class="hr-line-dashed"></div>
+
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label required">帳號</label>
+                            <div class="col-sm-10"><input type="text" placeholder="例.Sam" class="form-control" name=""></div>
+                        </div>
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label required">密碼</label>
+                            <div class="col-sm-10"><input type="password" placeholder="例,限6位數以上" class="form-control" name="password"></div>
+                        </div>
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label required">密碼確認</label>
+                            <div class="col-sm-10"><input type="password" placeholder="例,限6位數以上" class="form-control" name="password"></div>
+                        </div>
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label required">姓名</label>
+                            <div class="col-sm-10"><input type="text" placeholder="例.Sam" class="form-control" name=""></div>
+                        </div>
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">手機</label>
+                            <div class="col-sm-10"><input type="text" placeholder="例.0933847564" class="form-control" name=""></div>
+                        </div>
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">信箱</label>
+                            <div class="col-sm-10"><input type="text" placeholder="例.Sam@gmail.com" class="form-control" name=""></div>
+                        </div>
+                        <div class="form-group">
+                            <label class="col-sm-12 control-label required">必填欄位</label>
+                            <div class="col-sm-4 col-sm-offset-2">
+                                <button class="btn btn-primary" type="submit">確定</button>
+                            </div>
+                        </div>
+                    </form>
+
+
+                </div>
+                <div class="ibox-footer agile-detail">
+                    <button class="btn btn-warning" onclick="location.href='@Url.Action("Detail", "Distributor")'">
+                        <i class="fa fa-undo"></i>&nbsp;回上一頁
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+@section Styles {
+    @Styles.Render("~/Content/plugins/iCheck/iCheckStyles")
+}
+
+@section Scripts {
+    @Scripts.Render("~/plugins/iCheck")
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+
+            $('.i-checks').iCheck({
+                checkboxClass: 'icheckbox_square-green',
+                radioClass: 'iradio_square-green',
+            });
+
+        });
+    </script>
+}
+
+
+
+
+
+

@@ -1,0 +1,246 @@
+﻿@using Cocoma.ClawApp.Business.CoreBusiness.ClientBusiness.ViewModels
+@model CreateViewModel
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-10">
+        <h2>新增經銷商</h2>
+        <ol class="breadcrumb">
+            <li>
+                <a href="@Url.Action("Index", "Home")">首頁</a>
+            </li>
+            <li>
+                <a href="@Url.Action("Index")">經銷商</a>
+            </li>
+            <li class="active">
+                <strong>新增經銷商</strong>
+            </li>
+        </ol>
+    </div>
+    <div class="col-lg-2">
+
+    </div>
+</div>
+
+<div class="wrapper wrapper-content animated fadeInRight">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>新增經銷商</h5>
+                </div>
+                <div class="ibox-content">
+
+
+                    <form method="post" action="@Url.Action("Create")" class="form-horizontal" role="form" id="create_form">
+
+                        @Html.AntiForgeryToken()
+                        <div class="form-group">
+                            @Html.LabelFor(m => m.Name, new { @class = "col-sm-2 control-label required" })
+                            <div class="col-sm-10">
+                                @Html.TextBoxFor(m => m.Name, new { @class = "form-control", placeholder = "名稱" })
+                                @Html.ValidationMessageFor(m => m.Name, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+                            @Html.LabelFor(m => m.ClientAliasesName, new { @class = "col-sm-2 control-label" })
+                            <div class="col-sm-10">
+                                @Html.TextBoxFor(m => m.ClientAliasesName, new { @class = "form-control", placeholder = Html.DisplayNameFor(m => m.ClientAliasesName) })
+                            </div>
+                        </div>
+
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">地址</label>
+                            <div class="col-sm-2">
+                                <select class="form-control m-b" name="City" id="Citys"></select>
+                            </div>
+
+                            <div class="col-sm-2">
+                                <select class="form-control m-b" name="Town" id="Towns"></select>
+                            </div>
+
+                            <div class="col-sm-6">
+                                @Html.TextBoxFor(m => m.LocationAddress, new { @class = "form-control", placeholder = Html.DisplayNameFor(m => m.LocationAddress) })
+                                @Html.ValidationMessageFor(m => m.LocationAddress, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+                            @Html.LabelFor(m => m.Longitude, new { @class = "col-sm-2 control-label" })
+                            <div class="col-sm-10">
+                                @Html.TextBoxFor(m => m.Longitude, new { @class = "form-control", placeholder = "longitude", type = "number", step = "any" })
+                                @Html.ValidationMessageFor(m => m.Longitude, "", new { @class = "text-danger" })
+                            </div>
+
+                        </div>
+
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+                            @Html.LabelFor(m => m.Latitude, new { @class = "col-sm-2 control-label" })
+                            <div class="col-sm-10">
+                                @Html.TextBoxFor(m => m.Latitude, new { @class = "form-control", placeholder = "latitude", type = "number", step = "any" })
+                                @Html.ValidationMessageFor(m => m.Latitude, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+                            @Html.LabelFor(m => m.BusinessHours, new { @class = "col-sm-2 control-label" })
+                            <div class="col-sm-10">
+                                @Html.TextAreaFor(m => m.BusinessHours, new { @class = "form-control", placeholder = Html.DisplayNameFor(m => m.BusinessHours) })
+                                @Html.ValidationMessageFor(m => m.BusinessHours, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+                            @Html.LabelFor(m => m.Telephone, new { @class = "col-sm-2 control-label required" })
+                            <div class="col-sm-10">
+                                @Html.TextBoxFor(m => m.Telephone, new { @class = "form-control", placeholder = Html.DisplayNameFor(m => m.Telephone) })
+                                @Html.ValidationMessageFor(m => m.Telephone, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+                            @Html.LabelFor(m => m.Fax, new { @class = "col-sm-2 control-label" })
+                            <div class="col-sm-10">
+                                @Html.TextBoxFor(m => m.Fax, new { @class = "form-control", placeholder = Html.DisplayNameFor(m => m.Fax) })
+                                @Html.ValidationMessageFor(m => m.Fax, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+                            @Html.LabelFor(m => m.IDN, new { @class = "col-sm-2 control-label required" })
+                            <div class="col-sm-10">
+                                @Html.TextBoxFor(m => m.IDN, new { @class = "form-control", placeholder = "身分證或統編" })
+                                @Html.ValidationMessageFor(m => m.IDN, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div class="form-group font-bold text-danger" style="position: absolute;left: 20%;"><i class="fa fa-info-circle"></i> 如姓名中有難字者，則需提供身分證，以利銀行作業</div>
+
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group  has-error">
+                            @Html.LabelFor(m => m.Memo, new { @class = "col-sm-2 control-label required" })
+                            <div class="col-sm-10">
+                                @Html.TextBoxFor(m => m.Memo, new { @class = "form-control", placeholder = Html.DisplayNameFor(m => m.Memo) })
+                                @Html.ValidationMessageFor(m => m.Memo, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group has-error">
+                            @Html.LabelFor(m => m.Email, new { @class = "col-sm-2 control-label required" })
+                            <div class="col-sm-10">
+                                @Html.TextBoxFor(m => m.Email, new { @class = "form-control", placeholder = Html.DisplayNameFor(m => m.Email) })
+                                @Html.ValidationMessageFor(m => m.Email, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group  has-error">
+                            @Html.LabelFor(m => m.FinancialCode, new { @class = "col-sm-2 control-label required" })
+                            <div class="col-sm-10">
+                                @Html.TextBoxFor(m => m.FinancialCode, new { @class = "form-control", placeholder = Html.DisplayNameFor(m => m.FinancialCode) })
+                                @Html.ValidationMessageFor(m => m.FinancialCode, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group  has-error">
+                            @Html.LabelFor(m => m.BankAccount, new { @class = "col-sm-2 control-label required" })
+                            <div class="col-sm-10">
+                                @Html.TextBoxFor(m => m.BankAccount, new { @class = "form-control", placeholder = Html.DisplayNameFor(m => m.BankAccount) })
+                                @Html.ValidationMessageFor(m => m.BankAccount, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+                            <label class="col-sm-12 control-label required">必填欄位</label>
+                            <div class="col-sm-4 col-sm-offset-2">
+                                <button class="btn btn-primary" type="submit" id="submitbtn">確定</button>
+                            </div>
+                        </div>
+                    </form>
+
+
+                </div>
+                <div class="ibox-footer agile-detail">
+                    <a class="btn btn-warning" href="@Url.Action("Index", "Client")">
+                        <i class="fa fa-undo"></i>&nbsp;回列表頁
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@section Scripts {
+
+    @Scripts.Render("~/bundles/jqueryval")
+    @Scripts.Render("~/PrivateScripts")
+
+    <script>
+
+        (function($){
+
+            $('form').submit(function () {
+
+                var isvalidate = $("#create_form").valid();
+
+                if (isvalidate) {
+                    $("#submitbtn").text('請稍候...');
+                    $("#submitbtn").prop('disabled', true);
+                }
+            });
+
+            //城鎮互動式選單,前兩個參數為select元件id,第三個為資料源(json格式),後面兩個為初始值(可為空)
+            $.cityPicker("#Citys", "#Towns", @ViewBag.Address, "", "");
+
+            // 經度驗證
+            $.addValidator("longitude", function(value){
+                return value >= -180 && value <= 180;
+            });
+
+            // 緯度驗證
+            $.addValidator("latitude", function(value){
+                return value >= -90 && value <= 90;
+            });
+
+            // 地址自動轉換經緯度
+           $("#LocationAddress").change(function () {
+
+            var citys =$('#Citys').val();
+            var towns= $('#Towns').val();
+            var locationAddress=$('#LocationAddress').val();
+            var address = citys+towns+locationAddress;
+            var url='@Url.Action("GetLatLng", "Account")';
+            var totalurl = url+"?address="+address;
+
+            $.ajax({
+                method: "GET",
+                dataType: "json",
+                url: totalurl,
+                success: function (data) {
+                    $('#Latitude').val(data.Latitude);
+                    $('#Longitude').val(data.Longitude);
+                }
+            });
+        });
+
+        })(jQuery);
+    </script>
+
+
+}
+

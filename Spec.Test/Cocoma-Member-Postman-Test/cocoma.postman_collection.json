@@ -1,0 +1,348 @@
+{
+	"variables": [],
+	"info": {
+		"name": "cocoma",
+		"_postman_id": "aae7d03e-c007-d857-4be9-92d11544806f",
+		"description": "",
+		"schema": "https://schema.getpostman.com/json/collection/v2.0.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "RegisterOTP",
+			"request": {
+				"url": "http://localhost:6140/api/RegisterOTP?phone=0928657289",
+				"method": "GET",
+				"header": [],
+				"body": {},
+				"description": "register otp"
+			},
+			"response": []
+		},
+		{
+			"name": "PingPong",
+			"request": {
+				"url": "http://localhost:6140/api/PingPong",
+				"method": "GET",
+				"header": [
+					{
+						"key": "phone",
+						"value": "0928657289",
+						"description": ""
+					},
+					{
+						"key": "token",
+						"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJiaW5vZGF0YS5jb20iLCJhdWQiOiJjb2NvbWEiLCJzdWIiOiJjb2NvbWFfdXNlciIsImlhdCI6MTQ5MjU5MTk4NC41OTkyMTg5LCJleHAiOjE0OTI2NzgzODQuNjAwMjQ0NSwiZHRvIjoicmxlZVB4bEg4dTFuVW56clZNVUFsNDR5THcyc2Fzb241bGo2YmFXVGUrNWVYOWovaW1jRlE5NkhGdkdmUWppVUdYVjljVk85cWYzNzd6M0RnRnJLSlk2dklFeE1WOUY3MWdRRXJFeVB5dEtuY3JiT2xpeU50cEVqNGdJOHlTaVZrVjhQd0ZkankwUG0rdWJ0eHBHVkJ3VkttMEFKVG5nN2xNVndGTE0zTFAwUkxSaWRIQzhDLy9lcGRhK3VnTk1rIn0.kW68AMRroPLNKfJMaaNY8I7yYsDhAwoYRQU1qS1uk8g",
+						"description": ""
+					}
+				],
+				"body": {},
+				"description": "token pingpong"
+			},
+			"response": []
+		},
+		{
+			"name": "OTPLogin",
+			"request": {
+				"url": "http://localhost:6140/api/OTPLogin?phone=0928657289&otp=661167",
+				"method": "GET",
+				"header": [],
+				"body": {},
+				"description": "otplogin"
+			},
+			"response": []
+		},
+		{
+			"name": "GetProfile",
+			"request": {
+				"url": "http://localhost:6140/api/GetProfile",
+				"method": "GET",
+				"header": [
+					{
+						"key": "phone",
+						"value": "0928657289",
+						"description": ""
+					},
+					{
+						"key": "token",
+						"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJiaW5vZGF0YS5jb20iLCJhdWQiOiJjb2NvbWEiLCJzdWIiOiJjb2NvbWFfdXNlciIsImlhdCI6MTQ5MjU5MTk4NC41OTkyMTg5LCJleHAiOjE0OTI2NzgzODQuNjAwMjQ0NSwiZHRvIjoicmxlZVB4bEg4dTFuVW56clZNVUFsNDR5THcyc2Fzb241bGo2YmFXVGUrNWVYOWovaW1jRlE5NkhGdkdmUWppVUdYVjljVk85cWYzNzd6M0RnRnJLSlk2dklFeE1WOUY3MWdRRXJFeVB5dEtuY3JiT2xpeU50cEVqNGdJOHlTaVZrVjhQd0ZkankwUG0rdWJ0eHBHVkJ3VkttMEFKVG5nN2xNVndGTE0zTFAwUkxSaWRIQzhDLy9lcGRhK3VnTk1rIn0.kW68AMRroPLNKfJMaaNY8I7yYsDhAwoYRQU1qS1uk8g",
+						"description": ""
+					}
+				],
+				"body": {},
+				"description": "get profile"
+			},
+			"response": []
+		},
+		{
+			"name": "GameResult",
+			"request": {
+				"url": "http://localhost:6140/api/GameResult",
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"description": ""
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{ \"TaskId\": \"636285396664171781\", \"Value\": \"1\", \"ResultCode\": 0, \"ResultMessage\": \"Good\" }"
+				},
+				"description": "game result"
+			},
+			"response": []
+		},
+		{
+			"name": "StartGamePost",
+			"request": {
+				"url": "http://localhost:6140/api/StartGame",
+				"method": "POST",
+				"header": [
+					{
+						"key": "phone",
+						"value": "0928657289",
+						"description": ""
+					},
+					{
+						"key": "token",
+						"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJiaW5vZGF0YS5jb20iLCJhdWQiOiJjb2NvbWEiLCJzdWIiOiJjb2NvbWFfdXNlciIsImlhdCI6MTQ5MjU5MTk4NC41OTkyMTg5LCJleHAiOjE0OTI2NzgzODQuNjAwMjQ0NSwiZHRvIjoicmxlZVB4bEg4dTFuVW56clZNVUFsNDR5THcyc2Fzb241bGo2YmFXVGUrNWVYOWovaW1jRlE5NkhGdkdmUWppVUdYVjljVk85cWYzNzd6M0RnRnJLSlk2dklFeE1WOUY3MWdRRXJFeVB5dEtuY3JiT2xpeU50cEVqNGdJOHlTaVZrVjhQd0ZkankwUG0rdWJ0eHBHVkJ3VkttMEFKVG5nN2xNVndGTE0zTFAwUkxSaWRIQzhDLy9lcGRhK3VnTk1rIn0.kW68AMRroPLNKfJMaaNY8I7yYsDhAwoYRQU1qS1uk8g",
+						"description": ""
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"description": ""
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{ \"Mac\": \"buiqXm/4lAOtZeCtKB3LUn0dK1z3vaFrWklQGptRt16OOJg7Xf+13OryJqz9uuRzPkj8/QWR2t6QDif9ugor44PLCND92l/tgHAqxAxcWLN2LIfX9/03PKb8VaQVb9zKCdR6DK/3I0C8evdRhyQIQztypTZxRmFqcyocN0FG9vDswldnB1SRsWDeotb3UGwb\" }"
+				},
+				"description": "start game by post"
+			},
+			"response": []
+		},
+		{
+			"name": "SetProfilePost",
+			"request": {
+				"url": "http://localhost:6140/api/SetProfile",
+				"method": "POST",
+				"header": [
+					{
+						"key": "phone",
+						"value": "0928657289",
+						"description": ""
+					},
+					{
+						"key": "token",
+						"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJiaW5vZGF0YS5jb20iLCJhdWQiOiJjb2NvbWEiLCJzdWIiOiJjb2NvbWFfdXNlciIsImlhdCI6MTQ5MjU5MTk4NC41OTkyMTg5LCJleHAiOjE0OTI2NzgzODQuNjAwMjQ0NSwiZHRvIjoicmxlZVB4bEg4dTFuVW56clZNVUFsNDR5THcyc2Fzb241bGo2YmFXVGUrNWVYOWovaW1jRlE5NkhGdkdmUWppVUdYVjljVk85cWYzNzd6M0RnRnJLSlk2dklFeE1WOUY3MWdRRXJFeVB5dEtuY3JiT2xpeU50cEVqNGdJOHlTaVZrVjhQd0ZkankwUG0rdWJ0eHBHVkJ3VkttMEFKVG5nN2xNVndGTE0zTFAwUkxSaWRIQzhDLy9lcGRhK3VnTk1rIn0.kW68AMRroPLNKfJMaaNY8I7yYsDhAwoYRQU1qS1uk8g",
+						"description": ""
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"description": ""
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{ \"Gender\": 1, \"Name\": \"sean\", \"Birthday\": \"20001210121100\" }"
+				},
+				"description": "set profile by post"
+			},
+			"response": []
+		},
+		{
+			"name": "CocoMachineSite",
+			"request": {
+				"url": "http://localhost:21611/api/CocoMachineSite",
+				"method": "GET",
+				"header": [],
+				"body": {},
+				"description": "get cocoma machine location"
+			},
+			"response": []
+		},
+		{
+			"name": " CooperationSite",
+			"request": {
+				"url": "http://localhost:6140/api/CooperationSite",
+				"method": "GET",
+				"header": [],
+				"body": {},
+				"description": "get cooperation location"
+			},
+			"response": []
+		},
+		{
+			"name": "Encode",
+			"request": {
+				"url": "http://localhost:6140/api/encode",
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"description": ""
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{ \"Mac\": \"9e:65:f9:0c:57:24\" }"
+				},
+				"description": "encode barcode"
+			},
+			"response": []
+		},
+		{
+			"name": "PlayLog",
+			"request": {
+				"url": "http://localhost:6140/api/deviceplaylog",
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"description": ""
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{ \"Mac\": \"9e:65:f9:0d:77:60\", \"WhichPage\": 1, \"PageSize\": 10 }"
+				},
+				"description": "list play log"
+			},
+			"response": []
+		},
+		{
+			"name": "PublishPrizeList",
+			"request": {
+				"url": "http://localhost:6140/api/PublishPrizeList",
+				"method": "POST",
+				"header": [],
+				"body": {},
+				"description": "列出上架贈品"
+			},
+			"response": []
+		},
+		{
+			"name": "ProbabilityType",
+			"request": {
+				"url": "http://localhost:6140/api/ProbabilityTypeList",
+				"method": "POST",
+				"header": [],
+				"body": {},
+				"description": "機率型贈品"
+			},
+			"response": []
+		},
+		{
+			"name": "UpdateBallByNumber",
+			"request": {
+				"url": "http://localhost:6140/api/UpdateBallByNumber",
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"description": ""
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"BallNumber\": 2,\n    \"Value\": 10\n}\n"
+				},
+				"description": "更新彩球"
+			},
+			"response": []
+		},
+		{
+			"name": "CommLoginTest",
+			"request": {
+				"url": "http://localhost:21611/api/CommLogin",
+				"method": "GET",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"description": ""
+					},
+					{
+						"key": "token",
+						"value": "Sg4WBniS/TNAcyAO2DE9bnP9pW9SkU8ObHBZGT5qN4+CObJ+gp9CuLfDp1EFDc2QQp1acGJ//TvDOa6hj8U53kyoRlJLH+PfY2eNKMfGDl5z5TrgfZ0/iUqlXbA6RDOE62T1hqoXVupi/8FMBBZPE3YksVC/9DonZO6nEHhBl/KbxbhFBPHKIL0N0wsfkRM+4aXibsjjss/LLy8wdrVlCM8akxvUBwPsi9CEGeQKjbwitixRutv+0SvWnLQQzfoYr84c9l5YnaQz6HgPkoJIhw==",
+						"description": ""
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"Account\": \"kk\",\n\t\"Password\": \"123456\"\n}"
+				},
+				"description": "comm server sign in"
+			},
+			"response": []
+		},
+		{
+			"name": "CommLogin",
+			"request": {
+				"url": "http://localhost:21611/api/CommLogin",
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"description": ""
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"Account\": \"gg\",\n\t\"Password\": \"123456\"\n}"
+				},
+				"description": "comm server sign in"
+			},
+			"response": []
+		},
+		{
+			"name": "StartGameMockTest",
+			"request": {
+				"url": "http://localhost:6140/api/StartGame",
+				"method": "GET",
+				"header": [
+					{
+						"key": "phone",
+						"value": "0928657289",
+						"description": ""
+					},
+					{
+						"key": "token",
+						"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJiaW5vZGF0YS5jb20iLCJhdWQiOiJjb2NvbWEiLCJzdWIiOiJjb2NvbWFfdXNlciIsImlhdCI6MTQ5MjU5MTk4NC41OTkyMTg5LCJleHAiOjE0OTI2NzgzODQuNjAwMjQ0NSwiZHRvIjoicmxlZVB4bEg4dTFuVW56clZNVUFsNDR5THcyc2Fzb241bGo2YmFXVGUrNWVYOWovaW1jRlE5NkhGdkdmUWppVUdYVjljVk85cWYzNzd6M0RnRnJLSlk2dklFeE1WOUY3MWdRRXJFeVB5dEtuY3JiT2xpeU50cEVqNGdJOHlTaVZrVjhQd0ZkankwUG0rdWJ0eHBHVkJ3VkttMEFKVG5nN2xNVndGTE0zTFAwUkxSaWRIQzhDLy9lcGRhK3VnTk1rIn0.kW68AMRroPLNKfJMaaNY8I7yYsDhAwoYRQU1qS1uk8g",
+						"description": ""
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{ \"Mac\": \"buiqXm/4lAOtZeCtKB3LUn0dK1z3vaFrWklQGptRt16OOJg7Xf+13OryJqz9uuRzPkj8/QWR2t6QDif9ugor44PLCND92l/tgHAqxAxcWLN2LIfX9/03PKb8VaQVb9zKCdR6DK/3I0C8evdRhyQIQztypTZxRmFqcyocN0FG9vDswldnB1SRsWDeotb3UGwb\" }"
+				},
+				"description": "start game mock test"
+			},
+			"response": []
+		},
+		{
+			"name": "getunlockstore",
+			"request": {
+				"url": "http://localhost:21611/api/storelocation/getunlockstore",
+				"method": "GET",
+				"header": [
+					{
+						"key": "token",
+						"value": "osVI090oqOMwZiesLR0oKp8qubxYbI0w8EPpE0ypvDMcCDcuiGQo1VoWk4n6rR4UnjD5cB0weVl+ATamMa+UWZNe+ZKAsYS77r92LplXTy4BFE8b3HWSTI+/QaCMHvQMeomORQGhrD+l5vapwTzwCwjdb3L2p6EMrNZC0yLnNlv7FMHOW0t9n/+bwCNGoayExcbVbc93SiFxTE1er4qwXZyk/d2LKtlklUcmmx4jjNF8eagrszbFxVLZrR0lYc9O22Bnghr/cp1xxUOuLdQLiGk81me7SeKI0kNq6qeXMDk=",
+						"description": ""
+					}
+				],
+				"body": {},
+				"description": ""
+			},
+			"response": []
+		}
+	]
+}

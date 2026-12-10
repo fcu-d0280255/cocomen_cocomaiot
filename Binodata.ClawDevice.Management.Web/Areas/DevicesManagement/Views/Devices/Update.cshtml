@@ -1,0 +1,113 @@
+﻿@model Binodata.ClawDevice.Management.Business.CoreBusiness.DeviceBusiness.ViewModels.UpdateDeviceViewModel
+
+@{
+    ViewBag.Title = "Update";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-10">
+        <h2>更新裝置</h2>
+        <ol class="breadcrumb">
+            <li>
+                <a href="@Url.Action("Index", "Devices")">首頁</a>
+            </li>
+            <li>
+                <a>裝置</a>
+            </li>
+            <li class="active">
+                <strong>更新裝置</strong>
+            </li>
+        </ol>
+    </div>
+    <div class="col-lg-2">
+
+    </div>
+</div>
+
+
+
+<div class="wrapper wrapper-content animated fadeInRight">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>更新裝置</h5>
+                </div>
+                <div class="ibox-content">
+                    @using (Html.BeginForm("Update", "Devices", FormMethod.Post, new { @class = "form-horizontal" }))
+                    {
+                        @Html.AntiForgeryToken()
+                        <form method="get" class="form-horizontal">
+                            @Html.HiddenFor(model => Model.DeviceGUID)
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.DeviceContractNumber, htmlAttributes: new { @class = "control-label col-md-2" })
+                                <label class="col-sm-10 control-label-left">@Html.DisplayFor(model => model.DeviceContractNumber)</label>
+                                @Html.HiddenFor(model => Model.DeviceContractNumber)
+                            </div>
+                            <div class="hr-line-dashed"></div>
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.DeviceMacAddress, htmlAttributes: new { @class = "control-label col-md-2" })
+                                <label class="col-sm-10 control-label-left">@Html.DisplayFor(model => model.DeviceMacAddress)</label>
+                                @Html.HiddenFor(model => Model.DeviceMacAddress)
+                            </div>
+                            <div class="hr-line-dashed"></div>
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.DeviceType, htmlAttributes: new { @class = "control-label col-md-2" })
+                                <label class="col-sm-10 control-label-left">@Html.DisplayFor(model => model.DeviceType)</label>
+                            </div>
+                            <div class="hr-line-dashed"></div>
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.LocationViewModel.LocationAddress, htmlAttributes: new { @class = "control-label col-md-2" })
+                                <label class="col-sm-10 control-label-left">@Html.DisplayFor(model => model.LocationViewModel.LocationAddress)</label>
+                            </div>
+                            <div class="hr-line-dashed"></div>
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.LocationViewModel.LocationCode, htmlAttributes: new { @class = "control-label col-md-2" })
+                                <label class="col-sm-10 control-label-left">@Html.DisplayFor(model => model.LocationViewModel.LocationCode)</label>
+                            </div>
+                            <div class="hr-line-dashed"></div>
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.ClientName, htmlAttributes: new { @class = "control-label col-md-2" })
+                                @if (Model.ClientName != null)
+                                {
+                                    <label class="col-sm-10 control-label-left">@Html.DisplayFor(model => model.ClientName)</label>
+                                    @Html.HiddenFor(model => model.ClientGuid)
+                                }
+                                else
+                                {
+                                    <div class="col-sm-10">
+                                        @Html.DropDownListFor(m => m.ClientGuid, Model.ClientList, new { @class = "form-control m-b" })
+                                    </div>
+                                }
+                               
+                            </div>
+                            <div class="hr-line-dashed"></div>
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.Memo, htmlAttributes: new { @class = "control-label col-md-2" })
+                                <div class="col-sm-10">@Html.TextBoxFor(model => model.Memo, new { @class = "form-control", placeholder = "備註" })</div>
+                            </div>
+                            <div class="hr-line-dashed"></div>
+                            <div class="form-group">
+                                <div class="col-sm-4 col-sm-offset-2">
+                                    <button class="btn btn-primary" type="submit">確定</button>
+                                </div>
+                            </div>
+                        </form>
+                    }
+                </div>
+                <div class="ibox-footer agile-detail">
+                    <a class="btn btn-warning" href="@Url.Action("Index", "Devices", new { Area = "DevicesManagement"})">
+                        <i class="fa fa-undo"></i>&nbsp;回列表頁
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div>
+    @Html.ActionLink("Back to List", "Index")
+</div>

@@ -1,0 +1,149 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="format-detection" content="telephone=no">
+    <title>Cocomen | @ViewBag.Title</title>
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+
+    @using Cocoma.ClawApp.ShoppingMall.Web.ViewModels.User
+    @using Cocoma.ClawApp.ShoppingMall.Web.ViewModels.Page
+    @{
+        LoginView member = Model != null && Model is AuthenticatedView ? Model.UserInfo : null;
+    }
+
+    <!-- Web Fonts -->
+    <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/font-awesome/4.3.0/css/font-awesome.min.css">
+
+    <!-- CSS Global Compulsory -->
+    @*@{ var urlstring = Request.Url.Scheme + "://" + Request.Url.Authority; }
+        <link rel="stylesheet" href=@String.Format("{0}/assets/plugins/bootstrap/css/bootstrap.min.css", urlstring)>
+        <link rel="stylesheet" href=@String.Format("{0}/assets/css/style.css", urlstring)>
+
+        <!-- CSS Header and Footer -->
+        <link rel="stylesheet" href=@String.Format("{0}/assets/css/headers/header-v6.css", urlstring)>
+        <link rel="stylesheet" href=@String.Format("{0}/assets/css/footers/footer-v1.css", urlstring)>
+
+        <!-- CSS Implementing Plugins -->
+        <link rel="stylesheet" href=@String.Format("{0}/assets/plugins/animate.css", urlstring)>
+        <link rel="stylesheet" href=@String.Format("{0}/assets/plugins/line-icons/line-icons.css", urlstring)>
+        <link rel="stylesheet" href=@String.Format("{0}/assets/plugins/font-awesome/css/font-awesome.min.css", urlstring)>
+        <link rel="stylesheet" href=@String.Format("{0}/assets/plugins/flexslider/flexslider.css", urlstring)>
+        <link rel="stylesheet" href=@String.Format("{0}/assets/plugins/bxslider/jquery.bxslider.css", urlstring)>
+        <link rel="stylesheet" href=@String.Format("{0}/assets/plugins/fancybox/source/jquery.fancybox.css", urlstring)>
+        <link rel="stylesheet" href=@String.Format("{0}/assets/plugins/cube-portfolio/cubeportfolio/css/cubeportfolio.min.css", urlstring)>
+        <link rel="stylesheet" href=@String.Format("{0}/assets/plugins/cube-portfolio/cubeportfolio/custom/custom-cubeportfolio.css", urlstring)>
+        <link rel="stylesheet" href=@String.Format("{0}/assets/plugins/revolution-slider/rs-plugin/css/settings.css", urlstring) type="text/css" media="screen">
+        <!-- CSS Pages Style -->
+        <link rel="stylesheet" href=@String.Format("{0}/assets/css/pages/page_one.css", urlstring)>
+
+        <!-- CSS Theme -->
+        <link rel="stylesheet" href=@String.Format("{0}/assets/css/theme-colors/default.css", urlstring) id="style_color">
+        <link rel="stylesheet" href=@String.Format("{0}/assets/css/theme-skins/dark.css", urlstring)>
+
+        <!-- CSS Customization -->
+        <link rel="stylesheet" href=@String.Format("{0}/assets/css/custom.css", urlstring)>*@
+
+    <link rel="stylesheet" href="~/assets/plugins/bootstrap/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/assets/css/style.css" />
+
+    <!-- CSS Header and Footer -->
+    <link rel="stylesheet" href="~/assets/css/headers/header-v6.css" />
+    <link rel="stylesheet" href="~/assets/css/footers/footer-v1.css" />
+
+    <!-- CSS Implementing Plugins -->
+    <link rel="stylesheet" href="~/assets/plugins/animate.css" />
+    <link rel="stylesheet" href="~/assets/plugins/line-icons/line-icons.css" />
+    <link rel="stylesheet" href="~/assets/plugins/font-awesome/css/font-awesome.min.css" />
+    <link rel="stylesheet" href="~/assets/plugins/flexslider/flexslider.css" />
+    <link rel="stylesheet" href="~/assets/plugins/bxslider/jquery.bxslider.css" />
+    <link rel="stylesheet" href="~/assets/plugins/fancybox/source/jquery.fancybox.css" />
+    <link rel="stylesheet" href="~/assets/plugins/cube-portfolio/cubeportfolio/css/cubeportfolio.min.css" />
+    <link rel="stylesheet" href="~/assets/plugins/cube-portfolio/cubeportfolio/custom/custom-cubeportfolio.css" />
+    <link rel="stylesheet" href="~/assets/plugins/revolution-slider/rs-plugin/css/settings.css" type="text/css" media="screen">
+    <!-- CSS Pages Style -->
+    <link rel="stylesheet" href="~/assets/css/pages/page_one.css" />
+
+    <!-- CSS Theme -->
+    <link rel="stylesheet" href="~/assets/css/theme-colors/default.css" id="style_color">
+    <link rel="stylesheet" href="~/assets/css/theme-skins/dark.css" />
+
+    <!-- CSS Customization -->
+    <link rel="stylesheet" href="~/assets/css/custom.css" />
+    <style>
+        .allfont {
+            font-family: "微軟正黑體";
+        }
+
+        .container {
+            padding-right: 0;
+            padding-left: 0;
+        }
+    </style>
+</head>
+<body class="header-fixed header-fixed-space allfont">
+    @*<div class="container">
+            <div class="row">
+                <div class="col-md-12 col-xs-12 col-sm-12 col-lg-12" >
+                    <img class="img-responsive" src="@String.Format("{0}/assets/img/商品列表-晶幣商城切圖.png",urlstring)" />
+                    <div style="position : absolute; left : 80%; top : 20%">
+                        @if (member != null)
+                        {
+                            <label>會員：</label>
+                                @member.Name
+                            <label style=" color : aliceblue">晶幣：</label>
+                            <h3> @member.CoinDeposit </h3>
+                            <label>球數：</label>
+                                @member.BallDeposit
+
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>*@
+
+
+
+    @RenderBody()
+
+
+
+    <!-- JS Global Compulsory -->
+    <script type="text/javascript" src="~/assets/plugins/jquery/jquery.min.js"></script>
+    <script type="text/javascript" src="~/assets/plugins/jquery/jquery-migrate.min.js"></script>
+    <script type="text/javascript" src="~/assets/plugins/bootstrap/js/bootstrap.min.js"></script>
+    <!-- JS Implementing Plugins -->
+    <script type="text/javascript" src="~/assets/plugins/back-to-top.js"></script>
+    <script type="text/javascript" src="~/assets/plugins/smoothScroll.js"></script>
+    <script type="text/javascript" src="~/assets/plugins/flexslider/jquery.flexslider-min.js"></script>
+    <script type="text/javascript" src="~/assets/plugins/fancybox/source/jquery.fancybox.pack.js"></script>
+    <script type="text/javascript" src="~/assets/plugins/revolution-slider/rs-plugin/js/jquery.themepunch.tools.min.js"></script>
+    <script type="text/javascript" src="~/assets/plugins/revolution-slider/rs-plugin/js/jquery.themepunch.revolution.min.js"></script>
+    <script type="text/javascript" src="~/assets/plugins/cube-portfolio/cubeportfolio/js/jquery.cubeportfolio.min.js"></script>
+    <!-- JS Customization -->
+    <script type="text/javascript" src="~/assets/js/custom.js"></script>
+    <!-- JS Page Level -->
+    <script type="text/javascript" src="~/assets/js/app.js"></script>
+    <script type="text/javascript" src="~/assets/js/plugins/fancy-box.js"></script>
+    <script type="text/javascript" src="~/assets/js/plugins/style-switcher.js"></script>
+    <script type="text/javascript" src="~/assets/js/plugins/cube-portfolio/cube-portfolio-4.js"></script>
+    <script type="text/javascript" src="~/assets/js/plugins/revolution-slider.js"></script>
+    @RenderSection("scripts", required: false)
+    <script type="text/javascript">
+        jQuery(document).ready(function () {
+            App.init();
+            FancyBox.initFancybox();
+            StyleSwitcher.initStyleSwitcher();
+            RevolutionSlider.initRSfullWidth();
+        });
+    </script>
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+    @RenderSection("scripts", required: false)
+</body>
+</html>
+

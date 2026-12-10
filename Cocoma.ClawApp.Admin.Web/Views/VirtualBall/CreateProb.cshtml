@@ -1,0 +1,97 @@
+﻿@using Cocoma.ClawApp.Business.CoreBusiness.BallBusiness.ViewModel
+@model CreateProbBallViewModel
+
+@{
+    ViewBag.Title = "新增虛擬彩球";
+}
+
+
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-10">
+        <h2>新增虛擬彩球</h2>
+        <ol class="breadcrumb">
+            <li>
+                <a href="@Url.Action("Index", "Home")">首頁</a>
+            </li>
+            <li>
+                <a href="@Url.Action("Index", "VirtualBall")">彩球管理</a>
+            </li>
+            <li class="active">
+                <strong>新增虛擬彩球</strong>
+            </li>
+        </ol>
+    </div>
+    <div class="col-lg-2">
+
+    </div>
+</div>
+
+<div class="wrapper wrapper-content animated fadeInRight">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>新增虛擬彩球</h5>
+                </div>
+                <div class="ibox-content">
+
+                    <form method="post" role="form" id="createprob_form" action="@Url.Action("CreateProb")" class="form-horizontal">
+                        @Html.AntiForgeryToken()
+
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label required">彩球編號</label>
+                            <div class="col-sm-10">
+                                @Html.TextBoxFor(m => m.BallNumber, new { @class = "form-control", placeholder = "彩球編號", type = "number", min = 101, max = 199 })
+                                @Html.ValidationMessageFor(m => m.BallNumber, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label required">權數</label>
+                            <div class="col-sm-10" id="ProbabilityDiv">
+                                @Html.TextBoxFor(m => m.Value, new { @class = "form-control", placeholder = "權數", type = "number", min = "0", max = "1000" })
+                                @Html.ValidationMessageFor(m => m.Value, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="col-sm-12 control-label required">必填欄位</label>
+                            <div class="col-sm-4 col-sm-offset-2">
+                                <button class="btn btn-primary" type="submit" id="submitbtn">確定</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="ibox-footer agile-detail">
+                    <a class="btn btn-warning" href="@Url.Action("Index")">
+                        <i class="fa fa-undo"></i>&nbsp;回列表頁
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/jqueryval")
+    <script type="text/javascript">
+        $(document).ready(function () {
+
+            $('form').submit(function () {
+
+                var isvalidate = $("#createprob_form").valid();
+
+                if (isvalidate) {
+                    $("#submitbtn").text('請稍候...');
+                    $("#submitbtn").prop('disabled', true);
+                }
+            });
+
+        });
+
+    </script>
+}
+

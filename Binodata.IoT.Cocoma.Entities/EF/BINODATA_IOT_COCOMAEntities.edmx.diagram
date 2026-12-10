@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="aa3cb5286717440eb17f1ad5dbc90489" Name="Diagram1" ZoomLevel="82">
+        <EntityTypeShape EntityType="BINODATA_IOT_COCOMAModel.C__RefactorLog" Width="1.5" PointX="7.75" PointY="7" IsExpanded="true" />
+        <EntityTypeShape EntityType="BINODATA_IOT_COCOMAModel.AccountStatus" Width="1.5" PointX="8.75" PointY="1" IsExpanded="true" />
+        <EntityTypeShape EntityType="BINODATA_IOT_COCOMAModel.Clients" Width="1.5" PointX="0.75" PointY="5.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="BINODATA_IOT_COCOMAModel.Devices" Width="1.5" PointX="6" PointY="1.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="BINODATA_IOT_COCOMAModel.DeviceTransaction" Width="1.5" PointX="7.75" PointY="9" IsExpanded="true" />
+        <EntityTypeShape EntityType="BINODATA_IOT_COCOMAModel.DeviceType" Width="1.5" PointX="2.75" PointY="10" IsExpanded="true" />
+        <EntityTypeShape EntityType="BINODATA_IOT_COCOMAModel.ManagementStatus" Width="1.5" PointX="4.75" PointY="10" IsExpanded="true" />
+        <EntityTypeShape EntityType="BINODATA_IOT_COCOMAModel.Managers" Width="1.5" PointX="3" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BINODATA_IOT_COCOMAModel.TaskLogs" Width="1.5" PointX="9.75" PointY="7" IsExpanded="true" />
+        <EntityTypeShape EntityType="BINODATA_IOT_COCOMAModel.UseStatusType" Width="1.5" PointX="10.75" PointY="1" IsExpanded="true" />
+        <AssociationConnector Association="BINODATA_IOT_COCOMAModel.FK_Clients_Clients1" ManuallyRouted="false" />
+        <AssociationConnector Association="BINODATA_IOT_COCOMAModel.FK_Managers_ClientId" ManuallyRouted="false" />
+        <AssociationConnector Association="BINODATA_IOT_COCOMAModel.DevicesClientsRegister" ManuallyRouted="false" />
+        <EntityTypeShape EntityType="BINODATA_IOT_COCOMAModel.ClientRentTransactionRecord" Width="1.5" PointX="10.375" PointY="10.75" />
+        <EntityTypeShape EntityType="BINODATA_IOT_COCOMAModel.ClientRentSetting" Width="1.5" PointX="3" PointY="6.75" />
+        <AssociationConnector Association="BINODATA_IOT_COCOMAModel.FK_ClientRentSetting_ClientId" />
+        <EntityTypeShape EntityType="BINODATA_IOT_COCOMAModel.Picture" Width="1.5" PointX="3" PointY="12.875" />
+        <EntityTypeShape EntityType="BINODATA_IOT_COCOMAModel.StoreLocationType" Width="1.5" PointX="3.125" PointY="15.25" />
+        <EntityTypeShape EntityType="BINODATA_IOT_COCOMAModel.AreaCode" Width="1.5" PointX="0.75" PointY="20.75" />
+        <EntityTypeShape EntityType="BINODATA_IOT_COCOMAModel.CityCode" Width="1.5" PointX="0.75" PointY="18.5" />
+        <EntityTypeShape EntityType="BINODATA_IOT_COCOMAModel.AccountType" Width="1.5" PointX="8.375" PointY="3.75" />
+        <EntityTypeShape EntityType="BINODATA_IOT_COCOMAModel.StoreLocations" Width="1.5" PointX="5.375" PointY="15.875" />
+        <AssociationConnector Association="BINODATA_IOT_COCOMAModel.FK_StroeLocations_AreaCode" />
+        <AssociationConnector Association="BINODATA_IOT_COCOMAModel.FK_StroeLocations_CityCode" />
+        <AssociationConnector Association="BINODATA_IOT_COCOMAModel.FK_Devices_LocationId" />
+        <AssociationConnector Association="BINODATA_IOT_COCOMAModel.FK_StoreLocations_LocationId" />
+        <AssociationConnector Association="BINODATA_IOT_COCOMAModel.FK_StroeLocations_LocationTypeId" />
+        <AssociationConnector Association="BINODATA_IOT_COCOMAModel.ManagersLocations" />
+        </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

@@ -1,0 +1,124 @@
+﻿@using Cocoma.ClawApp.Business.CoreBusiness.VirtualExchangeRecordBusiness.ViewModels
+@model VirtualExchangeQRCreateViewModel
+@{
+    ViewBag.Title = "產生QR送禮條碼";
+}
+
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-10">
+        <h2>產生QR送禮條碼</h2>
+        <ol class="breadcrumb">
+            <li>
+                <a href="@Url.Action("Index", "Home")">首頁</a>
+            </li>
+            <li>
+                <a href="@Url.Action("List", "VirtualPrizeRecord")">QR贈送虛擬票券</a>
+            </li>
+            <li class="active">
+                <strong>產生QR送禮條碼</strong>
+            </li>
+        </ol>
+    </div>
+    <div class="col-lg-2">
+
+    </div>
+</div>
+
+<div class="wrapper wrapper-content animated fadeInRight">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>產生QR送禮條碼</h5>
+                </div>
+                <div class="ibox-content">
+                    <form method="post" action="@Url.Action("Create")" class="form-horizontal">
+                        @Html.AntiForgeryToken()
+
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label required">虛擬票券</label>
+                            <div class="col-sm-10">
+                                @Html.DropDownListFor(m => m.VirtualPrizeGUID, Model.VirtualPrizeList, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(m => m.VirtualPrizeGUID, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                        <div class="hr-line-dashed"></div>
+
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label required">產生份數</label>
+                            <div class="col-sm-10">
+                                @Html.TextBoxFor(m => m.Batch, new { @class = "form-control", placeholder = "", type = "number", min = 1 })
+                                @Html.ValidationMessageFor(m => m.Batch, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label required">有效日期</label>
+                            <div class="col-sm-10">
+                                @Html.TextBoxFor(m => m.DueDateTime, new { @id = "dueDateTime", @class = "form-control", placeholder = "" })
+                                @Html.ValidationMessageFor(m => m.DueDateTime, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+                            <label class="col-sm-12 control-label required">必填欄位</label>
+                            <div class="col-sm-4 col-sm-offset-2">
+                                <button class="btn btn-primary" type="submit">確定</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="ibox-footer agile-detail">
+                    <button class="btn btn-warning" onclick="location.href='@Url.Action("Index", "Home")'">
+                        <i class="fa fa-undo"></i>&nbsp;回上一頁
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+
+    @Styles.Render("~/plugins/datetimepickerStyles")
+
+}
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    @Scripts.Render("~/plugins/datetimepicker")
+
+
+    <script src="@Url.Content("~/Scripts/plugins/jquery-ui/jquery-ui.min.js")"></script>
+    <script>
+
+        (function ($) {
+
+            $.datepicker.regional["tw"] = {
+                dayNames: ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"],
+                dayNamesMin: ["日", "一", "二", "三", "四", "五", "六"],
+                monthNames: ["一月", "二月", "三月", "四月", "五月", "六月", "七月", "八月", "九月", "十月", "十一月", "十二月"],
+                monthNamesShort: ["一月", "二月", "三月", "四月", "五月", "六月", "七月", "八月", "九月", "十月", "十一月", "十二月"],
+                prevText: "上月",
+                nextText: "次月",
+                weekHeader: "週"
+            };
+            $.datepicker.setDefaults($.datepicker.regional["tw"]);
+
+            $('#dueDateTime').datetimepicker({
+                format: 'Y/m/d H:i',
+                onShow: function (ct) {
+                    this.setOptions({
+                        minDate: 'today'
+                    })
+                },
+            });
+
+        })(jQuery);
+
+    </script>
+}
+
+
+

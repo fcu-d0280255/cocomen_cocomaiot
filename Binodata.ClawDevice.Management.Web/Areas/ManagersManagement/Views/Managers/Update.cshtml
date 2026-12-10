@@ -1,0 +1,103 @@
+﻿@using Binodata.ClawDevice.Management.Business.CoreBusiness.ManagersBusiness.Models
+@model EditViewModel
+
+@{
+    ViewBag.Title = "Update";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-10">
+        <h2>更新總部帳號</h2>
+        <ol class="breadcrumb">
+            <li>
+                <a href="@Url.Action("Dashboard_1", "Dashboards")">首頁</a>
+            </li>
+            <li>
+                <a>總部帳號</a>
+            </li>
+            <li class="active">
+                <strong>更新總部帳號</strong>
+            </li>
+        </ol>
+    </div>
+    <div class="col-lg-2">
+
+    </div>
+</div>
+
+<div class="wrapper wrapper-content animated fadeInRight">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>更新總部帳號</h5>
+                </div>
+                <div class="ibox-content">
+
+                    <form method="POST" action="@Url.Action("Update")" class="form-horizontal">
+                        @Html.AntiForgeryToken()
+                        @Html.HiddenFor( m => m.ManagerGUID )
+                        <div class="form-group">
+                            <label class="col-md-2 control-label">帳號</label>
+                            <label class="col-md-10 control-label-left">@Model.Account</label>
+                        </div>
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">姓名</label>
+                            <div class="col-sm-10">
+                                @Html.TextBoxFor(m => m.Name, new { @class = "form-control", placeholder = "姓名" })
+                                @Html.ValidationMessageFor(m => m.Name, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">暱稱</label>
+                            <div class="col-sm-10">
+                                @Html.TextBoxFor(m => m.NickName, new { @class = "form-control", placeholder = "暱稱" })
+                            </div>
+                        </div>
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+                            <label class="col-md-2 control-label">角色</label>
+                            <label class="col-md-10 control-label-left">@Model.Role</label>
+                        </div>
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">手機</label>
+                            <div class="col-sm-10">
+                                @Html.TextBoxFor(m => m.CellPhoneNumber, new { @class = "form-control", placeholder = "手機" })
+                            </div>
+                        </div>
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">信箱</label>
+                            <div class="col-sm-10">
+                                @Html.TextBoxFor(m => m.Mail, new { @class = "form-control", placeholder = "信箱" })
+                            </div>
+                        </div>
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+                            <div class="col-sm-4 col-sm-offset-2">
+                                <button class="btn btn-primary" type="submit">確定</button>
+                            </div>
+                        </div>
+                    </form>
+
+                </div>
+                <div class="ibox-footer agile-detail">
+                    <a class="btn btn-warning" href="@Url.Action("ManagersList", "Managers", new { Area = "ManagersManagement"})">
+                        <i class="fa fa-undo"></i>&nbsp;回列表頁
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+
+    @Scripts.Render("~/bundles/jqueryval")
+}
+
+

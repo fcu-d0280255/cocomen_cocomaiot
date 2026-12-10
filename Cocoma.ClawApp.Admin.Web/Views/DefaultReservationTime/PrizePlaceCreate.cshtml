@@ -1,0 +1,89 @@
+﻿@using Cocoma.ClawApp.Business.CoreBusiness.ReservationTimeBusiness.ViewModels
+@model PrizePlaceCreateViewModel
+@{
+    ViewBag.Title = "Create";
+}
+
+
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-10">
+        <h2>新增預約時間</h2>
+        <ol class="breadcrumb">
+            <li>
+                <a href="@Url.Action("Index", "Home")">首頁</a>
+            </li>
+            <li>
+                <a href="@Url.Action("Index")">預約時間設定管理列</a>
+            </li>
+            <li class="active">
+                <strong>新增預約時間</strong>
+            </li>
+        </ol>
+    </div>
+    <div class="col-lg-2">
+
+    </div>
+</div>
+
+<div class="wrapper wrapper-content animated fadeInRight">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>新增預約時間</h5>
+                </div>
+                <div class="ibox-content">
+
+                    <form method="post" id="create_form" action="@Url.Action("PrizePlaceCreate")" class="form-horizontal">
+
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label required">地點</label>
+
+                            <div class="col-sm-10">
+                                @Html.DropDownList("PlaceId", Model.Place, new { @class = "form-control" })
+                            </div>
+                        </div>
+
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label required">商品</label>
+
+                            <div class="col-sm-10">
+                                @Html.DropDownList("PrizeGuid", Model.Prize, new { @class = "form-control" })
+                            </div>
+                        </div>
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+                            <div class="col-sm-4 col-sm-offset-2">
+                                <button class="btn btn-primary" type="submit">確定</button>
+                            </div>
+                        </div>
+                    </form>
+
+
+                </div>
+                <div class="ibox-footer agile-detail">
+                    <a class="btn btn-warning" href="@Url.Action("Index")">
+                        <i class="fa fa-undo"></i>&nbsp;回列表頁
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@section Styles {
+
+    @Styles.Render("~/plugins/datetimepickerStyles")
+
+}
+@section Scripts {
+
+    @Scripts.Render("~/bundles/jqueryval")
+    @Scripts.Render("~/plugins/datetimepicker")
+
+}
+
+
+
+

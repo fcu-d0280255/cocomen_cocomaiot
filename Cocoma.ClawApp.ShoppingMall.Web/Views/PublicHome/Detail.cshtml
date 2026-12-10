@@ -1,0 +1,93 @@
+﻿@using Cocoma.ClawApp.Business.CoreBusiness.PrizeBusiness.ViewModel;
+@using Cocoma.ClawApp.ShoppingMall.Web.ViewModels.Prize;
+
+
+@model Cocoma.ClawApp.ShoppingMall.Web.ViewModels.Page.PublicPrizeDetailView
+@{
+    ViewBag.Title = "Detail";
+    PrizeDetail detail = Model != null ? Model.Prize : null;
+    List<Photo> photos = detail != null ?
+                         detail.Photos.Select(m => new Photo
+                         {
+                             Id = Convert.ToInt64(m.Id),
+                             FileName = m.FileName,
+                             Src = Url.Action("Details", "PublicPhoto", new { filename = m.FileName, folder = "Prize" })
+                         })
+                                      .ToList() :
+                 new List<Photo>();
+}
+
+@if (Model == null || Model.Prize == null)
+{
+    <label>Empty</label>
+}
+else
+{
+    <!--=== Breadcrumbs ===-->
+    <div class="breadcrumbs breadcrumbs-light">
+        <div class="container">
+            <h1 class="pull-left allfont">@Model.Prize.Name</h1>
+        </div>
+    </div><!--/breadcrumbs-->
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6 md-margin-bottom-50">
+                <div class="ms-showcase2-template">
+                    <!-- Master Slider -->
+                    <div class="master-slider ms-skin-default" id="masterslider">
+                        <div class="ms-slide">
+                            @foreach (var photo in photos)
+                            {
+                                <img class="img-responsive" src=@photo.Src alt="">
+                            }
+                        </div>
+
+                    </div>
+                    <!-- End Master Slider -->
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="shop-product-heading">
+                    <h2 style="font-size:30px;">@Model.Prize.Name</h2><br>
+
+                </div><!--/end shop product social-->
+                <p style="font-size:20px;">晶幣數：@Model.Prize.Price</p><br>
+                <p style="font-size:20px;">宅配費用：@Model.Prize.ExtraFee</p><br>
+                <p style="font-size:20px;"> @Model.Prize.Description</p><br>
+
+
+
+            </div>
+        </div><!--/end row-->
+    </div>
+    
+    @*<div class="thumb" style="display: inline-block">
+            <a href="#modal-form-image-@photo.Id" data-toggle="modal"><img src=@photo.Src style="height : 50vh; width : 100vw" onerror="this.style.display='none'"></a>
+        </div>*@
+
+}
+
+@*@foreach (var photo in photos)
+{
+
+    <div id="modal-form-image-@photo.Id" class="modal fade" aria-hidden="true">
+        <div>
+            <div class="modal-content">
+                <div class="modal-body">
+                    <div class="row">
+                        <div>
+                            <div class="ibox-content">
+                                <form class="form-horizontal">
+                                    <img alt="image" class="img-responsive" src=@photo.Src style="display:block; margin:auto;">
+                                </form>
+                            </div>
+                            <div class="text-center">
+                                <button class="btn btn-w-m btn-primary" type="submit" data-dismiss="modal"><strong>關閉</strong></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}*@

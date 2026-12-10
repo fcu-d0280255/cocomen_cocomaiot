@@ -1,0 +1,97 @@
+﻿@using Cocoma.ClawApp.Business.CoreBusiness.OrderBusiness.ViewModels
+@model PurchaseOrderInvoiceViewModel
+
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-10">
+        <h2>更新發票資訊</h2>
+        <ol class="breadcrumb">
+            <li>
+                <a href="@Url.Action("Index", "Home")">首頁</a>
+            </li>
+            <li>
+                <a href="@Url.Action("Index", "PurchaseOrder")">購買訂單管理</a>
+            </li>
+            <li class="active">
+                <strong>更新發票資訊</strong>
+            </li>
+        </ol>
+    </div>
+    <div class="col-lg-2">
+
+    </div>
+</div>
+
+<div class="wrapper wrapper-content animated fadeInRight">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>更新發票資訊</h5>
+                </div>
+                <div class="ibox-content">
+
+                    <form method="POST" role="form" id="create_form" action="@Url.Action("CreateInvoice")" class="form-horizontal">
+                        @Html.AntiForgeryToken()
+
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label required">訂單編號</label>
+                            <div class="col-sm-10">
+                                @Html.TextBoxFor(m => m.OrderNo, new { @class = "form-control", placeholder = "", @readonly = "readonly" })
+                                @Html.ValidationMessageFor(m => m.OrderNo, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label required">發票資訊</label>
+                            <div class="col-sm-10">
+                                @Html.TextAreaFor(m => m.InvoiceMemo, new { @class = "form-control", placeholder = "" })
+                                @Html.ValidationMessageFor(m => m.InvoiceMemo, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+                            <label class="col-sm-12 control-label required">必填欄位</label>
+                            <div class="col-sm-4 col-sm-offset-2">
+                                <button class="btn btn-primary" type="submit" id="submitbtn">確定</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="ibox-footer agile-detail">
+                    <a class="btn btn-warning" href="@Url.Action("Index")">
+                        <i class="fa fa-undo"></i>&nbsp;回列表頁
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/jqueryval")
+    @Scripts.Render("~/plugins/vue")
+    @Html.Partial("_PhotoRegionTemplate")
+    <script>
+
+        (function ($) {
+
+            $('form').submit(function () {
+
+                var isvalidate = $("#create_form").valid();
+
+                if (isvalidate) {
+                    $("#submitbtn").text('請稍候...');
+                    $("#submitbtn").prop('disabled', true);
+                }
+            });
+
+
+        })(jQuery);
+
+    </script>
+}

@@ -1,0 +1,160 @@
+﻿
+@{
+    ViewBag.Title = "List";
+}
+
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-10">
+        <h2>商品管理</h2>
+        <ol class="breadcrumb">
+            <li>
+                <a href="@Url.Action("Index", "Home")">首頁</a>
+            </li>
+            <li>
+                <a>晶幣商城</a>
+            </li>
+            <li>
+                <strong>商品管理</strong>
+            </li>
+        </ol>
+    </div>
+</div>
+
+<div class="wrapper wrapper-content animated fadeInRight">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>商品管理</h5>
+                </div>
+                <div class="ibox-content">
+                    <div class="row">
+                        <div class="col-sm-1 m-b-xs">
+                            <button class="btn btn-primary" onclick="location.href='@Url.Action("Create")'"><i class="fa fa-plus"></i>&nbsp;新增</button>
+                        </div>
+                    </div>
+                    <div class="hr-line-dashed"></div>
+                    <table class="table table-striped table-bordered table-hover dataTables-example ">
+                        <thead>
+                            <tr>
+                                <th>Id</th>
+                                <th>商品名稱</th>
+                                <th>分類</th>
+                                <th>價格</th>
+                                <th>額外費用</th>
+                                <th>庫存數量</th>
+                                @*<th>Is Voucher</th>*@
+                                <th>上下架</th>
+                                <th>詳細資訊</th>
+                                <th>排序權重</th>
+                                <th>修改排序權重</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+
+                            @foreach (var prize in Model)
+                            {
+                                <tr>
+                                    <td>@prize.Id</td>
+                                    <td>@prize.Name</td>
+                                    <td>
+                                        @foreach (var item in prize.Catalogs)
+                                        {
+                                            @item.NameCache
+                                        }
+                                    </td>
+                                    <td>@prize.Price</td>
+                                    <td>
+                                        晶幣運費: @prize.ExtraFee<br />
+                                        次數運費: @prize.ShippingDepositFee<br />
+                                        晶幣服務費: @prize.CoinServiceCharge<br />
+                                        次數服務費: @prize.DepositServiceCharge
+                                    </td>
+                                    <td>@prize.Inventory</td>
+                                    @*<td>@prize.IsVoucher</td>*@
+                                    <td>
+                                        @if (@prize.IsPublic)
+                                        {<i class="fa fa-check-circle-o"></i>}
+                                    </td>
+                                    <td>
+                                        <a class="btn btn-primary btn-circle" href="@Url.Action("Detail", new { Id = prize.Id })"
+                                           data-toggle="tooltip" data-placement="bottom" title="詳細資料">
+                                            <i class="fa fa-list"></i>
+                                        </a>
+                                    </td>
+                                    <td>@prize.SortWeight</td>
+                                    <td>
+                                        <a class="btn btn-warning btn-circle" href="#modal-form-update-@prize.Id" data-toggle="modal" title="修改權重">
+                                            <i class="fa fa-edit"></i>
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+
+                        </tbody>
+
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@foreach (var item in Model)
+{
+    @EditDialog(item.Id)
+}
+@helper EditDialog(string prizeid)
+{
+    <div id="modal-form-update-@prizeid" class="modal fade" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <div class="row">
+                        <div>
+                            <h3 class="m-t-none m-b">修改權數</h3>
+                            <div class="ibox-content">
+                                <form method="POST" action="@Url.Action("EditSortWight", "MallPrizeManagement")" class="form-horizontal">
+                                    <input type="hidden" name="Id" value="@prizeid">
+                                    <div class="form-group">
+                                        <label class="col-sm-2 control-label required">權數</label>
+                                        <div class="col-sm-10">
+                                            <input id="SortWeight" name="SortWeight" type="number" min="0" max="1000" placeholder="請輸入0~1000數字" class="form-control">
+                                        </div>
+                                    </div>
+                                    <div class="text-center">
+                                        <button class="btn btn-w-m btn-danger btn-ok" type="submit"><strong>確定</strong></button>
+                                        <button class="btn btn-w-m btn-primary" data-dismiss="modal"><strong>取消</strong></button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+@section Styles {
+    @Styles.Render("~/Content/plugins/dataTables/dataTablesStyles")
+}
+
+@section Scripts {
+    @Scripts.Render("~/plugins/dataTables")
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+
+            $('.dataTables-example').DataTable({
+                "pageLength": 50,
+                "order": [[0, "desc"]]
+            });
+
+        });
+
+        function Refresh() {
+            location.reload();
+        }
+    </script>
+}

@@ -1,0 +1,5 @@
+﻿CREATE TABLE [dbo].[APPStatus]
+(
+	[Id] INT NOT NULL PRIMARY KEY,
+	[TypeName] NVARCHAR (50) NULL
+)

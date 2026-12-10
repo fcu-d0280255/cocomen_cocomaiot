@@ -1,0 +1,115 @@
+﻿@using Cocoma.ClawApp.ShoppingMall.Web.ViewModels.Prize;
+@using Cocoma.ClawApp.Business.Models.Mall;
+
+@model Cocoma.ClawApp.ShoppingMall.Web.ViewModels.Page.PrizeExchangeView
+
+
+@{
+    ViewBag.Title = "Exchange";
+    string urlstring = Request.Url.Scheme + "://" + Request.Url.Authority;
+
+    IEnumerable<SelectListItem> receiving_way = Model.ReceivingWay;
+    PrizeDetail prize = Model.Prize;
+}
+
+@if (HttpContext.Current.IsDebuggingEnabled)
+{
+    <script type="text/javascript">
+        $(document).ready(function () {
+            if ($('input[name$="ShippingInfo.ContactName"]').val() == '')
+                $('input[name$="ShippingInfo.ContactName"]').val("AAA");
+            if ($('input[name$="ShippingInfo.ContactPhone"]').val() == '')
+                $('input[name$="ShippingInfo.ContactPhone"]').val("0487");
+            if ($('input[name$="ShippingInfo.PostalCode"]').val() == '')
+                $('input[name$="ShippingInfo.PostalCode"]').val("404");
+            if ($('input[name$="ShippingInfo.ContactAddress"]').val() == '')
+                $('input[name$="ShippingInfo.ContactAddress"]').val("BBB");
+        });
+    </script>
+}
+
+<script type="text/javascript">
+        $(document).ready(function () {
+            var ddl_receiving_way = $("#ReceivingWay");
+
+            select_receiving_way(ddl_receiving_way);
+        });
+        function exchange_button_enable(enable) {
+            var btn_exchange = $("input#btn_exchange");
+
+            btn_exchange.prop("disabled", !enable);
+        }
+        function select_receiving_way(trigger) {
+            var shipping_info_panel = $("div#shipping_info");
+
+            exchange_button_enable(true);
+            shipping_info_panel.hide();
+            if ($(trigger).val() == @((int)ReceivingWayEnum.None))
+                exchange_button_enable(false);
+            else if ($(trigger).val() == @((int)ReceivingWayEnum.Shipping))
+                shipping_info_panel.show();
+        }
+</script>
+
+<h2>Exchange</h2>
+
+@if (prize != null)
+{
+    @Html.ActionLink("<<", "Detail", new { Id = prize.Id })
+}
+<hr />
+@if (Model == null)
+{
+
+}
+else
+{
+    @Html.Label("Name: ")@Html.Label(prize.Name)<br />
+    @Html.Label("Price: ")@Html.Label(prize.Price.ToString())<br />
+    @Html.Label("Extra fee: ")@Html.Label(prize.ExtraFee.ToString())<br />
+    @Html.Label("------------")<br />
+    @Html.Label("Total cost: ")@Html.Label((prize.Price + prize.ExtraFee).ToString())<br />
+
+    <br />
+
+    if (Model.UserInfo.Os == "android")
+    {
+        @Model.UserInfo.Os
+        <form method="get" id="exchange_form" action="@Url.Action("Exchange")">
+            @Html.HiddenFor(model => model.PrizeId)
+            @Html.HiddenFor(model => model.IsVoucher)
+            <label>ReceivingWay</label>
+            @Html.DropDownListFor(model => model.ReceivingWay, receiving_way, new { @onchange = "select_receiving_way(this)" })<br />
+            @Html.ValidationMessageFor(model => model.ReceivingWay, "", new { @class = "text-danger" })
+            <div id="shipping_info" style="display: none;">
+                <label>Shipping Information</label><br />
+                <label>ContactName</label>@Html.EditorFor(model => model.ShippingInfo.ContactName, new { htmlAttributes = new { @class = "form-control" } })<br />
+                <label>ContactPhone</label>@Html.EditorFor(model => model.ShippingInfo.ContactPhone, new { htmlAttributes = new { @class = "form-control" } })<br />
+                <label>PostalCode</label>@Html.EditorFor(model => model.ShippingInfo.PostalCode, new { htmlAttributes = new { @class = "form-control" } })<br />
+                <label>ContactAddress</label>@Html.EditorFor(model => model.ShippingInfo.ContactAddress, new { htmlAttributes = new { @class = "form-control" } })<br />
+            </div>
+            <input id="btn_exchange" type="submit" value="Exchange" />
+        </form>
+    }
+    else
+    {
+        @Model.UserInfo.Os
+        <form method="post" id="exchange_form" action="@Url.Action("Exchange")">
+            @Html.HiddenFor(model => model.PrizeId)
+            @Html.HiddenFor(model => model.IsVoucher)
+            <label>ReceivingWay</label>
+            @Html.DropDownListFor(model => model.ReceivingWay, receiving_way, new { @onchange = "select_receiving_way(this)" })<br />
+            @Html.ValidationMessageFor(model => model.ReceivingWay, "", new { @class = "text-danger" })
+            <div id="shipping_info" style="display: none;">
+                <label>Shipping Information</label><br />
+                <label>ContactName</label>@Html.EditorFor(model => model.ShippingInfo.ContactName, new { htmlAttributes = new { @class = "form-control" } })<br />
+                <label>ContactPhone</label>@Html.EditorFor(model => model.ShippingInfo.ContactPhone, new { htmlAttributes = new { @class = "form-control" } })<br />
+                <label>PostalCode</label>@Html.EditorFor(model => model.ShippingInfo.PostalCode, new { htmlAttributes = new { @class = "form-control" } })<br />
+                <label>ContactAddress</label>@Html.EditorFor(model => model.ShippingInfo.ContactAddress, new { htmlAttributes = new { @class = "form-control" } })<br />
+            </div>
+            <input id="btn_exchange" type="submit" value="Exchange" />
+        </form>
+    }
+
+}
+

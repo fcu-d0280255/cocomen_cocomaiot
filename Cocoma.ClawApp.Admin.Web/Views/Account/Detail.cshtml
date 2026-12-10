@@ -1,0 +1,92 @@
+﻿@using Cocoma.ClawApp.Admin.Web.Models
+@model AccountViewModel
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-10">
+        <h2>個人資料</h2>
+        <ol class="breadcrumb">
+            <li>
+                <a href="@Url.Action("Dashboard_1", "Dashboards")">首頁</a>
+            </li>
+            <li>
+                <a>個人資料</a>
+            </li>
+        </ol>
+    </div>
+</div>
+
+<div class="wrapper wrapper-content animated fadeInRight">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>個人資料</h5>
+                </div>
+                <div class="ibox-content">
+                    <a class="btn btn-primary" href="#modal-form-resendpassord-0"
+                       data-toggle="modal" title="重設密碼">
+                        <i class="fa fa-key"></i>重設密碼
+                    </a>
+                    <div class="hr-line-dashed"></div>
+                    <div class="table-responsive">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+
+                                    <th>欄位名稱</th>
+                                    <th>內容</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>帳號</td>
+                                    <td> @Model.Account </td>
+                                </tr>
+                                <tr>
+                                    <td>姓名</td>
+                                    <td> @Model.Name </td>
+                                </tr>
+                                <tr>
+                                    <td>暱稱</td>
+                                    <td> @Model.NickName </td>
+                                </tr>
+                                <tr>
+                                    <td>角色</td>
+                                    <td> @Model.Role </td>
+                                </tr>
+                                <tr>
+                                    <td>手機</td>
+                                    <td> @Model.CellPhoneNumber </td>
+                                </tr>
+                                <tr>
+                                    <td>信箱</td>
+                                    <td> @Model.Mail </td>
+                                </tr>
+                                <tr>
+                                    <td>更新時間</td>
+                                    <td> @Model.UpdateDateTime </td>
+                                </tr>
+                                <tr>
+                                    <td>創立時間</td>
+                                    <td> @Model.CreateDateTime </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@Html.Partial("_ResetPasswordDialog", new ResetPasswordViewModel { ManagerId = 0, Account = Model.Account })
+
+
+
+

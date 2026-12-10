@@ -1,0 +1,312 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="14.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{A1C8FAC0-10D5-45B8-9CBB-8CAF09FD2A6B}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Binodata.ClawDevice.Management.Business</RootNamespace>
+    <AssemblyName>Binodata.ClawDevice.Management.Business</AssemblyName>
+    <TargetFrameworkVersion>v4.5.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <SolutionDir Condition="$(SolutionDir) == '' Or $(SolutionDir) == '*Undefined*'">..\</SolutionDir>
+    <RestorePackages>true</RestorePackages>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'DeviceManagement|AnyCPU'">
+    <OutputPath>bin\DeviceManagement\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'MemberRelease|AnyCPU'">
+    <OutputPath>bin\MemberRelease\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'ReleaseAlphaTest|AnyCPU'">
+    <OutputPath>bin\ReleaseAlphaTest\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'DebugAlphaTest|AnyCPU'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\DebugAlphaTest\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="AutoMapper, Version=5.2.0.0, Culture=neutral, PublicKeyToken=be96cd2c38ef1005, processorArchitecture=MSIL">
+      <HintPath>..\packages\AutoMapper.5.2.0\lib\net45\AutoMapper.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Binodata.IoT.Library, Version=1.16.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\Binodata.IoT.Library.1.16.0\lib\net452\Binodata.IoT.Library.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.1.3\lib\net45\EntityFramework.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.1.3\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="LinqKit, Version=1.1.8.0, Culture=neutral, PublicKeyToken=bc217f8844052a91, processorArchitecture=MSIL">
+      <HintPath>..\packages\LinqKit.1.1.8.0\lib\net452\LinqKit.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.Data.Edm, Version=5.6.2.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Data.Edm.5.6.2\lib\net40\Microsoft.Data.Edm.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.Data.OData, Version=5.6.2.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Data.OData.5.6.2\lib\net40\Microsoft.Data.OData.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.Data.Services.Client, Version=5.6.2.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Data.Services.Client.5.6.2\lib\net40\Microsoft.Data.Services.Client.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.Web.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Web.Infrastructure.1.0.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.WindowsAzure.Configuration, Version=1.8.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.WindowsAzure.ConfigurationManager.1.8.0.0\lib\net35-full\Microsoft.WindowsAzure.Configuration.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.WindowsAzure.Storage, Version=4.3.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\WindowsAzure.Storage.4.3.0\lib\net40\Microsoft.WindowsAzure.Storage.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=9.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.9.0.1\lib\net45\Newtonsoft.Json.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="NLog, Version=4.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c, processorArchitecture=MSIL">
+      <HintPath>..\packages\NLog.4.4.9\lib\net45\NLog.dll</HintPath>
+    </Reference>
+    <Reference Include="NLog.Extensions.AzureTableStorage, Version=1.1.4.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\NLog.Extensions.AzureTableStorage.1.1.4.0\lib\net45\NLog.Extensions.AzureTableStorage.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="PagedList, Version=1.17.0.0, Culture=neutral, PublicKeyToken=abbb863e9397c5e1, processorArchitecture=MSIL">
+      <HintPath>..\packages\PagedList.1.17.0.0\lib\net40\PagedList.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="StackExchange.Redis, Version=1.2.4.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\StackExchange.Redis.1.2.4\lib\net45\StackExchange.Redis.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.Spatial, Version=5.6.2.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Spatial.5.6.2\lib\net40\System.Spatial.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Transactions" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Helpers, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.3\lib\net45\System.Web.Helpers.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Web.Mvc, Version=5.2.3.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Mvc.5.2.3\lib\net45\System.Web.Mvc.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Web.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Razor.3.2.3\lib\net45\System.Web.Razor.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Web.WebPages, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.3\lib\net45\System.Web.WebPages.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Deployment, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.3\lib\net45\System.Web.WebPages.Deployment.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.3\lib\net45\System.Web.WebPages.Razor.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+    <Reference Include="zxing, Version=0.14.0.0, Culture=neutral, PublicKeyToken=4e88037ac681fe60, processorArchitecture=MSIL">
+      <HintPath>..\packages\ZXing.Net.0.14.0.1\lib\net40\zxing.dll</HintPath>
+    </Reference>
+    <Reference Include="zxing.presentation, Version=0.14.0.0, Culture=neutral, PublicKeyToken=4e88037ac681fe60, processorArchitecture=MSIL">
+      <HintPath>..\packages\ZXing.Net.0.14.0.1\lib\net40\zxing.presentation.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Attribute\FinalMonthlyPayDayAttribute.cs" />
+    <Compile Include="Attribute\LatitudeAttribute.cs" />
+    <Compile Include="Attribute\LongitudeAttribute.cs" />
+    <Compile Include="Attribute\PayTWDAttribute.cs" />
+    <Compile Include="AutoMapperInstance.cs" />
+    <Compile Include="Cache\Identity\IUserInMemoryAccessor.cs" />
+    <Compile Include="CoreBusiness\ClientsBusiness\ViewModels\UpdateClientManagerViewModel.cs" />
+    <Compile Include="CoreBusiness\ClientsBusiness\ClientManagerServant.cs" />
+    <Compile Include="CoreBusiness\ClientsBusiness\ClientsServant.cs" />
+    <Compile Include="CoreBusiness\ClientsBusiness\ViewModels\ClientManagerViewModel.cs" />
+    <Compile Include="CoreBusiness\ClientsBusiness\ViewModels\ClientViewModel.cs" />
+    <Compile Include="CoreBusiness\ClientsBusiness\ViewModels\CreateClientManagerViewModel.cs" />
+    <Compile Include="CoreBusiness\ClientsBusiness\ViewModels\CreateClientViewModel.cs" />
+    <Compile Include="CoreBusiness\ClientsBusiness\ViewModels\DetailClientManagerViewModel.cs" />
+    <Compile Include="CoreBusiness\ClientsBusiness\ViewModels\DetailClientViewModel.cs" />
+    <Compile Include="CoreBusiness\ClientsBusiness\ViewModels\UpdateClientViewModel.cs" />
+    <Compile Include="CoreBusiness\CommTaskLogBusiness\CommTaskLogServant.cs" />
+    <Compile Include="CoreBusiness\CommTaskLogBusiness\RequestCommLogModel.cs" />
+    <Compile Include="CoreBusiness\CommTaskLogBusiness\ViewModels\CommonTaskLogViewModel.cs" />
+    <Compile Include="CoreBusiness\CommTaskLogBusiness\ViewModels\CommTaskViewModel.cs" />
+    <Compile Include="CoreBusiness\ConstBusiness\ConstServant.cs" />
+    <Compile Include="CoreBusiness\DeviceBusiness\DeviceQRCodeServant.cs" />
+    <Compile Include="CoreBusiness\DeviceBusiness\ViewModels\api\ActivateDeviceViewModel.cs" />
+    <Compile Include="CoreBusiness\DeviceBusiness\ViewModels\api\AddDeviceViewModel.cs" />
+    <Compile Include="CoreBusiness\DeviceBusiness\ViewModels\api\BatchActiveDeviceViewModel.cs" />
+    <Compile Include="CoreBusiness\DeviceBusiness\ViewModels\api\BatchAddDeviceViewModel.cs" />
+    <Compile Include="CoreBusiness\DeviceBusiness\ViewModels\api\DeleteDeviceViewModel.cs" />
+    <Compile Include="CoreBusiness\DeviceBusiness\ViewModels\api\DeviceLocationsViewModel.cs" />
+    <Compile Include="CoreBusiness\DeviceBusiness\ViewModels\api\DeviceViewModel.cs" />
+    <Compile Include="CoreBusiness\DeviceBusiness\ViewModels\api\ListDeviceCondition.cs" />
+    <Compile Include="CoreBusiness\DeviceBusiness\ViewModels\CreateDeviceViewModel.cs" />
+    <Compile Include="CoreBusiness\DeviceBusiness\ViewModels\DetailDeviceViewModel.cs" />
+    <Compile Include="CoreBusiness\DeviceBusiness\ViewModels\DeviceLocationViewModel.cs" />
+    <Compile Include="CoreBusiness\DeviceBusiness\ViewModels\DeviceStoreManager.cs" />
+    <Compile Include="CoreBusiness\DeviceBusiness\ViewModels\UpdateDeviceViewModel.cs" />
+    <Compile Include="CoreBusiness\HelperBusiness\ApiHelper.cs" />
+    <Compile Include="CoreBusiness\LocationBusiness\Model\CocoMachineSiteSearchListViewModel.cs" />
+    <Compile Include="CoreBusiness\LocationBusiness\Model\CocoMachineSiteSearchAPIViewModel.cs" />
+    <Compile Include="CoreBusiness\LocationBusiness\Model\CocoMachineSiteAPIViewModel.cs" />
+    <Compile Include="CoreBusiness\LocationBusiness\Model\CocoMachineSiteJSONViewModel.cs" />
+    <Compile Include="CoreBusiness\LocationBusiness\Model\CocoMachineSitesViewModel.cs" />
+    <Compile Include="CoreBusiness\LocationBusiness\Model\CocoMachineSiteDetailViewModel.cs" />
+    <Compile Include="CoreBusiness\LocationBusiness\Model\CocoMachineSiteListViewModel.cs" />
+    <Compile Include="CoreBusiness\LocationBusiness\Model\LatLngViewModel.cs" />
+    <Compile Include="CoreBusiness\LocationBusiness\Model\UnLockLocationViewModel.cs" />
+    <Compile Include="CoreBusiness\ManagersBusiness\Error\AuthenticationException.cs" />
+    <Compile Include="CoreBusiness\PhotoBusiness\PhotoServant.cs" />
+    <Compile Include="CoreBusiness\PhotoBusiness\ViewModel\CreateViewModel.cs" />
+    <Compile Include="CoreBusiness\PhotoBusiness\ViewModel\Photo.cs" />
+    <Compile Include="CoreBusiness\Services\GeoInformationService.cs" />
+    <Compile Include="CoreBusiness\UserTimeZoneService.cs" />
+    <Compile Include="DBBusiness\DeviceQuery.cs" />
+    <Compile Include="CoreBusiness\DeviceBusiness\DeviceServant.cs" />
+    <Compile Include="CoreBusiness\DeviceBusiness\ViewModels\DeviceWebViewModel.cs" />
+    <Compile Include="CoreBusiness\LocationBusiness\LocationServant.cs" />
+    <Compile Include="CoreBusiness\LocationBusiness\Model\CocoMachineSiteViewModel.cs" />
+    <Compile Include="CoreBusiness\LocationBusiness\Model\CreateViewModel.cs" />
+    <Compile Include="CoreBusiness\LocationBusiness\Model\DetailViewModel.cs" />
+    <Compile Include="CoreBusiness\LocationBusiness\Model\IndexViewModel.cs" />
+    <Compile Include="CoreBusiness\LocationBusiness\Model\UpdateViewModel.cs" />
+    <Compile Include="CoreBusiness\ManagersBusiness\ManagerServant.cs" />
+    <Compile Include="CoreBusiness\ManagersBusiness\Model\AccountModel.cs" />
+    <Compile Include="CoreBusiness\ManagersBusiness\Model\CreateViewModel.cs" />
+    <Compile Include="CoreBusiness\ManagersBusiness\Model\DetailViewModel.cs" />
+    <Compile Include="CoreBusiness\ManagersBusiness\Model\EditViewModel.cs" />
+    <Compile Include="CoreBusiness\ManagersBusiness\Model\IndexViewModel.cs" />
+    <Compile Include="CoreBusiness\ManagersBusiness\Model\ResetPasswordViewModel.cs" />
+    <Compile Include="CoreBusiness\ManagersBusiness\Model\UpdateViewModel.cs" />
+    <Compile Include="CoreBusiness\RentBusiness\RentServant.cs" />
+    <Compile Include="CoreBusiness\RentBusiness\ViewModel\CreateRentViewModel.cs" />
+    <Compile Include="CoreBusiness\RentBusiness\ViewModel\DetailRentViewModel.cs" />
+    <Compile Include="CoreBusiness\RentBusiness\ViewModel\RentViewModel.cs" />
+    <Compile Include="CoreBusiness\RentBusiness\ViewModel\UpdateRentViewModel.cs" />
+    <Compile Include="CoreBusiness\Services\LoggerExtension.cs" />
+    <Compile Include="DBBusiness\ClientManagerQuery.cs" />
+    <Compile Include="DBBusiness\ClientQuery.cs" />
+    <Compile Include="DBBusiness\GenericDataAccess.cs" />
+    <Compile Include="DBBusiness\RentQuery.cs" />
+    <Compile Include="DBBusiness\EntityAccess.cs" />
+    <Compile Include="DBBusiness\UnitOfWorkFactory.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Security\SymmetricEncryption.cs" />
+    <Compile Include="UserInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Binodata.ActiveRecord\Binodata.ActiveRecord.csproj">
+      <Project>{00198ffc-5d86-4e71-a6c8-89c566518f49}</Project>
+      <Name>Binodata.ActiveRecord</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Binodata.IoT.Cocoma.Entities\Binodata.IoT.Cocoma.Entities.csproj">
+      <Project>{4fca1a45-acf3-4f41-8a0e-351e8f932750}</Project>
+      <Name>Binodata.IoT.Cocoma.Entities</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Binodata.Libary\Binodata.Libary.csproj">
+      <Project>{eaa5b5cb-06c2-4527-8a4f-0aacdcad7e71}</Project>
+      <Name>Binodata.Libary</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Binodata.Web.Common\Binodata.Web.Common.csproj">
+      <Project>{01222A79-4952-4358-8BA7-E6A272BE294A}</Project>
+      <Name>Binodata.Web.Common</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Cocoma.Member.Entities\Cocoma.Member.Entities.csproj">
+      <Project>{A6616014-C4D7-4D50-8D04-09ACAB9E7E3A}</Project>
+      <Name>Cocoma.Member.Entities</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+    <Content Include="NLog.config">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <None Include="NLog.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(SolutionDir)\.nuget\NuGet.targets" Condition="Exists('$(SolutionDir)\.nuget\NuGet.targets')" />
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>此專案參考這部電腦上所缺少的 NuGet 封裝。請啟用 NuGet 封裝還原，以下載該封裝。如需詳細資訊，請參閱 http://go.microsoft.com/fwlink/?LinkID=322105。缺少的檔案是 {0}。</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('$(SolutionDir)\.nuget\NuGet.targets')" Text="$([System.String]::Format('$(ErrorText)', '$(SolutionDir)\.nuget\NuGet.targets'))" />
+  </Target>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

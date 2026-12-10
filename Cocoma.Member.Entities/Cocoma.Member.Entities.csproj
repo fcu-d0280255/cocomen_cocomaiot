@@ -1,0 +1,537 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="14.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{A6616014-C4D7-4D50-8D04-09ACAB9E7E3A}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Cocoma.Member.Entities</RootNamespace>
+    <AssemblyName>Cocoma.Member.Entities</AssemblyName>
+    <TargetFrameworkVersion>v4.5.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <SolutionDir Condition="$(SolutionDir) == '' Or $(SolutionDir) == '*Undefined*'">..\</SolutionDir>
+    <RestorePackages>true</RestorePackages>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'DeviceManagement|AnyCPU'">
+    <OutputPath>bin\DeviceManagement\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'MemberRelease|AnyCPU'">
+    <OutputPath>bin\MemberRelease\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'ReleaseAlphaTest|AnyCPU'">
+    <OutputPath>bin\ReleaseAlphaTest\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'DebugAlphaTest|AnyCPU'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\DebugAlphaTest\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.1.3\lib\net45\EntityFramework.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.1.3\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="ActivityPrize.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ActivityPrizeAttribute.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ActivityPrizeLog.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ActivityPrizeRule.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ActivityPrizeTitle.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ActivityPrizeType.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ActSequences.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ApiTable.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="APPStatus.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="APPVersion.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Ball.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BallPocket.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BallPocketLog.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BallPrizeType.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Beacon.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BingoSubject.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BroadCastRead.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Client.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ClientCategory.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ClientPocket.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ClientPocketLog.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ClientStatus.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ClientType.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="COCOMA_MEMBER.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>COCOMA_MEMBER.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="COCOMA_MEMBER.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="COCOMA_MEMBER.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>COCOMA_MEMBER.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="CoinGameLog.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="CoinWeightValue.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="CommandDefine.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="CommTask.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="CommTaskLog.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="CooperationVendors.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Currency.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DailyFreeDeposit.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DepositTask.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DepositTaskLog.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DepositType.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ExchangeRecord.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ExchangeStatus.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ExchangeType.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="FourStarSubject.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GameStatus.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="IniTable.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Interact.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="InteractGift.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="InteractItem.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="InteractReward.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="IssueCategory.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="IssueStatus.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="IssueTicket.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Leaderboard.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="LeaderboardType.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Log.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="LotteryManagement.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="LotteryPocket.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="LotteryStatus.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="LvlMap.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="MallCatalog.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="MallPrizeExtension.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Manager.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Mascot.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="MascotDay.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="MascotGiftPrize.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="MascotGrade.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="MascotGradeArea.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="MascotInteractLog.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="MascotPhoto.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="MascotProduct.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="MascotProductLog.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Member.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="MemberAccountType.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="MemberAddress.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="MemberMarkDetail.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="MemberMarkStatus.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="MemberMessage.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="MemberPocket.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="MemberPocketLog.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="MemberPropStore.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="MemberTransCoinLog.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="News.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="NewsTicker.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Order.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OrderStatusType.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="PaymentType.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Picture.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Prize.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="PrizeAttribute.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="PrizeBundleInfo.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="PrizeBundleRelationship.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="PrizeRule.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="PrizeRuleType.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Product.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ProductType.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="PropStore.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="PropStoreLog.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="PurchaseBallPocketUpper.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ReceiptVerifierLog.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="RecycleRecordLog.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="RelMascotGradeAreaPhoto.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ReservationPlace.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ReservationPrizeSetting.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ReservationSettingDateTime.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="RoleType.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ScanQRCodeErrorLog.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SecureConfigSetting.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SerialNumberList.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SerialNumberShortCut.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SharedReward.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SharedRewardCommonInfo.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SharedRewardFileLog.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SharedRewardRecord.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SharedRewardStatus.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Shipping.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ShoppingMallExchangeLog.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SourceTypeDefine.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SpGatewayCommonInfo.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="StatusCodeDefine.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Storage.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="TaskList.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="TaskLog.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="TaskType.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="TestLog.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Transaction.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="View_PrizeRecord.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="View_VirtualExchangeRecord.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="VIPDepositTask.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="VIPPackInfo.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="VirtualExchangeRecord.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="VirtualExchangeRecordDetail.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="VirtualExchangeStatus.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="VirtualExchangeType.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+    <Compile Include="VirtualPrize.cs">
+      <DependentUpon>COCOMA_MEMBER.tt</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.Config" />
+    <EntityDeploy Include="COCOMA_MEMBER.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>COCOMA_MEMBER.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <None Include="COCOMA_MEMBER.edmx.diagram">
+      <DependentUpon>COCOMA_MEMBER.edmx</DependentUpon>
+    </None>
+    <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="COCOMA_MEMBER.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>COCOMA_MEMBER.edmx</DependentUpon>
+      <LastGenOutput>COCOMA_MEMBER.Context.cs</LastGenOutput>
+    </Content>
+    <Content Include="COCOMA_MEMBER.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>COCOMA_MEMBER.edmx</DependentUpon>
+      <LastGenOutput>COCOMA_MEMBER.cs</LastGenOutput>
+    </Content>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(SolutionDir)\.nuget\NuGet.targets" Condition="Exists('$(SolutionDir)\.nuget\NuGet.targets')" />
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>此專案參考這部電腦上所缺少的 NuGet 封裝。請啟用 NuGet 封裝還原，以下載該封裝。如需詳細資訊，請參閱 http://go.microsoft.com/fwlink/?LinkID=322105。缺少的檔案是 {0}。</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('$(SolutionDir)\.nuget\NuGet.targets')" Text="$([System.String]::Format('$(ErrorText)', '$(SolutionDir)\.nuget\NuGet.targets'))" />
+  </Target>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

@@ -1,0 +1,315 @@
+﻿
+@{
+    ViewBag.ControllerName = "Mascot";
+    ViewBag.Title = "吉祥物詳細頁";
+}
+
+@section Styles {
+    <link href="@Url.Content("~/Content/select2.min.css")" rel="stylesheet" />
+}
+
+<div id="app">
+    <div class="row wrapper border-bottom white-bg page-heading">
+        <div class="col-lg-10">
+            <h2 v-text="title"></h2>
+            <ol class="breadcrumb">
+                <li>
+                    <a href="@Url.Action("Index", "Home")">首頁</a>
+                </li>
+                <li>
+                    吉祥物管理
+                </li>
+                <li>
+                    <a href="@Url.Action("Index", "Mascot")">吉祥物設定</a>
+                </li>
+                <li class="active">
+                    <strong v-text="title"></strong>
+                </li>
+            </ol>
+        </div>
+        <div class="col-lg-2">
+
+        </div>
+    </div>
+
+    <div class="wrapper wrapper-content animated fadeInRight">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="ibox float-e-margins">
+                    <div class="ibox-title">
+                        <h5 v-text="title"></h5>
+                    </div>
+                    <div class="ibox-content">
+                        <div class="form-horizontal">
+
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label required">店名</label>
+                                <div class="col-sm-10">
+                                    <geo-multi-select2 v-validate="newData.locationGuid"
+                                                       data-rules="required"
+                                                       v-bind:default-values="[newData.locationGuid]"
+                                                       v-bind:options="stores"
+                                                       placeholder="請選擇..."
+                                                       v-bind:multiple="false"
+                                                       v-on:changed="setLocationGuid"></geo-multi-select2>
+                                    <div v-show="errors.has('newData.locationGuid') && !isFirstSelect">
+                                        <div class="text-danger p-xs">請選擇店名！</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="hr-line-dashed"></div>
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label">縣市</label>
+                                <div class="col-sm-10">
+                                    <input type="text" class="form-control" disabled v-model="storeDetail.cityName" />
+                                </div>
+                            </div>
+
+                            <div class="hr-line-dashed"></div>
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label">鄉鎮</label>
+                                <div class="col-sm-10">
+                                    <input type="text" class="form-control" disabled v-model="storeDetail.townName" />
+                                </div>
+                            </div>
+
+                            <div class="hr-line-dashed"></div>
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label">地址</label>
+                                <div class="col-sm-10">
+                                    <input type="text" class="form-control" disabled v-model="storeDetail.address" />
+                                </div>
+                            </div>
+
+                            <div class="hr-line-dashed"></div>
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label required">吉祥物名稱</label>
+                                <div class="col-sm-10">
+                                    <input type="text" class="form-control"
+                                           v-model="newData.name"
+                                           v-validate="newData.name"
+                                           data-rules="required" />
+                                    <div v-show="errors.has('newData.name') && !isFirstSelect">
+                                        <div class="text-danger p-xs">請填寫吉祥物名稱！</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="hr-line-dashed"></div>
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label required">
+                                    入店觸發機率與每日獲得次數
+                                </label>
+                                <div class="col-sm-10">
+                                    <geo-multi-select2 v-validate="newData.dayId"
+                                                       data-rules="required"
+                                                       v-bind:default-values="[newData.dayId]"
+                                                       v-bind:options="days"
+                                                       placeholder="請選擇..."
+                                                       v-bind:multiple="false"
+                                                       v-on:changed="setDayId"></geo-multi-select2>
+                                    <div v-show="errors.has('newData.dayId') && !isFirstSelect">
+                                        <div class="text-danger p-xs">請選擇入店觸發機率與每日獲得次數！</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="hr-line-dashed"></div>
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label required">
+                                    獎品獲得率
+                                </label>
+                                <div class="col-sm-10">
+                                    <geo-multi-select2 v-validate="newData.interactId"
+                                                       data-rules="required"
+                                                       v-bind:default-values="[newData.interactId]"
+                                                       v-bind:options="interacts"
+                                                       placeholder="請選擇..."
+                                                       v-bind:multiple="false"
+                                                       v-on:changed="setInteractId"></geo-multi-select2>
+                                    <div v-show="errors.has('newData.interactId') && !isFirstSelect">
+                                        <div class="text-danger p-xs">請選擇獎品獲得率！</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="hr-line-dashed"></div>
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label required">等級設定</label>
+                                <div class="col-sm-10">
+                                    <geo-multi-select2 v-validate="newData.gradeId"
+                                                       data-rules="required"
+                                                       v-bind:default-values="[newData.gradeId]"
+                                                       v-bind:options="grades"
+                                                       placeholder="請選擇..."
+                                                       v-bind:multiple="false"
+                                                       v-on:changed="setGradeId"></geo-multi-select2>
+                                    <div v-show="errors.has('newData.gradeId') && !isFirstSelect">
+                                        <div class="text-danger p-xs">請選擇等級設定！</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="hr-line-dashed"></div>
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label required">血量設定</label>
+                                <div class="col-sm-10 form-inline">
+                                    <input type="number" min="0" class="form-control"
+                                           v-model="newData.hp"
+                                           v-validate="newData.hp"
+                                           data-rules="required" /> (請輸入起始值)
+                                    <div v-show="errors.has('newData.hp') && !isFirstSelect">
+                                        <div class="text-danger p-xs">請選擇血量設定！</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="hr-line-dashed"></div>
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label required">經驗值設定</label>
+                                <div class="col-sm-10 form-inline">
+                                    <input type="number" min="0" class="form-control"
+                                           v-model="newData.exp"
+                                           v-validate="newData.exp"
+                                           data-rules="required" /> (請輸入起始值)
+                                    <div v-show="errors.has('newData.exp') && !isFirstSelect">
+                                        <div class="text-danger p-xs">請選擇經驗值設定！</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="hr-line-dashed"></div>
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label required">上傳圖片</label>
+                                <div class="col-sm-10">
+                                    <div class="upload-image-content" v-for="(g, gIdx) in newData.mascotGradeArea">
+                                        <div class="text-right ibox-tools" v-show="newData.mascotGradeArea.length > 1">
+                                            <a href="#" v-on:click.prevent="modifyMascotGradeArea(false, gIdx)">
+                                                <i class="fa fa-close"></i>
+                                            </a>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="col-sm-2 control-label">等級範圍</label>
+                                            <div class="col-sm-10 form-inline">
+                                                <input type="number" min="0" class="form-control" v-model="g.startNumber" /> ~
+                                                <input type="number" min="0" class="form-control" v-model="g.endNumber" />
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="col-sm-2 control-label">正常狀態</label>
+                                            <div class="col-sm-10 form-inline">
+                                                <geo-photo-upload v-bind:id="'normalPhoto'+ g.areaId" v-bind:photo-count="3" v-bind:ori-photos="getPhotoArr(g.mascotGradeAreaPhoto, 1)" v-bind:area-idx="gIdx" v-on:getmodifyphotos="getModifyPhotos" v-bind:type-id="1"></geo-photo-upload>
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="col-sm-2 control-label">互動後</label>
+                                            <div class="col-sm-10 form-inline">
+                                                <geo-photo-upload v-bind:id="'activePhoto'+ g.areaId" v-bind:area-idx="gIdx" v-bind:photo-count="3" v-bind:ori-photos="getPhotoArr(g.mascotGradeAreaPhoto, 2)" v-on:getmodifyphotos="getModifyPhotos" v-bind:type-id="2"></geo-photo-upload>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <button type="button" class="btn btn-warning" v-on:click="modifyMascotGradeArea(true)">
+                                        <i class="fa fa-plus"></i>
+                                    </button>
+                                    <div class="form-group">
+                                        <label class="col-sm-2 control-label">背景</label>
+                                        <div class="col-sm-10 form-inline">
+                                            <geo-photo-upload id="backgroundPhoto" v-bind:photo-count="1" v-bind:ori-photos="getPhotoArr(newData.photoId, 0)" v-on:getmodifyphotos="getModifyPhotos" v-bind:type-id="0"></geo-photo-upload>
+                                        </div>
+                                    </div>
+                                    <div v-show="!newData.photoId && !isFirstSelect">
+                                        <div class="text-danger p-xs">請上傳圖片！</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="hr-line-dashed"></div>
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label">狀態</label>
+                                <div class="col-sm-10">
+                                    <div class="checkbox">
+                                        <label>
+                                            <input type="checkbox" v-model="newData.isPublish"> 啟用
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div v-show="mascotId">
+                                <div class="hr-line-dashed"></div>
+                                <div class="form-group">
+                                    <label class="col-sm-2 control-label">累計遊玩次數</label>
+                                    <div class="col-sm-10">
+                                        <p class="text-control" v-text="newData.hits"></p>
+                                    </div>
+                                </div>
+
+                                <div class="hr-line-dashed"></div>
+                                <div class="form-group">
+                                    <label class="col-sm-2 control-label">建立者</label>
+                                    <div class="col-sm-10">
+                                        <p class="text-control" v-text="newData.createdBy"></p>
+                                    </div>
+                                </div>
+
+                                <div class="hr-line-dashed"></div>
+                                <div class="form-group">
+                                    <label class="col-sm-2 control-label">最後更新者</label>
+                                    <div class="col-sm-10">
+                                        <p class="text-control" v-text="newData.updatedBy"></p>
+                                    </div>
+                                </div>
+
+                                <div class="hr-line-dashed"></div>
+                                <div class="form-group">
+                                    <label class="col-sm-2 control-label">建立時間</label>
+                                    <div class="col-sm-10">
+                                        <p class="text-control" v-text="dateConvert(newData.createdDate)">2018/12/5 下午 05:18:23</p>
+                                    </div>
+                                </div>
+
+                                <div class="hr-line-dashed"></div>
+                                <div class="form-group">
+                                    <label class="col-sm-2 control-label">更新時間</label>
+                                    <div class="col-sm-10">
+                                        <p class="text-control" v-text="dateConvert(newData.updatedDate)">2018/12/5 下午 05:18:23</p>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            <div class="hr-line-dashed"></div>
+                            <div class="form-group">
+                                <label class="col-sm-12 control-label required">必填欄位</label>
+                                <div class="col-sm-4 col-sm-offset-2">
+                                    <button class="btn btn-primary" type="button" v-on:click="checkValidate()">確定</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ibox-footer agile-detail">
+                        <a class="btn btn-warning" href="@Url.Action("Index")">
+                            <i class="fa fa-undo"></i>&nbsp;回列表頁
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="@Url.Content("~/Scripts/moment/moment.min.js")"></script>
+    <script src="@Url.Content("~/Scripts/moment/zh-tw.js")"></script>
+    <script src="@Url.Content("~/Scripts/select2/select2.full.min.js")"></script>
+    <script src="@Url.Content("~/Scripts/plugins/vue/vue-resource.min.js")"></script>
+    <script src="@Url.Content("~/Scripts/vee-validate/vee-validate.min.js")"></script>
+    <script src="@Url.Content("~/Scripts/geo/components/mixinMethod.js")"></script>
+    <script src="@Url.Content("~/Scripts/geo/components/multiSelect2.js")"></script>
+    <script src="@Url.Content("~/Scripts/geo/components/photoUpload.js")"></script>
+    @Scripts.Render("~/plugins/vue")
+
+    <script src="@Url.Content("~/Scripts/geo/mascot/detail.js")"></script>
+}
+

@@ -1,0 +1,47 @@
+﻿@model List<SelectListItem>
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-10">
+        <h2>圖表選擇</h2>
+        <ol class="breadcrumb">
+            <li>
+                <a href="@Url.Action("Index", "Home")">首頁</a>
+            </li>
+            <li>
+                <a>圖表選擇</a>
+            </li>
+        </ol>
+    </div>
+</div>
+
+<div class="wrapper wrapper-content animated fadeInRight">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>圖表選擇</h5>
+                </div>
+                <form method="get" action="@Url.Action("PrizeChartResult")">
+                    <div class="ibox-content">
+
+                        @foreach (var item in Model)
+                        {
+                            <div class="col-lg-4">
+                                <input type="radio" value="@item.Value" name="PrizeGuid" id="@item.Text" class="custom-control-input" />
+                                <label class="custom-control-label" for="@item.Text">@item.Text</label>
+                            </div>
+                        }
+
+                        <button class="btn btn-primary" type="submit" value="Create">搜尋</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+

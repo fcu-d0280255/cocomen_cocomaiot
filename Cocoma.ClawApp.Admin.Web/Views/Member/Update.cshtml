@@ -1,0 +1,165 @@
+﻿@using Cocoma.ClawApp.Business.CoreBusiness.ProfileBusiness.ViewModel
+@model EditViewModel
+
+
+@{
+    ViewBag.Title = "Update";
+}
+
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-10">
+        <h2>更新會員資料</h2>
+        <ol class="breadcrumb">
+            <li>
+                <a href="@Url.Action("Index", "Home")">首頁</a>
+            </li>
+            <li>
+                <a href="@Url.Action("Index", "Member")">會員管理</a>
+            </li>
+            <li class="active">
+                <strong>更新會員資料</strong>
+            </li>
+        </ol>
+    </div>
+    <div class="col-lg-2">
+
+    </div>
+</div>
+
+
+
+<div class="wrapper wrapper-content animated fadeInRight">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>更新會員資料</h5>
+                </div>
+                <div class="ibox-content">
+
+                    <form method="post" class="form-horizontal">
+
+                        @Html.AntiForgeryToken()
+                        @Html.HiddenFor(m => m.MemberGuid)
+
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">帳號</label>
+                            <div class="col-sm-10">
+                                @Html.TextBoxFor(m => m.Account, new { @class = "form-control", @readonly = "readonly" })
+                            </div>
+                        </div>
+
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">姓名</label>
+                            <div class="col-sm-10">
+                                @Html.TextBoxFor(m => m.Name, new { @class = "form-control", placeholder = "王曉明" })
+                            </div>
+                        </div>
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">性別</label>
+                            <div class="col-sm-10">
+                                <div>
+                                    <label><input type="radio" checked="" value="1" name="Gender">&nbsp;男</label>&nbsp;&nbsp;
+                                    <label><input type="radio" value="0" name="Gender">&nbsp;女</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">生日</label>
+                            <div class="col-sm-4">
+                                @Html.TextBoxFor(m => m.Birthday, new { @class = "form-control", id = "birthday", @readonly = "readonly" })
+                            </div>
+                            <div class="col-sm-3">
+                                <div id="datepicker"></div>
+                            </div>
+                        </div>
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">剩餘遊戲次數</label>
+                            <div class="col-sm-10">
+                                @Html.TextBoxFor(m => m.Deposit, new { @class = "form-control", placeholder = "欄位限制:填入的數字需大於0;例如:5", @readonly = "readonly" })
+                            </div>
+                        </div>
+
+                        <div class="hr-line-dashed"></div>
+
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">標記狀態</label>
+                            <div class="col-sm-10">
+                                @foreach (var item in Model.MarkStatusList)
+                                {
+                                    @Html.RadioButtonFor(m => m.MarkStatus, item.Key) @item.Value
+                                }
+                            </div>
+                        </div>
+
+                        <div class="hr-line-dashed"></div>
+
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">標記備註</label>
+                            <div class="col-sm-10">
+                                @Html.TextBoxFor(m => m.MarkMemo, new { @class = "form-control", placeholder = "備註欄" })
+                            </div>
+                        </div>
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+                            <div class="col-sm-4 col-sm-offset-2">
+                                <button class="btn btn-primary" type="submit">確定</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="ibox-footer agile-detail">
+                    <a class="btn btn-warning" href="@Url.Action("Index", "Member")">
+                        <i class="fa fa-undo"></i>&nbsp;回列表頁
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div>
+    @Html.ActionLink("Back to List", "Index")
+</div>
+
+@section Scripts {
+
+    <script src="@Url.Content("~/Scripts/plugins/jquery-ui/jquery-ui.min.js")"></script>
+
+    <script>
+
+        (function ($) {
+
+            $.datepicker.regional["tw"] = {
+                dayNames: ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"],
+                dayNamesMin: ["日", "一", "二", "三", "四", "五", "六"],
+                monthNames: ["一月", "二月", "三月", "四月", "五月", "六月", "七月", "八月", "九月", "十月", "十一月", "十二月"],
+                monthNamesShort: ["一月", "二月", "三月", "四月", "五月", "六月", "七月", "八月", "九月", "十月", "十一月", "十二月"],
+                prevText: "上月",
+                nextText: "次月",
+                weekHeader: "週"
+            };
+            $.datepicker.setDefaults($.datepicker.regional["tw"]);
+
+            $("#datepicker").datepicker({
+                changeYear: true,
+                dateFormat: 'yy/mm/dd',
+                yearRange: "-100:+0",
+                inline: true,
+                defaultDate: new Date($("#birthday").val()),
+                onSelect: function (date) {
+
+                    $("#birthday").val(date);
+                }
+            });
+
+        })(jQuery);
+
+    </script>
+
+}

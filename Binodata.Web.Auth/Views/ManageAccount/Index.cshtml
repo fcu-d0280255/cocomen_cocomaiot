@@ -1,0 +1,54 @@
+﻿@using Binodata.Web.Auth.Controllers
+@model IEnumerable<ApplicationUserViewModel>
+
+
+@*@helper RenderHead()
+{
+    <tr>
+        <th>帳號</th>
+        <th>郵件</th>
+        <th>身分</th>
+        <th>暱稱</th>
+        <th>認證狀態</th>
+        <th>Log</th>
+        <th>動作</th>
+    </tr>
+}
+
+@helper RenderAccounts()
+{
+    foreach (var user in Model)
+    {
+        <tr>
+            <td> @user.User.UserName </td>
+            <td> @user.User.Email</td>
+            <td> @user.Roles</td>
+            <td> @user.User.NickName</td>
+            <td> @user.User.EmailConfirmed</td>
+            <td> @user.User.Log</td>
+            <td> 
+                <a href="@Url.Action("Delete", "ManageAccount", new {  Id = user.User.Id })">刪除</a>
+                <a href="@Url.Action("Comfirm", "ManageAccount", new {  Id = user.User.Id })">驗證</a>
+        </tr>
+    }
+}
+
+
+<div class="container">
+    <div class="row">
+        <h3>帳號清單</h3>
+    </div>
+    <div class="row">
+        <table class="table table-inverse">
+            <thead>
+                @RenderHead()
+            </thead>
+            <tbody>
+                @RenderAccounts()
+            </tbody>
+        </table>
+    </div>
+</div>*@
+
+
+

@@ -1,0 +1,477 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="14.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{3C82D47C-A8EA-4461-B7EA-1A04E738AF0C}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Cocoma.ClawApp.Business</RootNamespace>
+    <AssemblyName>Cocoma.ClawApp.Business</AssemblyName>
+    <TargetFrameworkVersion>v4.5.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <SolutionDir Condition="$(SolutionDir) == '' Or $(SolutionDir) == '*Undefined*'">..\</SolutionDir>
+    <RestorePackages>true</RestorePackages>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'DeviceManagement|AnyCPU'">
+    <OutputPath>bin\DeviceManagement\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'MemberRelease|AnyCPU'">
+    <OutputPath>bin\MemberRelease\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="AutoMapper, Version=5.2.0.0, Culture=neutral, PublicKeyToken=be96cd2c38ef1005, processorArchitecture=MSIL">
+      <HintPath>..\packages\AutoMapper.5.2.0\lib\net45\AutoMapper.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Binodata.IoT.Library, Version=1.16.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\Binodata.IoT.Library.1.16.0\lib\net452\Binodata.IoT.Library.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.1.3\lib\net45\EntityFramework.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.1.3\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.Web.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Web.Infrastructure.1.0.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=10.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.10.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="NLog, Version=4.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c, processorArchitecture=MSIL">
+      <HintPath>..\packages\NLog.4.4.9\lib\net45\NLog.dll</HintPath>
+    </Reference>
+    <Reference Include="StackExchange.Redis, Version=1.2.4.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\StackExchange.Redis.1.2.4\lib\net45\StackExchange.Redis.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.Transactions" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Web.Helpers, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.3\lib\net45\System.Web.Helpers.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Web.Mvc, Version=5.2.3.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Mvc.5.2.3\lib\net45\System.Web.Mvc.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Web.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Razor.3.2.3\lib\net45\System.Web.Razor.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Web.WebPages, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.3\lib\net45\System.Web.WebPages.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Deployment, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.3\lib\net45\System.Web.WebPages.Deployment.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.3\lib\net45\System.Web.WebPages.Razor.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+    <Reference Include="zxing, Version=0.14.0.0, Culture=neutral, PublicKeyToken=4e88037ac681fe60, processorArchitecture=MSIL">
+      <HintPath>..\packages\ZXing.Net.0.14.0.1\lib\net40\zxing.dll</HintPath>
+    </Reference>
+    <Reference Include="zxing.presentation, Version=0.14.0.0, Culture=neutral, PublicKeyToken=4e88037ac681fe60, processorArchitecture=MSIL">
+      <HintPath>..\packages\ZXing.Net.0.14.0.1\lib\net40\zxing.presentation.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Attributes\BallNumberProbAttribute.cs" />
+    <Compile Include="Attributes\BingoBallNumberAttribute.cs" />
+    <Compile Include="Attributes\LatitudeAttribute.cs" />
+    <Compile Include="Attributes\LongitudeAttribute.cs" />
+    <Compile Include="Attributes\BallNumberQuanAttribute.cs" />
+    <Compile Include="Attributes\PrizeNameAttribute.cs" />
+    <Compile Include="Attributes\PrizeTitleAttribute.cs" />
+    <Compile Include="AutoMapperInstance.cs" />
+    <Compile Include="Cache\Identity\IUserInMemoryAccessor.cs" />
+    <Compile Include="CoreBusiness\ActivityPrizeBusiness\ActivityPrizeServant.cs" />
+    <Compile Include="CoreBusiness\ActivityPrizeBusiness\ViewModels\ActivityPrizeCreatePrizeViewModel.cs" />
+    <Compile Include="CoreBusiness\ActivityPrizeBusiness\ViewModels\ActivityPrizeCreateTitleViewModel.cs" />
+    <Compile Include="CoreBusiness\ActivityPrizeBusiness\ViewModels\ActivityPrizeListViewModel.cs" />
+    <Compile Include="CoreBusiness\ActivityPrizeBusiness\ViewModels\ActivityPrizeRuleViewModel.cs" />
+    <Compile Include="CoreBusiness\ActivityPrizeBusiness\ViewModels\ActivityPrizeCreateRuleViewModel.cs" />
+    <Compile Include="CoreBusiness\ActivityPrizeBusiness\ViewModels\ActivityPrizeTitleViewModel.cs" />
+    <Compile Include="CoreBusiness\ActivityPrizeBusiness\ViewModels\ActivityPrizeApiViewModel.cs" />
+    <Compile Include="CoreBusiness\ActivityPrizeBusiness\ViewModels\ActivityPrizeLogListViewModel.cs" />
+    <Compile Include="CoreBusiness\ActivityPrizeBusiness\ViewModels\BasicPrizeViewModel.cs" />
+    <Compile Include="CoreBusiness\APPVersionBusiness\APPVersionServant.cs" />
+    <Compile Include="CoreBusiness\APPVersionBusiness\ViewModels\APPOSViewModel.cs" />
+    <Compile Include="CoreBusiness\APPVersionBusiness\ViewModels\APPVersionIndexViewModel.cs" />
+    <Compile Include="CoreBusiness\APPVersionBusiness\ViewModels\APPVersionUpdateViewModel.cs" />
+    <Compile Include="CoreBusiness\APPVersionBusiness\ViewModels\APPVersionsViewModel.cs" />
+    <Compile Include="CoreBusiness\CoinManagementBusiness\CoinManagementServant.cs" />
+    <Compile Include="CoreBusiness\CoinManagementBusiness\ViewModels\CoinListViewModel.cs" />
+    <Compile Include="CoreBusiness\CoinManagementBusiness\ViewModels\UpdateViewModel.cs" />
+    <Compile Include="CoreBusiness\CoinManagementBusiness\ViewModels\UpdateCoinProbValueViewModel.cs" />
+    <Compile Include="CoreBusiness\Constants\ActivityPrizeAttributeName.cs" />
+    <Compile Include="CoreBusiness\Constants\ActivityPrizeTypeName.cs" />
+    <Compile Include="CoreBusiness\Constants\OrderStatusTypeCode.cs" />
+    <Compile Include="CoreBusiness\Constants\SharedRewardStatusCode.cs" />
+    <Compile Include="CoreBusiness\Constants\PaymentTypeCode.cs" />
+    <Compile Include="CoreBusiness\Constants\VirtualExchangeStatusTypeCode.cs" />
+    <Compile Include="CoreBusiness\Constants\ExchangeStatusTypeCode.cs" />
+    <Compile Include="CoreBusiness\Constants\PrizeAttributeName.cs" />
+    <Compile Include="CoreBusiness\ExchangeRecordBusiness\ViewModel\ExchangeUpdateStatusViewModel.cs" />
+    <Compile Include="CoreBusiness\HomeBusiness\ViewModels\CreateDepositQRCode.cs" />
+    <Compile Include="CoreBusiness\HomeBusiness\ViewModels\DepositQRCodeListViewModel.cs" />
+    <Compile Include="CoreBusiness\IssueTicketBusiness\IssueTicketServant.cs" />
+    <Compile Include="CoreBusiness\IssueTicketBusiness\ViewModels\IssueTicketCreateViewModel.cs" />
+    <Compile Include="CoreBusiness\IssueTicketBusiness\ViewModels\IssueTicketUpdateViewModel.cs" />
+    <Compile Include="CoreBusiness\IssueTicketBusiness\ViewModels\IssueTicketDetailViewModel.cs" />
+    <Compile Include="CoreBusiness\IssueTicketBusiness\ViewModels\IssueTicketListViewModel.cs" />
+    <Compile Include="CoreBusiness\LeaderboardBusiness\LeaderboardServant.cs" />
+    <Compile Include="CoreBusiness\LeaderboardBusiness\ViewModels\LeaderboardApiViewModel.cs" />
+    <Compile Include="CoreBusiness\LeaderboardBusiness\ViewModels\LeaderboardMemberInfoViewModel.cs" />
+    <Compile Include="CoreBusiness\LeaderboardBusiness\ViewModels\LeaderboardListViewModel.cs" />
+    <Compile Include="CoreBusiness\MemberBusiness\ViewModels\MemberCoinPrizeDataViewModel.cs" />
+    <Compile Include="CoreBusiness\MemberBusiness\ViewModels\PreDepositSubRespViewModel.cs" />
+    <Compile Include="CoreBusiness\MemberBusiness\ViewModels\PreDepositSubViewModel.cs" />
+    <Compile Include="CoreBusiness\MemberBusiness\ViewModels\MemberCoinWeightViewModel.cs" />
+    <Compile Include="CoreBusiness\MemberMessageBusiness\MemberMessageServant.cs" />
+    <Compile Include="CoreBusiness\MemberMessageBusiness\ViewModels\MemberMessageCreateViewModel.cs" />
+    <Compile Include="CoreBusiness\MemberMessageBusiness\ViewModels\MemberMessageDetailViewModel.cs" />
+    <Compile Include="CoreBusiness\MemberMessageBusiness\ViewModels\MemberMessageUpdateViewModel.cs" />
+    <Compile Include="CoreBusiness\MemberMessageBusiness\ViewModels\MemberMessageListApiViewModel.cs" />
+    <Compile Include="CoreBusiness\MemberMessageBusiness\ViewModels\MemberMessageListViewModel.cs" />
+    <Compile Include="CoreBusiness\SharedRewardBusiness\SharedRewardServant.cs" />
+    <Compile Include="CoreBusiness\ProductBusiness\ProductServant.cs" />
+    <Compile Include="CoreBusiness\OrderBusiness\OrderServant.cs" />
+    <Compile Include="CoreBusiness\PrizeBusiness\ViewModel\BasicPrizeListViewModel.cs" />
+    <Compile Include="CoreBusiness\ProductBusiness\ViewModel\PocketProductCreateViewModel.cs" />
+    <Compile Include="CoreBusiness\ProductBusiness\ViewModel\PocketProductListViewModel.cs" />
+    <Compile Include="CoreBusiness\Service\GeoInformationService.cs" />
+    <Compile Include="Common\QRCodeGenerator.cs" />
+    <Compile Include="Common\TaskIdCreator.cs" />
+    <Compile Include="CoreBusiness\AppointedStoreBusiness\AppointedStoreServant.cs" />
+    <Compile Include="CoreBusiness\AppointedStoreBusiness\ViewModels\AppointedStoreDetailManagerViewModel.cs" />
+    <Compile Include="CoreBusiness\AppointedStoreBusiness\ViewModels\AppointedStoreDetailViewModel.cs" />
+    <Compile Include="CoreBusiness\AppointedStoreBusiness\ViewModels\AppointedStoreViewModel.cs" />
+    <Compile Include="CoreBusiness\ASAppAccountBusiness\ASAppAccountServant.cs" />
+    <Compile Include="CoreBusiness\ASAppAccountBusiness\ViewModels\ASAppAccountCreateViewModel.cs" />
+    <Compile Include="CoreBusiness\ASAppAccountBusiness\ViewModels\ASAppAccountViewModel.cs" />
+    <Compile Include="CoreBusiness\BallBusiness\ViewModel\CreateProbBallViewModel.cs" />
+    <Compile Include="CoreBusiness\BallBusiness\ViewModel\UpdateProbValueViewModel.cs" />
+    <Compile Include="CoreBusiness\BingoBunsiness\BingoFactory.cs" />
+    <Compile Include="CoreBusiness\BingoBunsiness\BingoServant.cs" />
+    <Compile Include="CoreBusiness\BingoBunsiness\Model\BingoModel.cs" />
+    <Compile Include="CoreBusiness\BingoManagementBusiness\BingoManagementServant.cs" />
+    <Compile Include="CoreBusiness\BingoManagementBusiness\ViewModels\BingoManagementCreateViewModel.cs" />
+    <Compile Include="CoreBusiness\BingoManagementBusiness\ViewModels\BingoManagementIndexViewModel.cs" />
+    <Compile Include="CoreBusiness\ClientBusiness\ClientNumberServant.cs" />
+    <Compile Include="CoreBusiness\ClientBusiness\ViewModels\ClientAccountViewModel.cs" />
+    <Compile Include="CoreBusiness\ClientBusiness\ViewModels\ClientDepositRecordViewModel.cs" />
+    <Compile Include="CoreBusiness\ClientBusiness\ViewModels\ClientDetailViewModel.cs" />
+    <Compile Include="CoreBusiness\ClientBusiness\ViewModels\ClientSettingViewModel.cs" />
+    <Compile Include="CoreBusiness\ClientBusiness\ViewModels\DepositCheckPushViewModel.cs" />
+    <Compile Include="CoreBusiness\ClientBusiness\ViewModels\GetCooperationSiteViewModel.cs" />
+    <Compile Include="CoreBusiness\ClientBusiness\ViewModels\ClientLoginRespViewModel.cs" />
+    <Compile Include="CoreBusiness\ClientBusiness\ViewModels\ClientLoginViewModel.cs" />
+    <Compile Include="CoreBusiness\ClientBusiness\ViewModels\ClientPocectExtend.cs" />
+    <Compile Include="CoreBusiness\ClientBusiness\ViewModels\DepositRecordViewModel.cs" />
+    <Compile Include="CoreBusiness\ClientBusiness\ViewModels\CategoryViewModel.cs" />
+    <Compile Include="CoreBusiness\ClientBusiness\ViewModels\ClientViewModel.cs" />
+    <Compile Include="CoreBusiness\ClientBusiness\ViewModels\UpdateSettingClientManagerViewModel.cs" />
+    <Compile Include="CoreBusiness\ClientBusiness\ViewModels\UpdateSettingStoreViewModel.cs" />
+    <Compile Include="CoreBusiness\CoinBusiness\CoinServant.cs" />
+    <Compile Include="CoreBusiness\CoinBusiness\ViewModels\CoinExchangeListViewModel.cs" />
+    <Compile Include="CoreBusiness\CommServerBusiness\ViewModels\GameResultPushViewModel.cs" />
+    <Compile Include="CoreBusiness\CommServerBusiness\ViewModels\ZeroViewModel.cs" />
+    <Compile Include="CoreBusiness\Constants\APPstatusTypeCode.cs" />
+    <Compile Include="CoreBusiness\Constants\APPstatusTypeName.cs" />
+    <Compile Include="CoreBusiness\Constants\BallPrizeTypeName.cs" />
+    <Compile Include="CoreBusiness\Constants\DepositTypeName.cs" />
+    <Compile Include="CoreBusiness\Constants\ExchangeTypeName.cs" />
+    <Compile Include="CoreBusiness\Constants\GameStatusName.cs" />
+    <Compile Include="CoreBusiness\Constants\IniTableMemo.cs" />
+    <Compile Include="CoreBusiness\Constants\LotteryStatusName.cs" />
+    <Compile Include="CoreBusiness\Constants\PrizeRuleTypeCode.cs" />
+    <Compile Include="CoreBusiness\Constants\PrizeTitle.cs" />
+    <Compile Include="CoreBusiness\Constants\RoleTypeCode.cs" />
+    <Compile Include="CoreBusiness\ExchangeRecordBusiness\ExchangeRecordServant.cs" />
+    <Compile Include="CoreBusiness\ExchangeRecordBusiness\ViewModel\ExchangeRecordListViewModel.cs" />
+    <Compile Include="CoreBusiness\ExchangeRecordBusiness\ViewModel\ExchangeShippingDataViewModel.cs" />
+    <Compile Include="CoreBusiness\ExchangeRecordBusiness\ViewModel\ExchangUpdateViewModel.cs" />
+    <Compile Include="CoreBusiness\ExchangeRecordBusiness\ViewModel\ExchangeApiUpdateViewModel.cs" />
+    <Compile Include="CoreBusiness\ExchangeRecordBusiness\ViewModel\ExchangeDetailViewModel.cs" />
+    <Compile Include="CoreBusiness\ExchangeRecordBusiness\ViewModel\ExchangeRecordBasicViewModel.cs" />
+    <Compile Include="CoreBusiness\ExchangeRecordBusiness\ViewModel\ExchangeIndexViewModel.cs" />
+    <Compile Include="CoreBusiness\ExchangeRecordBusiness\ViewModel\ExchangeStartViewModel.cs" />
+    <Compile Include="CoreBusiness\FourStarManagementBusiness\FourStarManagementServant.cs" />
+    <Compile Include="CoreBusiness\FourStarManagementBusiness\ViewModels\FourStarApiViewModel.cs" />
+    <Compile Include="CoreBusiness\FourStarManagementBusiness\ViewModels\FourStarListApiViewModel.cs" />
+    <Compile Include="CoreBusiness\FourStarManagementBusiness\ViewModels\FourStarManagementCreateViewModel.cs" />
+    <Compile Include="CoreBusiness\FourStarManagementBusiness\ViewModels\FourStarManagementIndexViewModel.cs" />
+    <Compile Include="CoreBusiness\LotteryBusiness\LotteryServant.cs" />
+    <Compile Include="CoreBusiness\LotteryBusiness\ViewModels\ExchangeLotteryRespViewModel.cs" />
+    <Compile Include="CoreBusiness\LotteryBusiness\ViewModels\LotteryExchangeRecordViewModel.cs" />
+    <Compile Include="CoreBusiness\LotteryBusiness\ViewModels\LotteryManagementCreateViewModel.cs" />
+    <Compile Include="CoreBusiness\LotteryBusiness\ViewModels\LotteryManagementListViewModel.cs" />
+    <Compile Include="CoreBusiness\LotteryBusiness\ViewModels\LotteryApiResultViewModel.cs" />
+    <Compile Include="CoreBusiness\LotteryBusiness\ViewModels\LotteryPocketViewModel.cs" />
+    <Compile Include="CoreBusiness\LotteryBusiness\ViewModels\LotteryPrizeListApiViewModel.cs" />
+    <Compile Include="CoreBusiness\LotteryBusiness\ViewModels\LotteryPrizePocketListApiViewModel.cs" />
+    <Compile Include="CoreBusiness\ManagerBusiness\ViewModels\LatLngViewModel.cs" />
+    <Compile Include="CoreBusiness\MemberBusiness\MemberBallPocketServant.cs" />
+    <Compile Include="CoreBusiness\MemberBusiness\ViewModels\DepositCheckRespVIewModel.cs" />
+    <Compile Include="CoreBusiness\MemberBusiness\ViewModels\DepositCheckVIewModel.cs" />
+    <Compile Include="CoreBusiness\MemberBusiness\ViewModels\DepositDelRespViewModel.cs" />
+    <Compile Include="CoreBusiness\MemberBusiness\ViewModels\DepositDelViewModel.cs" />
+    <Compile Include="CoreBusiness\MemberBusiness\ViewModels\DepositSubPushViewModel.cs" />
+    <Compile Include="CoreBusiness\MemberBusiness\ViewModels\DepositSubRespViewModel.cs" />
+    <Compile Include="CoreBusiness\MemberBusiness\ViewModels\DepositSubViewModel.cs" />
+    <Compile Include="CoreBusiness\Constants\AccountTypeName.cs" />
+    <Compile Include="CoreBusiness\Constants\ClientStatusCode.cs" />
+    <Compile Include="CoreBusiness\Constants\ClientStatusName.cs" />
+    <Compile Include="CoreBusiness\Constants\ClientTypeName.cs" />
+    <Compile Include="CoreBusiness\Constants\GeneralConstType.cs" />
+    <Compile Include="CoreBusiness\HomeBusiness\HomeServant.cs" />
+    <Compile Include="CoreBusiness\HomeBusiness\ViewModels\PurchaseViewModel.cs" />
+    <Compile Include="CoreBusiness\HomeBusiness\ViewModels\TransferViewModel.cs" />
+    <Compile Include="CoreBusiness\HomeBusiness\ViewModels\ClientPocLog.cs" />
+    <Compile Include="CoreBusiness\HomeBusiness\ViewModels\IndexViewModel.cs" />
+    <Compile Include="CoreBusiness\Constants\TransactionType.cs" />
+    <Compile Include="CoreBusiness\HomeBusiness\ViewModels\ClientPoc.cs" />
+    <Compile Include="CoreBusiness\MemberBusiness\MemberServant.cs" />
+    <Compile Include="CoreBusiness\MemberBusiness\ViewModels\DepositTaskQRCodeRespViewModel.cs" />
+    <Compile Include="CoreBusiness\MemberBusiness\ViewModels\MemberAddressListViewModel.cs" />
+    <Compile Include="CoreBusiness\MemberBusiness\ViewModels\MemberCoinExchangeViewModel.cs" />
+    <Compile Include="CoreBusiness\MemberBusiness\ViewModels\MemberCreateAddressViewModel.cs" />
+    <Compile Include="CoreBusiness\MemberBusiness\ViewModels\MemberDeleteAddressViewModel.cs" />
+    <Compile Include="CoreBusiness\MemberBusiness\ViewModels\MemberViewModel.cs" />
+    <Compile Include="CoreBusiness\NewsBusiness\NewsServant.cs" />
+    <Compile Include="CoreBusiness\NewsBusiness\ViewModels\NewsCreateViewModel.cs" />
+    <Compile Include="CoreBusiness\NewsBusiness\ViewModels\NewsDetailViewModel.cs" />
+    <Compile Include="CoreBusiness\NewsBusiness\ViewModels\NewsListViewModel.cs" />
+    <Compile Include="CoreBusiness\NewsBusiness\ViewModels\NewsMemberListViewModel.cs" />
+    <Compile Include="CoreBusiness\NewsBusiness\ViewModels\NewsUpdateViewModel.cs" />
+    <Compile Include="CoreBusiness\PrizeBusiness\Model\CreatePrizeRuleModel.cs" />
+    <Compile Include="CoreBusiness\PrizeBusiness\Model\PrizeResultModel.cs" />
+    <Compile Include="CoreBusiness\PrizeBusiness\PrizeSingleBallServant.cs" />
+    <Compile Include="CoreBusiness\PrizeBusiness\PrizeBingoServant.cs" />
+    <Compile Include="CoreBusiness\PrizeBusiness\PrizeValidServant.cs" />
+    <Compile Include="CoreBusiness\PrizeBusiness\ViewModel\BingoApiViewModel.cs" />
+    <Compile Include="CoreBusiness\PrizeBusiness\ViewModel\BasicPrizeApiViewModel.cs" />
+    <Compile Include="CoreBusiness\PrizeBusiness\ViewModel\BingoPrizeListApiViewModel.cs" />
+    <Compile Include="CoreBusiness\PrizeBusiness\ViewModel\ListPrizeApiViewModel.cs" />
+    <Compile Include="CoreBusiness\PrizeBusiness\ViewModel\SingleBallApiViewModel.cs" />
+    <Compile Include="CoreBusiness\PrizeBusiness\ViewModel\SinglePrizeListApiViewModel.cs" />
+    <Compile Include="CoreBusiness\ProfileBusiness\ViewModel\MemberPocketList.cs" />
+    <Compile Include="CoreBusiness\MemberBusiness\ViewModels\StoreQRCodeRespViewModel.cs" />
+    <Compile Include="CoreBusiness\MemberBusiness\ViewModels\StoreQRCodeViewModel.cs" />
+    <Compile Include="CoreBusiness\ProfileBusiness\ViewModel\SetThumbViewModel.cs" />
+    <Compile Include="CoreBusiness\ProfileBusiness\ViewModel\ThumbViewModel.cs" />
+    <Compile Include="CoreBusiness\Service\AddressServant.cs" />
+    <Compile Include="CoreBusiness\Service\LoggerCheckModel.cs" />
+    <Compile Include="CoreBusiness\Service\PushService.cs" />
+    <Compile Include="CoreBusiness\ClientBusiness\ViewModels\SharedRewardClient.cs" />
+    <Compile Include="CoreBusiness\UserTimeZoneService.cs" />
+    <Compile Include="CoreBusiness\TransactionBusiness\TransactionServant.cs" />
+    <Compile Include="CoreBusiness\ClientBusiness\ClientManagerServant.cs" />
+    <Compile Include="CoreBusiness\ClientBusiness\ClientServant.cs" />
+    <Compile Include="CoreBusiness\ClientBusiness\ViewModels\ClientManagerViewModel.cs" />
+    <Compile Include="CoreBusiness\ClientBusiness\ViewModels\CreateClientManagerViewModel.cs" />
+    <Compile Include="CoreBusiness\ClientBusiness\ViewModels\DetailClientManagerViewModel.cs" />
+    <Compile Include="CoreBusiness\ClientBusiness\ViewModels\UpdateClientManagerViewModel.cs" />
+    <Compile Include="CoreBusiness\CommServerBusiness\CommServerServant.cs" />
+    <Compile Include="CoreBusiness\BallBusiness\ViewModel\RemoveBallViewModel.cs" />
+    <Compile Include="CoreBusiness\CommServerBusiness\ViewModels\StartGameViewModel.cs" />
+    <Compile Include="CoreBusiness\CommTaskBusiness\CommTaskServant.cs" />
+    <Compile Include="CoreBusiness\CommTaskBusiness\ViewModels\CreateViewModel.cs" />
+    <Compile Include="CoreBusiness\CommTaskBusiness\ViewModels\GameResultViewModel.cs" />
+    <Compile Include="CoreBusiness\Constants\CurrencyType.cs" />
+    <Compile Include="CoreBusiness\Constants\ErrorCode.cs" />
+    <Compile Include="CoreBusiness\ClientBusiness\ClientStaticServant.cs" />
+    <Compile Include="CoreBusiness\ClientBusiness\ViewModels\CooperationSiteViewModel.cs" />
+    <Compile Include="CoreBusiness\ClientBusiness\ViewModels\CreateViewModel.cs" />
+    <Compile Include="CoreBusiness\ClientBusiness\ViewModels\DetailsViewModel.cs" />
+    <Compile Include="CoreBusiness\ClientBusiness\ViewModels\IndexViewModel.cs" />
+    <Compile Include="CoreBusiness\ClientBusiness\ViewModels\UpdateViewModel.cs" />
+    <Compile Include="CoreBusiness\CooperationVendorBusiness\CooperationVendorServant.cs" />
+    <Compile Include="CoreBusiness\CooperationVendorBusiness\ViewModels\CooperationSiteViewModel.cs" />
+    <Compile Include="CoreBusiness\CooperationVendorBusiness\ViewModels\CreateViewModel.cs" />
+    <Compile Include="CoreBusiness\CooperationVendorBusiness\ViewModels\DetailsViewModel.cs" />
+    <Compile Include="CoreBusiness\CooperationVendorBusiness\ViewModels\IndexViewModel.cs" />
+    <Compile Include="CoreBusiness\CooperationVendorBusiness\ViewModels\EditViewModel.cs" />
+    <Compile Include="CoreBusiness\CooperationVendorBusiness\ViewModels\UpdateViewModel.cs" />
+    <Compile Include="CoreBusiness\Exceptions\CommException.cs" />
+    <Compile Include="CoreBusiness\Exceptions\CountNotEnoughtException.cs" />
+    <Compile Include="CoreBusiness\HelperBusiness\DateTimeExtension.cs" />
+    <Compile Include="CoreBusiness\BallBusiness\BallServant.cs" />
+    <Compile Include="CoreBusiness\BallBusiness\ViewModel\AbstractDetails.cs" />
+    <Compile Include="CoreBusiness\BallBusiness\ViewModel\ApiDetailsViewModel.cs" />
+    <Compile Include="CoreBusiness\BallBusiness\ViewModel\ApiIndexViewModel.cs" />
+    <Compile Include="CoreBusiness\BallBusiness\ViewModel\CreateQuanBallViewModel.cs" />
+    <Compile Include="CoreBusiness\BallBusiness\ViewModel\EditViewModel.cs" />
+    <Compile Include="CoreBusiness\BallBusiness\ViewModel\IndexViewModel.cs" />
+    <Compile Include="CoreBusiness\BallBusiness\ViewModel\UpdateNumberViewModel.cs" />
+    <Compile Include="CoreBusiness\BallBusiness\ViewModel\UpdateViewModel.cs" />
+    <Compile Include="CoreBusiness\ManagerBusiness\Models\AccountModel.cs" />
+    <Compile Include="CoreBusiness\ManagerBusiness\Models\ResetPasswordViewModel.cs" />
+    <Compile Include="CoreBusiness\PhotoBusiness\Model\Blob.cs" />
+    <Compile Include="CoreBusiness\PhotoBusiness\Model\CreateResult.cs" />
+    <Compile Include="CoreBusiness\PhotoBusiness\PhotoServant.cs" />
+    <Compile Include="CoreBusiness\PhotoBusiness\StorageServant.cs" />
+    <Compile Include="CoreBusiness\PhotoBusiness\ViewModel\CreateViewModel.cs" />
+    <Compile Include="CoreBusiness\PrizeBusiness\PrizeCommonServant.cs" />
+    <Compile Include="CoreBusiness\PrizeBusiness\ViewModel\AbstractDetails.cs" />
+    <Compile Include="CoreBusiness\PrizeBusiness\ViewModel\CreateViewModel.cs" />
+    <Compile Include="CoreBusiness\PrizeBusiness\ViewModel\DetailsViewModel.cs" />
+    <Compile Include="CoreBusiness\PrizeBusiness\ViewModel\EditViewModel.cs" />
+    <Compile Include="CoreBusiness\PrizeBusiness\ViewModel\IndexViewModel.cs" />
+    <Compile Include="CoreBusiness\PrizeBusiness\ViewModel\PrizeBasicViewModel.cs" />
+    <Compile Include="CoreBusiness\PrizeBusiness\ViewModel\UpdateViewModel.cs" />
+    <Compile Include="CoreBusiness\HelperBusiness\Api.cs" />
+    <Compile Include="CoreBusiness\ManagerBusiness\ManagerServant.cs" />
+    <Compile Include="CoreBusiness\ManagerBusiness\ViewModels\CreateViewModel.cs" />
+    <Compile Include="CoreBusiness\ManagerBusiness\ViewModels\DetailsViewModel.cs" />
+    <Compile Include="CoreBusiness\ManagerBusiness\ViewModels\EditViewModel.cs" />
+    <Compile Include="CoreBusiness\ManagerBusiness\ViewModels\IndexViewModel.cs" />
+    <Compile Include="CoreBusiness\ManagerBusiness\ViewModels\UpdateViewModel.cs" />
+    <Compile Include="CoreBusiness\ProfileBusiness\ProfileServant.cs" />
+    <Compile Include="CoreBusiness\ProfileBusiness\ViewModel\DetailsViewModel.cs" />
+    <Compile Include="CoreBusiness\ProfileBusiness\ViewModel\EditViewModel.cs" />
+    <Compile Include="CoreBusiness\ProfileBusiness\ViewModel\IndexViewModel.cs" />
+    <Compile Include="CoreBusiness\ProfileBusiness\ViewModel\SetProfileViewModel.cs" />
+    <Compile Include="CoreBusiness\ProfileBusiness\ViewModel\UpdateViewModel.cs" />
+    <Compile Include="CoreBusiness\VirtualExchangeRecordBusiness\ViewModels\ClientVirtualPrizeExchangeListViewModel.cs" />
+    <Compile Include="CoreBusiness\VirtualExchangeRecordBusiness\ViewModels\VirtualExchangeRecordWebListViewModel .cs" />
+    <Compile Include="CoreBusiness\VirtualExchangeRecordBusiness\ViewModels\VirtualExchangeRecordListViewModel.cs" />
+    <Compile Include="CoreBusiness\VirtualExchangeRecordBusiness\ViewModels\VirtualExchangeRecordUsedViewModel.cs" />
+    <Compile Include="CoreBusiness\VirtualExchangeRecordBusiness\VirtualExchangeRecordServant.cs" />
+    <Compile Include="CoreBusiness\VirtualPrizeBusiness\ViewModels\VirtualPrizeUpdateAuditViewModel.cs" />
+    <Compile Include="CoreBusiness\VirtualPrizeBusiness\ViewModels\VirtualPrizeUpdateViewModel.cs" />
+    <Compile Include="CoreBusiness\VirtualPrizeBusiness\ViewModels\VirtualPrizeCreateViewModel.cs" />
+    <Compile Include="CoreBusiness\VirtualPrizeBusiness\ViewModels\VirtualPrizeListViewModel.cs" />
+    <Compile Include="CoreBusiness\VirtualPrizeBusiness\VirtualPrizeServant.cs" />
+    <Compile Include="DBBusiness\EntityAccess.cs" />
+    <Compile Include="CoreBusiness\CommServerBusiness\Models\CommResultModel.cs" />
+    <Compile Include="DBBusiness\GenericDataAccess.cs" />
+    <Compile Include="DBBusiness\GenericDataAccesses.cs" />
+    <Compile Include="DBBusiness\UnitOfWorkFactory.cs" />
+    <Compile Include="ModelMapper\AutoMapperConverter.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Security\SymmetricEncryption.cs" />
+    <Compile Include="SpGateway\CryptoHelper.cs" />
+    <Compile Include="SpGateway\Models\OrderInfo.cs" />
+    <Compile Include="SpGateway\Models\SpGatewayRequest.cs" />
+    <Compile Include="SpGateway\Models\SpGatewayResponse.cs" />
+    <Compile Include="SpGateway\Models\TradeInfo.cs" />
+    <Compile Include="SpGateway\Models\TradeInfoResponse.cs" />
+    <Compile Include="SpGateway\SpGatewayService.cs" />
+    <Compile Include="UserInfo.cs" />
+    <Compile Include="ViewModels\ActivateViewModel.cs" />
+    <Compile Include="ViewModels\CreateMemberViewModel.cs" />
+    <Compile Include="ViewModels\RegisterViewModel.cs" />
+    <Compile Include="ViewModels\DecreaseCountViewModel.cs" />
+    <Compile Include="ViewModels\DeviceLocationViewModel.cs" />
+    <Compile Include="ViewModels\GetDepositViewModel.cs" />
+    <Compile Include="ViewModels\GetLvlViewModel.cs" />
+    <Compile Include="ViewModels\GetBallViewModel.cs" />
+    <Compile Include="ViewModels\MemberPoc.cs" />
+    <Compile Include="ViewModels\GetProfileViewModel.cs" />
+    <Compile Include="ViewModels\TaskLogIndexViewModel.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Service References\" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Binodata.ClawDevice.Management.Business\Binodata.ClawDevice.Management.Business.csproj">
+      <Project>{A1C8FAC0-10D5-45B8-9CBB-8CAF09FD2A6B}</Project>
+      <Name>Binodata.ClawDevice.Management.Business</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Binodata.IoT.Cocoma.Entities\Binodata.IoT.Cocoma.Entities.csproj">
+      <Project>{4FCA1A45-ACF3-4F41-8A0E-351E8F932750}</Project>
+      <Name>Binodata.IoT.Cocoma.Entities</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Binodata.Libary\Binodata.Libary.csproj">
+      <Project>{eaa5b5cb-06c2-4527-8a4f-0aacdcad7e71}</Project>
+      <Name>Binodata.Libary</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Binodata.Web.Common\Binodata.Web.Common.csproj">
+      <Project>{01222a79-4952-4358-8ba7-e6a272be294a}</Project>
+      <Name>Binodata.Web.Common</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Cocoma.Member.Entities\Cocoma.Member.Entities.csproj">
+      <Project>{a6616014-c4d7-4d50-8d04-09acab9e7e3a}</Project>
+      <Name>Cocoma.Member.Entities</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+    <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="CoreBusiness\CooperationVendorBusiness\Models\" />
+    <Folder Include="CoreBusiness\OrderBusiness\ViewModel\" />
+<<<<<<< HEAD
+=======
+    <Folder Include="CoreBusiness\ProductBusiness\ViewModels\" />
+    <Folder Include="CoreBusiness\SharedRewardBusiness\ViewModels\" />
+>>>>>>> origin/dev_Allen
+    <Folder Include="CoreBusiness\TransactionBusiness\ViewModel\" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(SolutionDir)\.nuget\NuGet.targets" Condition="Exists('$(SolutionDir)\.nuget\NuGet.targets')" />
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>此專案參考這部電腦上所缺少的 NuGet 封裝。請啟用 NuGet 封裝還原，以下載該封裝。如需詳細資訊，請參閱 http://go.microsoft.com/fwlink/?LinkID=322105。缺少的檔案是 {0}。</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('$(SolutionDir)\.nuget\NuGet.targets')" Text="$([System.String]::Format('$(ErrorText)', '$(SolutionDir)\.nuget\NuGet.targets'))" />
+  </Target>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

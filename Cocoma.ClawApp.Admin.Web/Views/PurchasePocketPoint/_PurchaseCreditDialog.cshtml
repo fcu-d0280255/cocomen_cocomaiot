@@ -1,0 +1,28 @@
+﻿<div id="modal-form-Credit" class="modal fade" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-body">
+                <div class="row">
+                    <div>
+
+                        <div class="ibox-content">
+
+                            <form method="POST" action="@Url.Action("Purchase","PurchasePocketPoint")" class="form-horizontal">
+
+                                @*@Html.AntiForgeryToken()
+                                    @Html.HiddenFor(m => m.DeviceGUID)*@
+
+                                <h3 class="m-t-none m-b">確定購買將導頁至智付通進行付款流程。</h3>
+
+                                <button class="btn btn-sm btn-danger" type="submit" id="Credit-submit"><strong>確定</strong></button>
+                                <button class="btn btn-sm btn-primary" data-dismiss="modal"><strong>取消</strong></button>
+
+                            </form>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

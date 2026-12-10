@@ -1,0 +1,155 @@
+﻿@using Cocoma.ClawApp.Business.CoreBusiness.ClientBusiness.ViewModels
+@model DetailsViewModel
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-10">
+        <h2>經銷商詳細資料</h2>
+        <ol class="breadcrumb">
+            <li>
+                <a href="@Url.Action("Index", "Home")">首頁</a>
+            </li>
+            <li>
+                <a href="@Url.Action("Index")">經銷商</a>
+            </li>
+            <li class="active">
+                <strong>經銷商詳細資料</strong>
+            </li>
+        </ol>
+    </div>
+</div>
+
+<div class="wrapper wrapper-content animated fadeInRight">
+    <div class="ibox float-e-margins">
+        <div class="ibox-title">
+            <h5>經銷商詳細資料</h5>
+            <div class="ibox-tools">
+                <a class="collapse-link">
+                    <i class="fa fa-chevron-up"></i>
+                </a>
+            </div>
+        </div>
+        <div class="ibox-content">
+            <div class="row">
+                <div class="col-sm-5 m-b-xs">
+                    <a class="btn btn-primary" href="@Url.Action("Update", new { guid = Model.ClientGUID })">
+                        <i class="fa fa-pencil"></i>&nbsp;編輯
+                    </a>
+                </div>
+            </div>
+            <div class="hr-line-dashed"></div>
+            <div class="table-responsive">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>欄位名稱</th>
+                            <th>內容</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>名稱</td>
+                            <td>@Model.Name</td>
+                        </tr>
+                        <tr>
+                            <td>簡稱</td>
+                            <td>@Model.ClientAliasesName</td>
+                        </tr>
+                        <tr>
+                            <td>縣/市</td>
+                            <td>@Model.City</td>
+                        </tr>
+                        <tr>
+                            <td>區</td>
+                            <td>@Model.Town</td>
+                        </tr>
+                        <tr>
+                            <td>地址</td>
+                            <td>@Model.LocationAddress</td>
+                        </tr>
+
+                        <tr>
+                            <td>經度</td>
+                            <td>@Model.Longitude</td>
+                        </tr>
+
+                        <tr>
+                            <td>緯度</td>
+                            <td>@Model.Latitude</td>
+                        </tr>
+
+
+                        @*<tr>
+            <td>店家資訊</td>
+            <td>@Model.Memo</td>
+        </tr>*@
+
+
+                        <tr>
+                            <td>營業時間</td>
+                            <td>@Model.BusinessHours</td>
+                        </tr>
+
+                        <tr>
+                            <td>次數帳號</td>
+                            <td>@Model.Account</td>
+                        </tr>
+
+                        <tr>
+                            <td>現有次數</td>
+                            <td>@Model.Amount</td>
+                        </tr>
+
+                        <tr>
+                            <td>電話</td>
+                            <td>@Model.Telephone</td>
+                        </tr>
+
+                        <tr>
+                            <td>傳真</td>
+                            <td>@Model.Fax</td>
+                        </tr>
+
+                        <tr>
+                            <td>更新時間</td>
+                            <td>@Model.UpdateDateTime</td>
+                        </tr>
+                        <tr>
+                            <td>創立時間</td>
+                            <td>@Model.CreateDateTime</td>
+                        </tr>
+                        <tr>
+                            <td>建立者</td>
+                            <td>@Model.Creator</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    @{Html.RenderPartial("_IndexClientManager", Model); }
+    <div class="ibox float-e-margins">
+        <div class="ibox-footer agile-detail">
+            <a class="btn btn-warning" href="@Url.Action("Index", "Client")">
+                <i class="fa fa-undo"></i>&nbsp;回列表頁
+            </a>
+        </div>
+    </div>
+</div>
+@section Styles {
+    @Styles.Render("~/Content/plugins/dataTables/dataTablesStyles")
+}
+
+@section Scripts{
+    @Scripts.Render("~/plugins/jeditable")
+    @Scripts.Render("~/plugins/dataTables")
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $('.dataTables-clientManager').DataTable();
+        });
+    </script>
+
+}

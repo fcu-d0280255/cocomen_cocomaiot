@@ -1,0 +1,40 @@
+﻿@using Cocoma.ClawApp.Business.Models.Mall;
+@using Cocoma.ClawApp.ShoppingMall.Web.ViewModels.Page;
+
+@model Cocoma.ClawApp.ShoppingMall.Web.ViewModels.Page.Management.CatalogEditView
+@{
+    ViewBag.Title = "Edit";
+
+    EditorMode mode = Model != null ? Model.Mode : EditorMode.None;
+    MallCatalog catalog = Model != null ? Model.Catalog : null;
+}
+
+<h2>Edit</h2>
+@Html.ActionLink("<<", "List", "CatalogManagement", new { }, new { })
+<hr />
+
+@if (mode == EditorMode.Edit)
+{
+    @Html.ValidationMessage("error", "", new { @style = "color:red" })
+    <form method="post" action="@Url.Action("Edit")">
+        @Html.Hidden("Id", catalog != null ? catalog.Id : string.Empty)
+        <label>Path: </label><label>@(catalog != null ? catalog.NameCache : string.Empty)</label><br />
+        @Html.Label("ParentId", "Parent Catalog: ")@Html.DropDownList("ParentId", Model.CatalogItems, Model.DefaultCatalog)<br />
+        @Html.Label("Name", "Name: ")@Html.TextBox("Name", catalog != null ? catalog.Name : string.Empty)<br />
+        <input type="submit" value="Confirm" /><br />
+    </form>
+}
+else
+{
+    if (catalog == null)
+    {
+        <label>Empty</label>
+    }
+    else
+    {
+        <label>Path: </label><label>@catalog.NameCache</label><br />
+        <label>Name: </label><label>@catalog.Name</label><br />
+        @Html.ActionLink("Edit", "Edit", new { Id = catalog.Id })
+    }
+}
+
